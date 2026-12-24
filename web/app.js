@@ -178,9 +178,9 @@ function hero() {
   const r = data.report;
   if (!r?.reasons.length) return null;
   const answerTo = (x) => strongest(x.findings.filter((f) => f.side === "against_refusal" && !f.rebutted && f.kind !== "letter"))[0];
-  let i = r.reasons.findIndex((x) => x.verdict.status !== "BACKED" && answerTo(x));
-  const backed = i < 0 && r.reasons.findIndex((x) => x.verdict.status === "BACKED");
-  if (i < 0) i = Math.max(0, backed);
+  // The quotes must show what the heading says, so a harder case opens on the reason that holds.
+  let i = r.outlook === "WEAK" ? r.reasons.findIndex((x) => x.verdict.status === "BACKED") : r.reasons.findIndex((x) => answerTo(x));
+  if (i < 0) i = 0;
   const reason = r.reasons[i];
   const backing = reason.verdict.status === "BACKED";
   const finding = backing ? strongest(reason.findings.filter((f) => f.side === "for_refusal" && !f.rebutted && f.kind !== "letter"))[0] : answerTo(reason);

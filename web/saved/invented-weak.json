@@ -1,0 +1,401 @@
+{
+ "date": "2026-12-25",
+ "model": "sonnet",
+ "report": {
+  "reasons": [
+   {
+    "reason": {
+     "claim": "The claim is refused because rhinoplasty is cosmetic treatment excluded under clause 5.3.",
+     "source": {
+      "paper": "letter",
+      "page": 1,
+      "start": 82,
+      "end": 132,
+      "quote": "is repudiated under clause 5.3, cosmetic treatment",
+      "sentence": "Date: 14 November 2026 Dear Rohan Iyer, Your claim for Rs. 1,10,000 for rhinoplasty is repudiated under clause 5.3, cosmetic treatment."
+     }
+    },
+    "findings": [
+     {
+      "side": "for_refusal",
+      "role": "policy_term",
+      "why": "The policy excludes cosmetic or plastic surgery unless it is reconstruction after an accident, burns or cancer.",
+      "source": {
+       "paper": "policy",
+       "page": 3,
+       "start": 24,
+       "end": 146,
+       "quote": "Expenses for cosmetic or plastic surgery are excluded unless needed for reconstruction after an accident, burns or cancer.",
+       "sentence": "Expenses for cosmetic or plastic surgery are excluded unless needed for reconstruction after an accident, burns or cancer."
+      },
+      "kind": "policy",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "fact",
+      "why": "The hospital recorded the surgery as elective and done to improve appearance.",
+      "source": {
+       "paper": "discharge",
+       "page": 1,
+       "start": 53,
+       "end": 136,
+       "quote": "elective rhinoplasty at the patient's request to improve the appearance of the nose",
+       "sentence": "Admitted 14 August 2024 for elective rhinoplasty at the patient's request to improve the appearance of the nose."
+      },
+      "kind": "hospital",
+      "weight": "decisive",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "fact",
+      "why": "The hospital recorded no injury and no breathing problem, which undercuts the claim of a medical need.",
+      "source": {
+       "paper": "discharge",
+       "page": 1,
+       "start": 138,
+       "end": 202,
+       "quote": "No injury. No breathing difficulty. Airway clear on examination.",
+       "sentence": "No injury. No breathing difficulty. Airway clear on examination."
+      },
+      "kind": "hospital",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "The patient says the surgery was for breathing after an injury, but this is only his own statement and conflicts with the discharge summary.",
+      "source": {
+       "paper": "statement",
+       "page": 1,
+       "start": 31,
+       "end": 80,
+       "quote": "I could not breathe properly after an old injury.",
+       "sentence": "The surgery was needed because I could not breathe properly after an old injury."
+      },
+      "kind": "family",
+      "weight": "supporting",
+      "saidBy": "family"
+     },
+     {
+      "side": "against_refusal",
+      "role": "procedure",
+      "why": "The letter gives only the clause name and does not explain why the surgery was found cosmetic or address any medical need.",
+      "source": {
+       "paper": "letter",
+       "page": 1,
+       "start": 38,
+       "end": 133,
+       "quote": "Your claim for Rs. 1,10,000 for rhinoplasty is repudiated under clause 5.3, cosmetic treatment.",
+       "sentence": "Date: 14 November 2026 Dear Rohan Iyer, Your claim for Rs. 1,10,000 for rhinoplasty is repudiated under clause 5.3, cosmetic treatment."
+      },
+      "kind": "letter",
+      "weight": "supporting",
+      "saidBy": "record"
+     }
+    ],
+    "verdict": {
+     "status": "BACKED",
+     "because": "The policy has the term and the papers show it applies.",
+     "need": null
+    }
+   },
+   {
+    "reason": {
+     "claim": "The claim is refused because the planned admission was not notified 48 hours in advance under clause 6.1.",
+     "source": {
+      "paper": "letter",
+      "page": 1,
+      "start": 152,
+      "end": 228,
+      "quote": "the admission was not notified 48 hours in advance as required by clause 6.1",
+      "sentence": "We also note that the admission was not notified 48 hours in advance as required by clause 6.1."
+     }
+    },
+    "findings": [
+     {
+      "side": "for_refusal",
+      "role": "policy_term",
+      "why": "The policy requires at least 48 hours' notice of a planned admission.",
+      "source": {
+       "paper": "policy",
+       "page": 3,
+       "start": 160,
+       "end": 232,
+       "quote": "The insurer must be told of a planned admission at least 48 hours before",
+       "sentence": "The insurer must be told of a planned admission at least 48 hours before, and of an emergency within 24 hours."
+      },
+      "kind": "policy",
+      "weight": "supporting",
+      "saidBy": "record",
+      "pulledBy": {
+       "paper": "rules",
+       "page": 7,
+       "start": 0,
+       "end": 94,
+       "quote": "No claim shall be rejected or closed for want of documents or for delayed intimation of claim.",
+       "sentence": "No claim shall be rejected or closed for want of documents or for delayed intimation of claim."
+      }
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "Notice was sent five days before the admission, well over 48 hours.",
+      "source": {
+       "paper": "email",
+       "page": 1,
+       "start": 0,
+       "end": 101,
+       "quote": "Sent 9 August 2024 to the insurer's claims desk: My admission is planned for 14 August 2024 at 10 am.",
+       "sentence": "Sent 9 August 2024 to the insurer's claims desk: My admission is planned for 14 August 2024 at 10 am."
+      },
+      "kind": "other",
+      "weight": "decisive",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "The insurer's own auto reply confirms it received and registered the notice.",
+      "source": {
+       "paper": "email",
+       "page": 1,
+       "start": 137,
+       "end": 173,
+       "quote": "Your intimation has been registered.",
+       "sentence": "Auto reply received 9 August 2024: Your intimation has been registered."
+      },
+      "kind": "other",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "The admission date matches the date given in the notice.",
+      "source": {
+       "paper": "discharge",
+       "page": 1,
+       "start": 25,
+       "end": 48,
+       "quote": "Admitted 14 August 2024",
+       "sentence": "Admitted 14 August 2024 for elective rhinoplasty at the patient's request to improve the appearance of the nose."
+      },
+      "kind": "hospital",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "policy_term",
+      "why": "Official rules bar rejecting a claim for delayed intimation.",
+      "source": {
+       "paper": "rules",
+       "page": 7,
+       "start": 0,
+       "end": 94,
+       "quote": "No claim shall be rejected or closed for want of documents or for delayed intimation of claim.",
+       "sentence": "No claim shall be rejected or closed for want of documents or for delayed intimation of claim."
+      },
+      "kind": "other",
+      "weight": "decisive",
+      "saidBy": "record"
+     }
+    ],
+    "verdict": {
+     "status": "CONTRADICTED",
+     "because": "An official rule speaks against this reason.",
+     "need": null,
+     "settled": true
+    }
+   }
+  ],
+  "dropped": [],
+  "outlook": "WEAK",
+  "calculations": [
+   {
+    "what": "cover",
+    "value": 74,
+    "sources": [
+     {
+      "paper": "policy",
+      "page": 1,
+      "start": 88,
+      "end": 159,
+      "quote": "First policy with us: 10 June 2018, renewed every year without a break.",
+      "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
+     },
+     {
+      "paper": "discharge",
+      "page": 1,
+      "start": 25,
+      "end": 48,
+      "quote": "Admitted 14 August 2024",
+      "sentence": "Admitted 14 August 2024 for elective rhinoplasty at the patient's request to improve the appearance of the nose."
+     }
+    ],
+    "text": "Cover ran at least 74 whole months, from 2018-06-10 to the admission on 2024-08-14."
+   },
+   {
+    "what": "moratorium",
+    "value": 1,
+    "sources": [
+     {
+      "paper": "policy",
+      "page": 1,
+      "start": 88,
+      "end": 159,
+      "quote": "First policy with us: 10 June 2018, renewed every year without a break.",
+      "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
+     },
+     {
+      "paper": "discharge",
+      "page": 1,
+      "start": 25,
+      "end": 48,
+      "quote": "Admitted 14 August 2024",
+      "sentence": "Admitted 14 August 2024 for elective rhinoplasty at the patient's request to improve the appearance of the nose."
+     }
+    ],
+    "text": "The 60 month moratorium period was complete at admission."
+   }
+  ],
+  "lean": {
+   "side": "REFUSE",
+   "basis": "WORDING"
+  },
+  "nextPaper": null
+ },
+ "draft": {
+  "id": "44ead54558d80552788654b1da8cc635391c1100be252aa9c31d601e9526bdfb",
+  "to": "insurer",
+  "subject": "Please review my refused health claim (Rs. 1,10,000)",
+  "body": "To the Grievance Officer,\n\nI ask you to review your refusal of my health insurance claim for Rs. 1,10,000.\n\nI state that I wrote to the insurer's claims desk about my planned admission, and the email shows the dates I gave.\nThe insurer's own automatic reply to my email says my intimation was registered.\nThe discharge summary shows that my admission took place on the date I gave in my email.\nClause 6.1 of the policy speaks of telling the insurer about a planned admission, and I ask the insurer to show its proof for relying on it, given my email and its own registered intimation.\nThe official rules say that no claim shall be rejected for delayed intimation, and I ask the insurer to show how its refusal fits the official rules.\n\nPlease review the decision and pay what is due under the policy.\nIf you do not agree, please tell me in writing which policy clause and which facts you rely on.\n\nYours faithfully,\nRohan Iyer",
+  "lines": [
+   {
+    "text": "I ask you to review your refusal of my health insurance claim for Rs. 1,10,000.",
+    "sources": [
+     {
+      "paper": "letter",
+      "page": 1,
+      "start": 55,
+      "end": 67,
+      "quote": "Rs. 1,10,000",
+      "sentence": "Date: 14 November 2026 Dear Rohan Iyer, Your claim for Rs. 1,10,000 for rhinoplasty is repudiated under clause 5.3, cosmetic treatment."
+     }
+    ],
+    "from": "record"
+   },
+   {
+    "text": "I state that I wrote to the insurer's claims desk about my planned admission, and the email shows the dates I gave.",
+    "sources": [
+     {
+      "paper": "email",
+      "page": 1,
+      "start": 0,
+      "end": 101,
+      "quote": "Sent 9 August 2024 to the insurer's claims desk: My admission is planned for 14 August 2024 at 10 am.",
+      "sentence": "Sent 9 August 2024 to the insurer's claims desk: My admission is planned for 14 August 2024 at 10 am."
+     }
+    ]
+   },
+   {
+    "text": "The insurer's own automatic reply to my email says my intimation was registered.",
+    "sources": [
+     {
+      "paper": "email",
+      "page": 1,
+      "start": 137,
+      "end": 173,
+      "quote": "Your intimation has been registered.",
+      "sentence": "Auto reply received 9 August 2024: Your intimation has been registered."
+     }
+    ]
+   },
+   {
+    "text": "The discharge summary shows that my admission took place on the date I gave in my email.",
+    "sources": [
+     {
+      "paper": "discharge",
+      "page": 1,
+      "start": 27,
+      "end": 50,
+      "quote": "Admitted 14 August 2024",
+      "sentence": "Admitted 14 August 2024 for elective rhinoplasty at the patient's request to improve the appearance of the nose."
+     },
+     {
+      "paper": "email",
+      "page": 1,
+      "start": 49,
+      "end": 101,
+      "quote": "My admission is planned for 14 August 2024 at 10 am.",
+      "sentence": "Sent 9 August 2024 to the insurer's claims desk: My admission is planned for 14 August 2024 at 10 am."
+     }
+    ]
+   },
+   {
+    "text": "Clause 6.1 of the policy speaks of telling the insurer about a planned admission, and I ask the insurer to show its proof for relying on it, given my email and its own registered intimation.",
+    "sources": [
+     {
+      "paper": "policy",
+      "page": 3,
+      "start": 148,
+      "end": 232,
+      "quote": "6.1 Notice. The insurer must be told of a planned admission at least 48 hours before",
+      "sentence": "6.1 Notice. The insurer must be told of a planned admission at least 48 hours before, and of an emergency within 24 hours."
+     },
+     {
+      "paper": "email",
+      "page": 1,
+      "start": 137,
+      "end": 173,
+      "quote": "Your intimation has been registered.",
+      "sentence": "Auto reply received 9 August 2024: Your intimation has been registered."
+     }
+    ]
+   },
+   {
+    "text": "The official rules say that no claim shall be rejected for delayed intimation, and I ask the insurer to show how its refusal fits the official rules.",
+    "sources": [
+     {
+      "paper": "rules",
+      "page": 7,
+      "start": 0,
+      "end": 94,
+      "quote": "No claim shall be rejected or closed for want of documents or for delayed intimation of claim.",
+      "sentence": "No claim shall be rejected or closed for want of documents or for delayed intimation of claim."
+     }
+    ]
+   },
+   {
+    "text": "Please review the decision and pay what is due under the policy.",
+    "sources": [],
+    "from": "record"
+   },
+   {
+    "text": "If you do not agree, please tell me in writing which policy clause and which facts you rely on.",
+    "sources": [],
+    "from": "record"
+   }
+  ],
+  "problems": [],
+  "warning": "This is a harder case: the papers support at least one of the insurer's reasons, and that alone can be enough to refuse. The letter does not argue that reason. You can still send it, and families have been paid on cases like this. It only says things the papers or your own record show."
+ },
+ "replyAnswers": {
+  "ack": [
+   "{\"kind\":\"acknowledgement\",\"quote\":\"We acknowledge receipt of your representation\",\"reasons\":[]}\n"
+  ],
+  "new_reason": [
+   "{\"kind\":\"refused\",\"quote\":\"we maintain our decision to reject the claim\",\"reasons\":[{\"claim\":\"The claim is refused because the hospital admission was not notified to the insurer within the time the policy requires.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"same_as\":2}]}\n"
+  ],
+  "document": [
+   "{\"kind\":\"document_request\",\"quote\":\"please send us the treating doctor's certificate\",\"reasons\":[],\"document\":{\"name\":\"Treating doctor's certificate stating since when the illness was known\",\"quote\":\"the treating doctor's certificate stating since when the illness was known\"}}\n"
+  ],
+  "paid": [
+   "{\"kind\":\"paid\",\"quote\":\"your claim has been approved in full\",\"reasons\":[]}\n"
+  ]
+ }
+}

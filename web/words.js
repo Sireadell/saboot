@@ -3,7 +3,7 @@
 export const WORDS = {
   skip: ["Skip to the case", "सीधे मामले पर जाएँ"],
   tagline: ["A refused health insurance claim, answered with proof from your own papers.", "स्वास्थ्य बीमा का दावा ठुकराया गया? अपने ही कागज़ों के सबूत से जवाब दीजिए।"],
-  hiNote: ["", "हिन्दी पाठ की जाँच अभी किसी हिन्दी भाषी ने नहीं की है। कागज़, कारण और चिट्ठियाँ अंग्रेज़ी में ही रहती हैं।"],
+  hiNote: ["", "कागज़, कारण और चिट्ठियाँ अंग्रेज़ी में ही रहती हैं।"],
   loading: ["Loading…", "खुल रहा है…"],
   examples: ["Look at an example", "उदाहरण देखें"],
   own: ["Check my own claim", "अपना दावा जाँचें"],

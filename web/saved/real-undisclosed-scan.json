@@ -1,0 +1,250 @@
+{
+ "date": "2026-12-25",
+ "model": "sonnet",
+ "report": {
+  "reasons": [
+   {
+    "reason": {
+     "claim": "The claim is refused because multiple sclerosis was diagnosed on 27/03/2017, before the policy began on 29/04/2017, so it is a pre-existing illness excluded under Section 3 C 1.",
+     "source": {
+      "paper": "letter",
+      "page": 1,
+      "start": 814,
+      "end": 902,
+      "quote": "As the date of Inception of policy is 29/04/2017; the ailment is pre-existing in nature.",
+      "sentence": "As the date of Inception of policy is 29/04/2017; the ailment is pre-existing in nature."
+     }
+    },
+    "findings": [
+     {
+      "side": "for_refusal",
+      "role": "policy_term",
+      "why": "The exclusion covers any critical illness that first manifested itself before the policy period began.",
+      "source": {
+       "paper": "policy",
+       "page": 1,
+       "start": 832,
+       "end": 920,
+       "quote": "or which first manifested itself or was contracted before the start of the Policy Period",
+       "sentence": "Section 3 C 1 of policy terms conditions, as per which no payment will be made by the Company for any claim directly or indirectly caused by, based on arising out of or howsoever attributable to any Critical illness for which care, treatment or advice was recommended by or received from a Physician, or which first manifested itself or was contracted before the start of the Policy Period or for which a claim has or could have been made under any earlier policy."
+      },
+      "kind": "policy",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "policy_term",
+      "why": "The exclusion also applies to an illness for which a physician gave treatment or advice before the policy started.",
+      "source": {
+       "paper": "policy",
+       "page": 1,
+       "start": 747,
+       "end": 830,
+       "quote": "for which care, treatment or advice was recommended by or received from a Physician",
+       "sentence": "Section 3 C 1 of policy terms conditions, as per which no payment will be made by the Company for any claim directly or indirectly caused by, based on arising out of or howsoever attributable to any Critical illness for which care, treatment or advice was recommended by or received from a Physician, or which first manifested itself or was contracted before the start of the Policy Period or for which a claim has or could have been made under any earlier policy."
+      },
+      "kind": "policy",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "fact",
+      "why": "Symptoms began about a month before the policy started on 29-04-2017.",
+      "source": {
+       "paper": "medical",
+       "page": 1,
+       "start": 0,
+       "end": 60,
+       "quote": "On 27-03-2017 Mrs Anita Thomas developed giddiness and vomiting.",
+       "sentence": "On 27-03-2017 Mrs Anita Thomas developed giddiness and vomiting."
+      },
+      "kind": "hospital",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "fact",
+      "why": "The MRI recorded before the policy started already showed a lesion labelled multiple sclerosis.",
+      "source": {
+       "paper": "medical",
+       "page": 1,
+       "start": 330,
+       "end": 440,
+       "quote": "MRI done outside showed T2 hyper intense lesion in the dorso medial aspect of upper pons (multiple sclerosis).",
+       "sentence": "MRI done outside showed T2 hyper intense lesion in the dorso medial aspect of upper pons (multiple sclerosis)."
+      },
+      "kind": "hospital",
+      "weight": "decisive",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "fact",
+      "why": "She was hospitalised for about three days and advised neurology review, so care was received before inception.",
+      "source": {
+       "paper": "medical",
+       "page": 1,
+       "start": 647,
+       "end": 739,
+       "quote": "This discharge was made on 30-03-2017 after about 3 days of Mrs Anita Thomas being an inpatient.",
+       "sentence": "This discharge was made on 30-03-2017 after about 3 days of Mrs Anita Thomas being an inpatient."
+      },
+      "kind": "hospital",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "for_refusal",
+      "role": "fact",
+      "why": "The proposal form asked specifically about multiple sclerosis, and the earlier diagnosis was apparently not disclosed.",
+      "source": {
+       "paper": "policy",
+       "page": 1,
+       "start": 464,
+       "end": 529,
+       "quote": "One of the afore-mentioned columns related to multiple sclerosis.",
+       "sentence": "One of the afore-mentioned columns related to multiple sclerosis."
+      },
+      "kind": "policy",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "The family says the 2017 episode was diagnosed as vertigo, not multiple sclerosis.",
+      "source": {
+       "paper": "statement",
+       "page": 1,
+       "start": 27,
+       "end": 97,
+       "quote": "had developed only giddiness and vomiting and was diagnosed as vertigo",
+       "sentence": "On 27-03-2017 Mrs Anita Thomas had developed only giddiness and vomiting and was diagnosed as vertigo and the further diagnosis of Mrs Anita Thomas was multiple sclerosis."
+      },
+      "kind": "family",
+      "weight": "supporting",
+      "saidBy": "family"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "The family says multiple sclerosis was first diagnosed later, though the 2017 MRI note already named it.",
+      "source": {
+       "paper": "statement",
+       "page": 1,
+       "start": 164,
+       "end": 282,
+       "quote": "It is for the first time the Doctors at Vikram Hospital opined that Mrs Anita Thomas is suffering from multiple sclerosis.",
+       "sentence": "It is for the first time the Doctors at Vikram Hospital opined that Mrs Anita Thomas is suffering from multiple sclerosis."
+      },
+      "kind": "family",
+      "weight": "supporting",
+      "saidBy": "family"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "The hospital's stated diagnosis in 2017 was vertigo and white matter disease, not multiple sclerosis by name.",
+      "source": {
+       "paper": "medical",
+       "page": 1,
+       "start": 275,
+       "end": 327,
+       "quote": "DIAGNOSIS: ACUTE VERTIGO WHITE MATTER DISEASE OF CNS",
+       "sentence": "A team of medical experts at Baptist hospital on going through the results of MRI and other medical examination had opined as follows: \"DIAGNOSIS: ACUTE VERTIGO WHITE MATTER DISEASE OF CNS\""
+      },
+      "kind": "hospital",
+      "weight": "supporting",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fairness",
+      "why": "The family says they did not know of any illness to disclose when the policy was taken.",
+      "source": {
+       "paper": "statement",
+       "page": 1,
+       "start": 294,
+       "end": 368,
+       "quote": "the couple had no occasion to mention a problem that would occur in future",
+       "sentence": "Therefore, the couple had no occasion to mention a problem that would occur in future when the insurance policy was taken."
+      },
+      "kind": "family",
+      "weight": "supporting",
+      "saidBy": "family"
+     }
+    ],
+    "verdict": {
+     "status": "BACKED",
+     "because": "The policy has the term and the papers show it applies. There is also a hardship point, which sometimes wins part payment.",
+     "need": null
+    }
+   }
+  ],
+  "dropped": [],
+  "outlook": "WEAK",
+  "calculations": [],
+  "lean": {
+   "side": "REFUSE",
+   "basis": "WORDING"
+  },
+  "nextPaper": null
+ },
+ "draft": {
+  "id": "78b1dff1891c0509d09956faba310d429e36b132149ae5a02023eff36d8e87aa",
+  "to": "insurer",
+  "subject": "Please review my refused health claim",
+  "body": "To the Grievance Officer,\n\nI ask you to review your refusal of my health insurance claim.\n\nI rely on the official rules, which say \"Insurers should provide resolution to the complaint within 14 days along with the reasons for not accepting the complaint with specific reference to the relevant terms and conditions of the policy.\"\n\nPlease review the decision and pay what is due under the policy.\nIf you do not agree, please tell me in writing which policy clause and which facts you rely on.\n\nYours faithfully,\nAnita Thomas",
+  "lines": [
+   {
+    "text": "I ask you to review your refusal of my health insurance claim.",
+    "sources": [],
+    "from": "record"
+   },
+   {
+    "text": "I rely on the official rules, which say \"Insurers should provide resolution to the complaint within 14 days along with the reasons for not accepting the complaint with specific reference to the relevant terms and conditions of the policy.\"",
+    "sources": [
+     {
+      "paper": "rules",
+      "page": 8,
+      "start": 0,
+      "end": 197,
+      "quote": "Insurers should provide resolution to the complaint within 14 days along with the reasons for not accepting the complaint with specific reference to the relevant terms and conditions of the policy.",
+      "sentence": "Insurers should provide resolution to the complaint within 14 days along with the reasons for not accepting the complaint with specific reference to the relevant terms and conditions of the policy."
+     }
+    ]
+   },
+   {
+    "text": "Please review the decision and pay what is due under the policy.",
+    "sources": [],
+    "from": "record"
+   },
+   {
+    "text": "If you do not agree, please tell me in writing which policy clause and which facts you rely on.",
+    "sources": [],
+    "from": "record"
+   }
+  ],
+  "problems": [],
+  "warning": "This is a harder case: the papers support at least one of the insurer's reasons, and that alone can be enough to refuse. The letter does not argue that reason. You can still send it, and families have been paid on cases like this. It only says things the papers or your own record show."
+ },
+ "replyAnswers": {
+  "ack": [
+   "{\"kind\":\"acknowledgement\",\"quote\":\"It has been forwarded to the concerned team and is under review\",\"reasons\":[]}\n"
+  ],
+  "new_reason": [
+   "{\"kind\":\"refused\",\"quote\":\"we maintain our decision to reject the claim\",\"reasons\":[{\"claim\":\"The claim is refused because the hospital admission was not intimated to the insurer within the time required under the policy.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"same_as\":0}]}\n",
+   "{\"reasons\":[{\"claim\":\"The claim is refused because multiple sclerosis was a pre-existing critical illness that was treated or advised on, or first appeared, before the policy started.\",\"quote\":\"any Critical illness for which care, treatment or advice was recommended by or received from a Physician, or which first manifested itself or was contracted before the start of the Policy Period\",\"findings\":[{\"side\":\"for_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"no payment will be made by the Company for any claim directly or indirectly caused by, based on arising out of or howsoever attributable to any Critical illness\",\"why\":\"The policy excludes claims arising from a critical illness that was treated, advised on or first appeared before the policy period.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"for_refusal\",\"role\":\"fact\",\"paper\":\"medical\",\"quote\":\"MRI done outside showed T2 hyper intense lesion in the dorso medial aspect of upper pons (multiple sclerosis).\",\"why\":\"A hospital record from March 2017 already links the MRI lesion to multiple sclerosis.\",\"said_by\":\"record\",\"weight\":\"decisive\"},{\"side\":\"for_refusal\",\"role\":\"fact\",\"paper\":\"medical\",\"quote\":\"This discharge was made on 30-03-2017 after about 3 days of Mrs [NAME 1] being an inpatient.\",\"why\":\"She was treated as an inpatient and sent for neurology review about a month before the policy began on 29-04-2017.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"for_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"Has been diagnosed or is suffering from any symptoms\",\"why\":\"The proposal form asked about diagnosis or symptoms, with a column for multiple sclerosis.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"fact\",\"paper\":\"statement\",\"quote\":\"It is for the first time the Doctors at Vikram Hospital opined that Mrs [NAME 1] is suffering from multiple sclerosis.\",\"why\":\"The family says the multiple sclerosis diagnosis was first made later, so there was nothing to disclose in 2017.\",\"said_by\":\"family\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"fact\",\"paper\":\"medical\",\"quote\":\"DIAGNOSIS: ACUTE VERTIGO WHITE MATTER DISEASE OF CNS\",\"why\":\"The 2017 hospital diagnosis was vertigo and white matter disease, not a firm diagnosis of multiple sclerosis.\",\"said_by\":\"record\",\"weight\":\"supporting\"}]},{\"claim\":\"The claim is refused because the hospital admission was not intimated within the time the policy requires.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"findings\":[{\"side\":\"against_refusal\",\"role\":\"policy_term\",\"paper\":\"rules\",\"quote\":\"the insurers must not repudiate such claims unless and until the reasons of delay are specifically ascertained, recorded and the insurers should satisfy themselves that the delayed claims would have otherwise been rejected even if reported in time.\",\"why\":\"An insurer may not refuse for late intimation without recording the reasons for the delay, and the papers show no such inquiry.\",\"said_by\":\"record\",\"weight\":\"decisive\"}]}],\"dates\":[{\"what\":\"cover_start\",\"date\":\"2017-04-29\",\"paper\":\"policy\",\"quote\":\"Home Suraksha Plus' dated 29-04-2017\",\"first\":false}],\"amounts\":[]}\n",
+   "{\"rebuttals\":[],\"conflicts\":[],\"lean\":{\"reason\":\"The insurer's only stated ground is late intimation, but the papers show no intimation date, no policy time limit and no recorded inquiry into the delay, so the ground is unproven and the circular on delayed claims was not followed.\",\"basis\":\"PROCEDURE\",\"side\":\"PAY\"}}\n"
+  ],
+  "document": [
+   "{\"kind\":\"document_request\",\"quote\":\"please send us the treating doctor's certificate stating since when the illness was known\",\"reasons\":[],\"document\":{\"name\":\"Treating doctor's certificate stating since when the illness was known\",\"quote\":\"please send us the treating doctor's certificate stating since when the illness was known\"}}\n"
+  ],
+  "paid": [
+   "{\"kind\":\"paid\",\"quote\":\"your claim has been approved in full\",\"reasons\":[]}\n"
+  ]
+ }
+}
