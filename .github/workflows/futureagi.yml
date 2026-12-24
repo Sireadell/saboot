@@ -1,0 +1,46 @@
+# Starts a fresh copy of Future AGI on GitHub's machine, sends it our recorded runs, scores them there,
+# and keeps the scores and screenshots. No key of ours is needed: the runs were recorded beforehand.
+name: futureagi
+on:
+  workflow_dispatch:
+  push:
+    paths: ["futureagi/**", ".github/workflows/futureagi.yml"]
+permissions:
+  contents: read
+jobs:
+  trace-and-score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: saboot, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with:
+          repository: future-agi/future-agi
+          ref: 9b929de6662a18e31ef9a0fb05af34a67864f4fa
+          path: future-agi
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Install Future AGI and a browser
+        run: |
+          PASS="$(openssl rand -hex 16)Aa1!"; echo "::add-mask::$PASS"
+          echo "FAGI_ADMIN_EMAIL=admin@example.com" >> "$GITHUB_ENV"; echo "FAGI_ADMIN_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          mkdir -p /tmp/shot/out && cp saboot/futureagi/screenshots.mjs /tmp/shot/
+          (cd /tmp/shot && npm init -y && npm i playwright && npx playwright install --with-deps chromium) > /tmp/browser.log 2>&1 & BROWSER=$!
+          (cd future-agi && FAGI_ADMIN_EMAIL=admin@example.com FAGI_ADMIN_NAME=Admin FAGI_ADMIN_PASSWORD="$PASS" ./bin/install -y --no-telemetry)
+          wait $BROWSER || { tail -40 /tmp/browser.log; exit 1; }
+      - name: Send the runs and score them
+        run: cd saboot && node futureagi/publish.ts futureagi/runs.json /tmp/shot/out
+      - name: Save the scores
+        if: always()
+        run: |
+          cd future-agi && docker compose exec -T postgres psql -U futureagi -d futureagi --csv -c "select c.name as check_name, p.name as project, l.trace_id, l.output_float, l.output_bool, l.status, l.eval_explanation from tracer_eval_logger l join tracer_custom_eval_config c on c.id = l.custom_eval_config_id join tracer_project p on p.id = c.project_id order by 2, 1, 3" | tee /tmp/shot/out/scores.csv
+      - name: Screenshots
+        run: cd /tmp/shot && node screenshots.mjs out/projects.json out
+      - name: Logs on failure
+        if: failure()
+        run: cd future-agi && docker compose ps -a && docker compose logs --tail 60 app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: futureagi, path: /tmp/shot/out }
