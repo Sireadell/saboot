@@ -1,0 +1,52 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "High Court of Delhi",
+  "case": "W.P.(C) 168/2024",
+  "date": "2026-11-18",
+  "url": "https://www.verdictum.in/delhi-high-court/sushma-tyagi-v-hdfc-ergo-general-insurance-company-limited-2026dhc10223-myocardial-infarction-failure-to-sign-mediation-form-1626053",
+  "copy": "Copy of the judgment hosted by Verdictum. Not fetched from the court's own site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "family",
+  "summary": "The court held that the cardiac arrest fell within the policy's Myocardial Infarction cover and that the insurer had not proved an exclusion. It quashed the refusal and awarded the husband's insured share, 50% of the sum insured, with 9% interest and part of the loan interest."
+ },
+ "names": [
+  "Lata Pillai"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The refusal, as described in the decision",
+   "pages": [
+    "Mrs Lata Pillai's claim was repudiated by the insurer vide the Repudiation Letter dated 03.07.2021, wherein it was stated that death caused by cardiac arrest, respiratory failure, bilateral pneumonitis was not covered under the critical illnesses mentioned in the terms and conditions of the policy."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy certificate and policy wording, as quoted in the decision",
+   "pages": [
+    "\"Under Major Medical Illnesses & Procedures Section following illnesses are covered: (1) Cancer (2) End Stage Renal Failure (3) Multiple Sclerosis (4) Major Organ Transplant (5) Heart Valve Replacement (6) Coronary Artery Bypass Graft (7) Stroke (8) Paralysis (9) Myocardial Infarction. In the Certificate wordings the list of Major Medical Illnesses and Procedures enlisted under Section III has 18 illnesses/procedures. However, please note that the coverage provided to You under this Certificate of Insurance is restricted only to the above mentioned 9 Major Medical Illnesses and Procedures.\"\n\n\"Myocardial Infarction (First Heart Attack of Specified Severity): I. The first occurrence of heart attack or myocardial infarction, which means the death of a portion of the heart muscle as a result of inadequate blood supply to the relevant area. The diagnosis for Myocardial Infarction should be evidenced by all of the following criteria: a. A history of typical clinical symptoms consistent with the diagnosis of acute myocardial infarction (For e.g. typical chest pain) b. New characteristic electrocardiogram changes c. Elevation of Infarction specific enzymes, Troponins or other specific biochemical markers. II. The following are excluded: a. Other acute Coronary Syndromes b. Any type of angina pectoris c. A rise in cardiac biomarkers or troponin T or I In absence of overt Ischemic heart disease OR following an intra-arterial cardiac procedure.\""
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Unfortunately, on 20.04.2021, Mrs Lata Pillai's husband suffered cardiac arrest and passed away.\n\nThe refusal records death caused by cardiac arrest, respiratory failure, bilateral pneumonitis"
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "Following the death of her husband, Mrs Lata Pillai filed an insurance claim with the insurer on 29.06.2021 along with supporting documentation, on the grounds that cardiac arrest falls under the ambit of \"Major Medical Illness\" under Section III of the terms of policy [policy number], which includes \"Myocardial Infarction\" as per the policy certificate.\n\nHe further submits that Section III of the terms and conditions of the policy provide that the coverage shall extend to all \"Major Medical Illnesses\" as enumerated in the policy certificate issued by the insurer in favour of Mrs Lata Pillai. He contends that cardiac arrest falls under the category of \"Myocardial Infarction\" under clause 9 and is covered by the policy. However, the insurer has malafidely rejected this claim through a \"jugglery of words\".\n\nFurther, Mrs Lata Pillai submits that \"Myocardial Infarction\" has been defined in Section III of the policy as \"the first occurrence of heart attack or myocardial infarction, which means death of a portion of the heart muscle as a result of inadequate blood supply to the relevant area.\" The learned counsel for Mrs Lata Pillai submits that the insurer has stated in its own counter affidavit that Myocardial Infarction results in impaired blood supply to the heart while cardiac arrest is caused by the immediate cessation of normal blood supply to the heart. Both conditions are related to a disruption in blood supply to the heart and both conditions, in general parlance, are termed as a \"heart attack\".\n\nMrs Lata Pillai further contends that there is a general exclusion clause in the definition of \"Myocardial Infarction\" as per Section III of the policy, but there is no exclusion clause which excludes cardiac arrest from the definition."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "Supreme Court of India",
+  "case": "Civil Appeal No. 8386 of 2015",
+  "date": "2021-12-06",
+  "url": "https://api.sci.gov.in/supremecourt/2015/29525/29525_2015_43_1501_31837_Judgement_06-Dec-2021.pdf",
+  "copy": "Official copy on the Supreme Court's site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "family",
+  "summary": "The Supreme Court held that there was no suppression: the insurer knew of the diabetes when it issued the policy after a medical examination, and the exclusion was read against the insurer. It ordered the medical expenses paid with 6% interest and Rs 1,00,000 costs."
+ },
+ "names": [
+  "Vinod Sethi"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The refusal, as described in the decision (the letter itself is not quoted)",
+   "pages": [
+    "On 22nd August, 2009, Mr Vinod Sethi received a letter from the claims office stating that his claim had been repudiated as Mr Vinod Sethi had a history of hyperlipidaemia and diabetes and the policy did not cover pre-existing conditions and complications arising therefrom."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Proposal form and policy clauses, as quoted in the decision",
+   "pages": [
+    "THE OVERSEAS MEDICLAIM POLICY PROVIDES INDEMNITY FOR EXPENSES NECESSARILY INCURRED FOR IMMEDIATE TREATMENT OF ILLNESS, DISEASES CONTRACTED OR INJURY FIRST SUSTAINED (DURING THE PERIOD OF INSURANCE OF OVERSEAS TRAVEL SUBJECT TO POLICY TERMS & CONDITIONS) AND IN ADDITION ALSO PERSONAL ACCIDENT TOTAL LOSS OF CHECKED BAGGAGE, DELAY OF CHECKED BAGGAGE, LOSS OF PASSPORT AND PERSONAL LIABILITY COVERS (DURING THE PERIOD OF INSURANCE OF OVERSEAS TRAVEL SUBJECT TO POLICY TERMS & CONDITIONS). IN THE ABSENCE OF MEDICAL REPORTS AS SPECIFIED IN ITEM II B SUM INSURED WILL STAND REDUCED TO AN EQUIVALENT AMOUNT OF US $ 10,000 IN RESPECT OF MEDICAL EXPENSES INCURRED THROUGH ILLNESS OR DISEASE ONLY, SUBJECT TO EXCLUSION OF PRE-EXISTING DISEASE. THE ATTENTION OF THE PROPOSER IS DRAWN TO ITEM II (MEDICAL HISTORY) OF THE PROPOSAL FORM ESPECIALLY IN RELATION TO PREVIOUS TREATMENT FOR ILLNESS OR DISEASE SUCH AS RENAL DISORDERS, OR DISEASES CEREBRAL OR VASCULAR STROKES, HEART AILMENT OF ANY KIND, MALIGNANCY, TUBERCULOSES, ENCEPHALITIS, NEUROLOGICAL DISORDERS, GALL BLADDER DISORDER, ARTHRITIS REQUIRING SURGERY AND IF ANY TREATMENT HAS BEEN RECEIVED FOR ANY OF THE ABOVE DISORDERS AT ANY TIME IN THE PAST, SUCH TREATMENT MUST BE DISCLOSED TO THE POLICY ISSUING OFFICE. NEITHER THE INSURERS NOR CLAIMS SETTLING AGENTS SHALL BE RESPONSIBLE FOR THE AVAILABILITY, QUALITY OR RESULTS OF ANY MEDICAL TREATMENT OR THE FAILURE OF THE INSURED TO OBTAIN MEDICA TREATMENT. THE PROPOSAL FORM SHOULD BE COMPLETED TO THE BEST OF YOUR KNOWLEDGE & BELIEF & ALL MATERIAL FACTS SHOULD BE DISCLOSED FAILURE TO DO SO MAY NULLIFY COVER UNDER THE POLICY ISSUED. NOTE: Plan A-1, A-27, A-3 (Worldwide travel excluding USA/Canada) Plan B-1, B-2, B-3 & B-4 (Worldwide travel including USA/Canada) Plan E-1 & E-2 (Corporate Frequent Travel to all destinations including USA/Canada) IF a) The proposer is travelling to USA &/or Canada & is above 40 years, OR b) The proposer is travelling to any other country and is above 60 years, OR c) Answer to questions in II(A) reveal that the proposer had suffered any time the past or is suffering from any disease/illness. The Proposal form should be accompanied with 1) ECG printout with report & 2) fasting blood sugar & urine sugar urine strip test report of any other medical report required by the company etc. along with the attached questionnaire II(B) to be completed & signed by the doctor with minimum M.D. qualification conducting the test. In the absence of such medical tests & reports due to a shortage of time before travel, cover may still be granted subject to a satisfactory proposal form by the sum insured under policy, in respect of expenses incurred for the treatment of illness disease shall be restricted to US $ 10,000 only, which shall not cover the cost of Medical treatment for pre-existing disease. In case of accident however the full sum insured benefit would be available.\n\n\"IMPORTANT Notwithstanding anything stated in the policy it is hereby and agreed that all claims occasioned by, happening through or in consequence of any disease which is existing at the date of commencement of risk, whether specifically declared or not, the proposal form completed by the insured, is excluded from the scope of the policy.\"\n\nA pre-existing condition was defined to mean \"any sickness for which the insured person had sought medical advice or had taken medical treatment in the preceding 10 months prior to the commencement of travel.\""
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Vinod Sethi was medically examined at the instance of the first insurer office insurance company prior to the consideration of his request for issuance of a mediclaim policy. On his medical examination, the report categorically noted that Mr Vinod Sethi had diabetes-type II (also known as diabetes mellitus). No other adverse medical condition was found.\n\nIn the medical exam report, a specific query was sought as to whether any abnormalities were observed in the electrocardiogram test of Mr Vinod Sethi. There was another query regarding any possible illness or disease for which Mr Vinod Sethi may require medical treatment in the ensuing trip to the USA. To both these queries, the doctor who examined Mr Vinod Sethi had answered \"normal\" and \"no\" respectively. The representative of the insurer on receipt of the medical reports assured Mr Vinod Sethi that on verification of the same the policy would be issued.\n\nThereafter, Mr Vinod Sethi boarded a flight to San Francisco, USA on 19th May, 2009 at around 1:00 a.m. from Delhi airport and reached San Francisco on the same day at around 2:00 p.m. (local time). On exiting the customs section at San Francisco airport, Mr Vinod Sethi felt weak and started sweating. His wife got him admitted at the SFO Medical Centre at San Francisco airport and after he received initial medical treatment, he was shifted to the Mills Peninsula Medical Centre (hereinafter referred to as \"Medical Centre\" for the sake of brevity) where angioplasty was performed on Mr Vinod Sethi on 19th May, 2009 and 22nd May and three stents were inserted to remove the blockage from the heart vessels.\n\nDischarge diagnosis, 24th May, 2009: (a) Acute anterior wall myocardial infraction with congestive heart, (b) Diabetes-type II."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "It was contended that Mr Vinod Sethi had no knowledge that he was suffering from hyperlipidaemia at the time of submission of the proposal form. The obligation to disclose any fact extends only when the said fact is known to Mr Vinod Sethi but not otherwise.\n\nMr Vinod Sethi had stated that he was not suffering from hyperlipidaemia and that the same was diagnosed for the first time on 19th May, 2009 at the Medical Centre in San Francisco. The doctor had noted \"hyperlipidaemia\", under the column \"IMPRESSION\", after examining Mr Vinod Sethi on 21st May, 2009, but the same did not find a place under \"discharge diagnosis\" issued to Mr Vinod Sethi on 24th May, 2009. There was no intention to suppress any material fact by Mr Vinod Sethi at the time of filling the proposal form as Mr Vinod Sethi had no knowledge that he was suffering from hyperlipidaemia as on 15th May, 2009, when the proposal form was filled by him.\n\nIt was further contended that the proposal form and the insurance policy did not define the terms \"pre-existing disease,\" \"pre-existing ailment,\" \"pre-existing condition\", \"disease\" or \"illness.\" That query number 2 of part 2 dealing with \"medical history\" in the proposal form namely \"have you ever suffered from any illness or disease up to the date of making this proposal\", was too vague and Mr Vinod Sethi left the column blank.\n\nThat Mr Vinod Sethi had disclosed that he was a diabetic and was on medication and the tests done for the same showed good results."
+   ]
+  }
+ ]
+}

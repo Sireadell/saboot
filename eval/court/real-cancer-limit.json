@@ -1,0 +1,52 @@
+{
+ "note": "Built from a published court judgment. Every page is copied from the judgment. The name is invented and the court's party label (Petitioner) is replaced by it. The papers are not the original documents.",
+ "source": {
+  "court": "High Court of Delhi",
+  "case": "W.P.(C) 11799/2023",
+  "date": "2024-05-03",
+  "url": "https://images.assettype.com/barandbench/2024-05/de6f7e17-4434-495c-aefc-b6e33fbff472/Garima_Singh_v_New_India_Assurance_Co_Ltd___Ors.pdf",
+  "copy": "Copy of the judgment hosted by Bar and Bench. Not fetched from the court's own site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "family",
+  "summary": "The court held that the Rs 2 lakh limit is for immunotherapy injections and does not apply to chemo-immunotherapy, read any doubt against the insurer, ordered the claim paid within four weeks and added Rs 50,000 costs."
+ },
+ "names": [
+  "Kavita Menon"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The refusal, as described in the decision (the letter itself is not quoted)",
+   "pages": [
+    "Mrs Kavita Menon made a claim under the Insurance Policy and the same was denied by the Insurer on the ground that the claim made by Mrs Kavita Menon exceeds the terms of the Policy inasmuch as a claim for treatment for giving Monoclonal Antibody injections, cannot exceed Rs.2 Lakhs."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy clause 3.10, as quoted in the decision",
+   "pages": [
+    "3.10 COVERAGE FOR MODERN TREATMENTS OR PROCEDURES: The following procedures will be covered (wherever medically indicated) either as in patient or as part of day care treatment in a Hospital up to the limit specified against each procedure during the policy period.\n\n3.10.5 Immunotherapy- Monoclonal Antibody to be given as injection. Upto 25% of Sum Insured subject to Maximum Rs 2 Lakh."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "It is stated that in 2021 Mrs Kavita Menon was diagnosed with Stage-IV breast cancer, which, at present, has spread from the primary organ, i.e. breast, to lymph nodes and to both the lungs of Mrs Kavita Menon. It is stated that Mrs Kavita Menon is undergoing Chemo-immunotherapy for the treatment of the disease."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "Mrs Kavita Menon is undergoing Chemo-immunotherapy and the sub limit which is stipulated in the Insurance Policy is only for immunotherapy and had it been the case of the Insurance Company that Chemo-immunotherapy is also covered under the sub limit, the same would have been mentioned in the Insurance Policy."
+   ]
+  }
+ ]
+}

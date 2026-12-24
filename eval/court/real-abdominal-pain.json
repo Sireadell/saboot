@@ -1,0 +1,52 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "District Consumer Disputes Redressal Commission, South Delhi",
+  "case": "Consumer Complaint No. 299/2018",
+  "date": "2026-03-17",
+  "url": "https://www.livelaw.in/pdf_upload/2026/04/08/united-india-insurance--666506.pdf",
+  "copy": "Copy of the order hosted by LiveLaw. Not fetched from the commission's own site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "insurer",
+  "summary": "The commission held the claim was rightly refused under Clause 4.9, the psychiatric exclusion. It ordered only Rs 25,000 for failing to give a written refusal with reasons in time. The treatment money was not awarded."
+ },
+ "names": [
+  "Deepak Arora"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision (the letter itself is not quoted)",
+   "pages": [
+    "As per the record of Mr Deepak Arora and discharge summary of the hospital, it is evident that the daughter of Mr Deepak Arora was suffering from recurrent pain in the abdomen with stress induced reaction hence a psychiatrist was consulted. Therefore claim of Mr Deepak Arora is not payable under exclusion clause No.4.9 of the Policy."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Exclusion clause 4.9, as quoted in the decision",
+   "pages": [
+    "Exclusion Clause 4.9: The company shall not be liable to make any payment under this policy in respect of any expenses whatsoever incurred by any insured person in connection with or in respect of: Convalescence, general debility; run-down conditions or rest cure, obesity treatment and its complication including morbid obesity, Congenital external disease or defect or anomalies, treatment relating to all psychiatric and psychomatic disorder. Infertility, sterility, Venereal disease, intentional self injury and use of intoxication drug/alcohol."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "The patient came to the emergency ward of the hospital on 21.10.2017 and was admitted with complaint of pain in right hypochondrium since last one and half months which had increased since morning on the day of her admission. Patient had no history of fever, vomiting or constipation etc. however the treating doctor considered it prudent to admit her and evaluate her long spanning complaint of abdominal pain as the patient had already been treated in OPD on 14.10.2017 despite of which the patient landed in the emergency ward.\n\nThe admission was also insisted in view of her less food intake. It is further stated that to investigate and diagnose the patient was also referred to and seen by other medical specialists like Paediatric Gastroenterologist, Paediatric Surgeon as well as a Psychiatrist. Patient was discharged on 30.10.2017 after she improved and showed no fresh complaints. Relatives of patient were advised to report back if the problem recurs however post her discharge the patient was never returned as she had fully recovered from her medical condition\n\nPsychiatric review was done on 27.10.2017 and the patient was diagnosed with `Anxiety and Stress with Somatic Symptoms'."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "Mr Deepak Arora took a Mediclaim policy from United India Insurance Co. Ltd. hereinafter referred to as the insurer. 2. It is stated that Mr Deepak Arora along with his wife, son and daughter were covered under the said mediclaim policy. Currency period of the policy is stated to be from 10.06.2017 to 09.06.2018.\n\nIt is stated that Mr Deepak Arora's daughter aged about 14 years got seriously ill and was admitted with the hospital on 21.10.2017 and was discharged on 30.10.2017. Mr Deepak Arora informed the insurer regarding the admission of his daughter in the hospital, the insurer sanctioned Rs.15,000/- to the hospital and assured that further expenses will also be paid. But at the time of discharge the insurer did not pay the final bill raised by the hospital and also withdrew the previous sanctioned amount, resultantly Mr Deepak Arora had to pay Rs.97,446.46 towards the final bill.\n\nMr Deepak Arora's case is that his daughter was admitted with the hospital not for any psychiatry or psychosomatic problem, she was taken to the hospital for pain in her abdomen."
+   ]
+  }
+ ]
+}

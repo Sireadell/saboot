@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "Himachal Pradesh State Consumer Disputes Redressal Commission",
+  "case": "First Appeal No. 115/2022",
+  "date": "2024-09-25",
+  "url": "https://www.livelaw.in/pdf_upload/case-879-naresh-kumar-chabba-vs-united-india-insurance-co-563365.pdf",
+  "copy": "Copy of the order hosted by LiveLaw. Not fetched from the commission's own site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "family",
+  "summary": "The commission held that the policy's own special conditions say clause 4.3 does not apply to Arogya Raksha, and that no pre-existing disease was proved. It ordered Rs 3,71,436 with 9% interest, Rs 40,000 compensation and Rs 30,000 costs."
+ },
+ "names": [
+  "Harish Bedi",
+  "Sunita Bedi"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "Refusal letter dated 08.03.2016, as quoted in the decision",
+   "pages": [
+    "\"The expenses relating to treatment of joint replacement due to degenerative condition and age related Osteoarthritis & Osteoporosis will be covered only after 48 months of continuous coverage.\""
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy exclusions and special conditions, as quoted or described in the decision",
+   "pages": [
+    "Exclusion clause 4.3 of the Health Insurance Policy-Group: during the first four years of the operation of the policy, expenses related to joint replacement are not payable.\n\nSpecial conditions for Group Health Insurance policy AROGYA RAKSHA. EXCLUSIONS: 4.2 In this clause, waiting period of two years shall be read as one year in case of Arogya Raksha. 4.3 This clause is not applicable for Arogya Raksha. 4.13. This clause does not apply for Arogya Raksha.\n\nClause 4.1, as put by the insurer: as per clause 4.1 of the policy, in case of pre-existing disease, the claim is not payable before the period of 48 months."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Harish Bedi purchased a Medi Claim Policy cum Certificate Arogya Raksha Plan-B from opposite party No.1 on 03.06.2015 and paid premium of Rs. 8096/-. Mr Harish Bedi and his wife were covered under the said policy for risk of Rs.5.00 Lacs. Validity period of policy was 03-06-2015 to 31.05.2016. In the month of July wife of Mr Harish Bedi got some movement problem and was taken to Max Super speciality Hospital for check up. Some tests were conducted and she was admitted in the hospital on 11.09.2015 and Mr Harish Bedi paid Rs.2.00 Lacs by cheque. Hospital authorities operated and transplanted both knees on 12-09-2015 and she was discharged from the hospital on 18-09-2015."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "Mr Harish Bedi has taken Medi Claim Policy from the respondent No.1/insurance company. He further submitted that wife of Mr Harish Bedi had undergone knee replacement from Max Hospital. He further submitted that Mr Harish Bedi has submitted bills regarding treatment to the respondent/insurance company but the claim of Mr Harish Bedi was repudiated on the ground that claim was not covered in the first year of the policy, as per clause 4.3 of the insurance policy.\n\nIn rebuttal, the family submitted that the aforesaid clause (clause 4.1) is not applicable for Arogya Raksha policy."
+   ]
+  }
+ ]
+}
