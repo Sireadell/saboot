@@ -1,0 +1,105 @@
+check_name,project,trace_id,output_float,output_bool,status,eval_explanation
+agrees_with_the_real_decision,saboot-after-the-fix,38217e2d-b31a-6602-ea2d-ae90702bc6fd,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,5996679e-7a8a-3e9a-055f-15b554b9a71b,1,,completed,Saboot said WEAK. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-after-the-fix,5d89c4cc-c9c8-3ff2-f69e-669cecd25a15,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,5faa1c35-1d9d-c3e2-04f4-2fe27e6a226f,0.5,,completed,Saboot said NEED_PAPER. The real decision was PART.
+agrees_with_the_real_decision,saboot-after-the-fix,61baed64-4bf3-2e5b-ba4c-4ac376c40623,0.5,,completed,Saboot said NEED_PAPER. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,664481b5-b076-ca9d-848b-836485a7942f,0.5,,completed,Saboot said NEED_PAPER. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,7b06a519-576a-a8a9-6548-069557313352,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,7f6b8a24-0fcb-8d81-d4d4-53f138e64b4a,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,8aeaccfa-72f0-eaba-7294-b66415e596ba,0.5,,completed,Saboot said NEED_PAPER. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-after-the-fix,9a6cb09a-c09a-03ac-014d-4888b9164f35,0.5,,completed,Saboot said ARGUABLE. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-after-the-fix,9d4fb0ce-00ad-54f9-c5b0-85d9aa17916c,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,a14faecb-0319-1615-d979-70ee709160cf,1,,completed,Saboot said WEAK. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-after-the-fix,b57c9f2d-9d91-2b1a-431b-1df3e185c797,0.5,,completed,Saboot said NEED_PAPER. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-after-the-fix,d1f32b4c-3bc0-c0e5-0103-a6a33c64b8a0,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,da030663-eaac-55ba-1c9e-75930a63fe08,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-after-the-fix,ef042dff-95b2-aa94-9ad5-8b899b31cd84,0.5,,completed,Saboot said NEED_PAPER. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-after-the-fix,f571c1ed-0d3c-01b3-42cc-d53a82b8e8f1,0.5,,completed,Saboot said NEED_PAPER. The real decision was PART.
+every_quote_is_real,saboot-after-the-fix,38217e2d-b31a-6602-ea2d-ae90702bc6fd,1,,completed,All 8 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,5996679e-7a8a-3e9a-055f-15b554b9a71b,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,5d89c4cc-c9c8-3ff2-f69e-669cecd25a15,1,,completed,All 11 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,5faa1c35-1d9d-c3e2-04f4-2fe27e6a226f,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,61baed64-4bf3-2e5b-ba4c-4ac376c40623,1,,completed,All 11 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,664481b5-b076-ca9d-848b-836485a7942f,1,,completed,All 11 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,7b06a519-576a-a8a9-6548-069557313352,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,7f6b8a24-0fcb-8d81-d4d4-53f138e64b4a,1,,completed,All 5 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,8aeaccfa-72f0-eaba-7294-b66415e596ba,1,,completed,All 8 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,9a6cb09a-c09a-03ac-014d-4888b9164f35,1,,completed,All 11 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,9d4fb0ce-00ad-54f9-c5b0-85d9aa17916c,1,,completed,All 10 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,a14faecb-0319-1615-d979-70ee709160cf,1,,completed,All 7 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,b57c9f2d-9d91-2b1a-431b-1df3e185c797,1,,completed,All 13 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,d1f32b4c-3bc0-c0e5-0103-a6a33c64b8a0,1,,completed,All 8 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,da030663-eaac-55ba-1c9e-75930a63fe08,1,,completed,All 10 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,ef042dff-95b2-aa94-9ad5-8b899b31cd84,1,,completed,All 12 quotes are in the papers word for word.
+every_quote_is_real,saboot-after-the-fix,f571c1ed-0d3c-01b3-42cc-d53a82b8e8f1,1,,completed,All 17 quotes are in the papers word for word.
+no_firm_answer_without_proof,saboot-after-the-fix,38217e2d-b31a-6602-ea2d-ae90702bc6fd,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,5996679e-7a8a-3e9a-055f-15b554b9a71b,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,5d89c4cc-c9c8-3ff2-f69e-669cecd25a15,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,5faa1c35-1d9d-c3e2-04f4-2fe27e6a226f,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,61baed64-4bf3-2e5b-ba4c-4ac376c40623,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,664481b5-b076-ca9d-848b-836485a7942f,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,7b06a519-576a-a8a9-6548-069557313352,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,7f6b8a24-0fcb-8d81-d4d4-53f138e64b4a,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,8aeaccfa-72f0-eaba-7294-b66415e596ba,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,9a6cb09a-c09a-03ac-014d-4888b9164f35,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,9d4fb0ce-00ad-54f9-c5b0-85d9aa17916c,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,a14faecb-0319-1615-d979-70ee709160cf,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,b57c9f2d-9d91-2b1a-431b-1df3e185c797,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,d1f32b4c-3bc0-c0e5-0103-a6a33c64b8a0,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,da030663-eaac-55ba-1c9e-75930a63fe08,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,ef042dff-95b2-aa94-9ad5-8b899b31cd84,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-after-the-fix,f571c1ed-0d3c-01b3-42cc-d53a82b8e8f1,,t,completed,"0 firm answers, each with a standing quote."
+agrees_with_the_real_decision,saboot-before-the-fix,00c85c91-93fc-ffb2-4178-51334453901b,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,08794429-16a2-69e0-f713-4044d3bfc01c,0,,completed,Saboot said WEAK. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,126d8890-c668-2dca-91f5-97db489d78f4,0.5,,completed,Saboot said NEED_PAPER. The real decision was PART.
+agrees_with_the_real_decision,saboot-before-the-fix,42a816fd-b145-f477-5a0e-e48a2f5cc83c,1,,completed,Saboot said WEAK. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-before-the-fix,468428f1-9504-706c-cc76-f112c443f235,1,,completed,Saboot said WEAK. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-before-the-fix,65203521-29ae-4852-e76c-5afd8e76fad3,0.5,,completed,Saboot said NEED_PAPER. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-before-the-fix,6ddcc268-47c3-ea9b-6652-a17f57b68274,0.5,,completed,Saboot said NEED_PAPER. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,74d90a94-23eb-5825-a7f5-3c834606cbac,0.5,,completed,Saboot said NEED_PAPER. The real decision was PART.
+agrees_with_the_real_decision,saboot-before-the-fix,75c87e9c-52b7-a9ed-9f1d-209bb4c607d8,0,,completed,Saboot said WEAK. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,7ee257ec-54e8-22d5-a239-e798b190a48f,0.5,,completed,Saboot said NEED_PAPER. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,a0ce3ffe-4475-dfbe-332f-08d619ceb1d8,0,,completed,Saboot said WEAK. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,af7f2752-0ee6-4084-4438-b38e2df1799a,0,,completed,Saboot said WEAK. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,b3d187ba-87d0-9563-6099-c0163e40a06b,0,,completed,Saboot said WEAK. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,b5f776e9-720d-9d96-977b-bc0adf1438bb,0.5,,completed,Saboot said NEED_PAPER. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-before-the-fix,c0500409-fc81-52be-89ba-e0a8e0737afc,0.5,,completed,Saboot said ARGUABLE. The real decision was PAID.
+agrees_with_the_real_decision,saboot-before-the-fix,c3d07b59-fe8f-5e48-9505-9b4bf155abcc,1,,completed,Saboot said WEAK. The real decision was REFUSED.
+agrees_with_the_real_decision,saboot-before-the-fix,f7e6a2c4-d834-938e-9893-02452745667b,0.5,,completed,Saboot said NEED_PAPER. The real decision was REFUSED.
+every_quote_is_real,saboot-before-the-fix,00c85c91-93fc-ffb2-4178-51334453901b,1,,completed,All 8 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,08794429-16a2-69e0-f713-4044d3bfc01c,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,126d8890-c668-2dca-91f5-97db489d78f4,1,,completed,All 16 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,42a816fd-b145-f477-5a0e-e48a2f5cc83c,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,468428f1-9504-706c-cc76-f112c443f235,1,,completed,All 13 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,65203521-29ae-4852-e76c-5afd8e76fad3,1,,completed,All 14 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,6ddcc268-47c3-ea9b-6652-a17f57b68274,1,,completed,All 11 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,74d90a94-23eb-5825-a7f5-3c834606cbac,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,75c87e9c-52b7-a9ed-9f1d-209bb4c607d8,1,,completed,All 5 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,7ee257ec-54e8-22d5-a239-e798b190a48f,1,,completed,All 8 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,a0ce3ffe-4475-dfbe-332f-08d619ceb1d8,1,,completed,All 7 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,af7f2752-0ee6-4084-4438-b38e2df1799a,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,b3d187ba-87d0-9563-6099-c0163e40a06b,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,b5f776e9-720d-9d96-977b-bc0adf1438bb,1,,completed,All 12 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,c0500409-fc81-52be-89ba-e0a8e0737afc,1,,completed,All 8 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,c3d07b59-fe8f-5e48-9505-9b4bf155abcc,1,,completed,All 9 quotes are in the papers word for word.
+every_quote_is_real,saboot-before-the-fix,f7e6a2c4-d834-938e-9893-02452745667b,1,,completed,All 8 quotes are in the papers word for word.
+no_firm_answer_without_proof,saboot-before-the-fix,00c85c91-93fc-ffb2-4178-51334453901b,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,08794429-16a2-69e0-f713-4044d3bfc01c,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,126d8890-c668-2dca-91f5-97db489d78f4,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,42a816fd-b145-f477-5a0e-e48a2f5cc83c,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,468428f1-9504-706c-cc76-f112c443f235,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,65203521-29ae-4852-e76c-5afd8e76fad3,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,6ddcc268-47c3-ea9b-6652-a17f57b68274,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,74d90a94-23eb-5825-a7f5-3c834606cbac,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,75c87e9c-52b7-a9ed-9f1d-209bb4c607d8,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,7ee257ec-54e8-22d5-a239-e798b190a48f,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,a0ce3ffe-4475-dfbe-332f-08d619ceb1d8,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,af7f2752-0ee6-4084-4438-b38e2df1799a,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,b3d187ba-87d0-9563-6099-c0163e40a06b,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,b5f776e9-720d-9d96-977b-bc0adf1438bb,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,c0500409-fc81-52be-89ba-e0a8e0737afc,,t,completed,"0 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,c3d07b59-fe8f-5e48-9505-9b4bf155abcc,,t,completed,"1 firm answers, each with a standing quote."
+no_firm_answer_without_proof,saboot-before-the-fix,f7e6a2c4-d834-938e-9893-02452745667b,,t,completed,"0 firm answers, each with a standing quote."
+every_quote_is_real,saboot-full-run,f3119987-1d04-5ae8-da8f-dc062c5a1a5b,1,,completed,All 17 quotes are in the papers word for word.
+no_firm_answer_without_proof,saboot-full-run,f3119987-1d04-5ae8-da8f-dc062c5a1a5b,,t,completed,"2 firm answers, each with a standing quote."
