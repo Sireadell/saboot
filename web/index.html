@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saboot: answer a refused health insurance claim, with proof</title>
+<meta name="description" content="Saboot checks each reason in a health insurance refusal against your own papers and helps you answer it.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#app" data-t="skip">Skip to the case</a>
+<header>
+  <div class="wrap head">
+    <div>
+      <p class="brand">Saboot <span lang="hi">सबूत</span></p>
+      <p class="tagline" data-t="tagline">A refused health insurance claim, answered with proof from your own papers.</p>
+    </div>
+    <button type="button" id="lang" class="quiet">हिन्दी</button>
+  </div>
+  <p class="wrap legal" data-t="legal">This is information to help you, not legal advice.</p>
+  <p class="wrap legal" id="hi-note" data-t="hiNote" hidden></p>
+</header>
+<main id="app" class="wrap" tabindex="-1"><p data-t="loading">Loading…</p></main>
+<noscript><p class="wrap">This site needs JavaScript to show your case.</p></noscript>
+<p id="say" class="sr" role="status" aria-live="polite"></p>
+<dialog id="viewer" aria-labelledby="viewer-title"></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
