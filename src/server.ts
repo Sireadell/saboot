@@ -314,7 +314,11 @@ export function createApp(options: Options = {}): Server {
     s.used = now();
 
     if (method === "GET" && !action) return reply(res, 200, view(s));
-    if (method === "GET" && action === "pack") return reply(res, 200, { ...ombudsmanPack(s.state, dayFor(s)), today: dayFor(s), inbox: "test" });
+    if (method === "GET" && action === "pack") {
+      const pack = ombudsmanPack(s.state, dayFor(s));
+      // The "not legal advice" line lives in the README, not on the page.
+      return reply(res, 200, { ...pack, filing: pack.filing.replace(/\s*This is information, not legal advice\./, ""), today: dayFor(s), inbox: "test" });
+    }
     if (method === "DELETE" && !action) { sessions.delete(m[1]); return reply(res, 200, { deleted: true }); }
     if (method !== "POST" || !action) throw new Refuse(405, "That cannot be done here.");
 

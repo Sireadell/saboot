@@ -179,6 +179,7 @@ test("approval covers one exact text, and any change voids it", async () => {
     const pack = (await a.call(`/api/cases/${id}/pack`)).body;
     assert.equal(pack.ready, true);
     assert.match(pack.complaint.body, /Insurance Ombudsman/);
+    assert.doesNotMatch(JSON.stringify(pack), /legal advice/);
   } finally { a.close(); }
 });
 

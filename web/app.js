@@ -10,6 +10,8 @@ let form = {};
 let opened = {};
 
 const t = (key, more = {}) => Object.entries(more).reduce((s, [k, v]) => s.replace(`{${k}}`, v), WORDS[key]?.[lang === "hi" ? 1 : 0] ?? WORDS[key]?.[0] ?? key);
+// A count of one has its own wording.
+const count = (key, n) => t(n === 1 ? `${key}1` : key, { n });
 const niceDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const money = (n) => `Rs. ${Number(n).toLocaleString("en-IN")}`;
 
@@ -209,8 +211,8 @@ function strip() {
   const aside = r.reasons.flatMap((x) => x.findings).filter((f) => f.rebutted).length + overruled.length;
   const step = (title, text) => h("li", {}, h("strong", {}, title), h("span", {}, text));
   return h("ol", { class: "strip", "aria-label": t("how") },
-    step(t("howRead"), t("howReadN", { n: r.reasons.length })),
-    step(t("howArgue"), t("howArgueN", { n: aside })),
+    step(t("howRead"), count("howReadN", r.reasons.length)),
+    step(t("howArgue"), count("howArgueN", aside)),
     step(t("howQuote"), t("howQuoteN", { n: quotes.size - missing.length, m: missing.length })));
 }
 
@@ -311,8 +313,8 @@ function quotes(x, i) {
   const sides = [["helpsYou", "against_refusal"], ["helpsThem", "for_refusal"]].map(([key, side]) => [key, strongest(x.findings.filter((f) => f.side === side))]);
   const rest = sides.filter(([, list]) => list.length > 1);
   return [
-    sides.map(([key, list]) => h("div", { class: "side" }, h("h4", {}, t(key)), list.length ? h("ul", {}, finding(list[0])) : h("p", { class: "muted" }, t("nothing")))),
-    rest.length > 0 && opener(`q${i}`, t("showAll", { n: x.findings.length }), rest.map(([key, list]) => h("div", { class: "side" }, h("h4", {}, t(key)), h("ul", {}, list.slice(1).map(finding))))),
+    sides.map(([key, list]) => h("div", { class: `side ${key}` }, h("h4", {}, t(key)), list.length ? h("ul", {}, finding(list[0])) : h("p", { class: "muted" }, t("nothing")))),
+    rest.length > 0 && opener(`q${i}`, t("showAll", { n: x.findings.length }), rest.map(([key, list]) => h("div", { class: `side ${key}` }, h("h4", {}, t(key)), h("ul", {}, list.slice(1).map(finding))))),
   ];
 }
 
@@ -421,7 +423,7 @@ function record() {
   const s = data.status;
   return h("div", {},
     s.changes.map((c) => en("p", { class: "banner" }, c.note)),
-    (s.complainedOn || s.claimed !== null) && h("section", { class: "card" }, h("h2", {}, t("dates")),
+    (s.complainedOn || s.claimed !== null) && h("section", { class: "card" }, h("h2", {}, t(s.complainedOn || s.window ? "dates" : "moneyTitle")),
       s.complainedOn && h("p", {}, t("complained", { date: niceDate(s.complainedOn) })),
       s.window && h("p", {}, t("window", { from: niceDate(s.window.from), until: niceDate(s.window.until) })),
       s.claimed !== null && h("p", {}, t("claimed", { a: money(s.claimed), b: money(s.paid), c: money(s.unpaid) }))),
@@ -528,8 +530,7 @@ function packPage() {
     h("h2", {}, t("packPapers")),
     en("ol", {}, p.papers.map((x) => h("li", {}, `${x.title} (${x.pages})`))),
     h("h2", {}, t("packMissing")),
-    en("ul", {}, p.missing.map((m) => h("li", {}, m))),
-    h("p", { class: "muted" }, t("legal")));
+    en("ul", {}, p.missing.map((m) => h("li", {}, m))));
 }
 
 function draw() {

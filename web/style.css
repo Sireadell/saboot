@@ -78,7 +78,10 @@ label.choice { display: flex; gap: .6rem; align-items: center; font-weight: 400;
 .reason-head h3 { margin: 0; }
 .status { font-weight: 700; font-size: .9rem; color: var(--c); background: var(--b); border: 1.5px solid var(--c); border-radius: .3rem; padding: .1rem .55rem; }
 .claim { font-weight: 700; }
-.cite { display: block; width: 100%; text-align: left; margin: .4rem 0; border: 1px solid var(--line); border-left: 3px solid var(--main); border-radius: .35rem; background: #fbfaf5; font-weight: 400; color: var(--ink); }
+.cite { display: block; width: 100%; text-align: left; margin: .4rem 0; border: 1px solid var(--line); border-left: 3px solid #8a938d; border-radius: .35rem; background: #fbfaf5; font-weight: 400; color: var(--ink); }
+/* Green is the family's side, red the insurer's. A knocked out quote's answer stays neutral. */
+.side.helpsYou li > .cite { border-left-color: var(--good); }
+.side.helpsThem li > .cite { border-left-color: var(--bad); }
 .cite .q { display: block; font-family: Georgia, "Times New Roman", serif; }
 .cite .where { display: block; font-size: .82rem; color: var(--main-dark); text-decoration: underline; }
 summary { cursor: pointer; font-weight: 600; padding: .55rem 0; color: var(--main-dark); }
@@ -121,6 +124,8 @@ blockquote { margin: .25rem 0; padding-left: .8rem; border-left: 3px solid var(-
 .quote .q { font-family: Georgia, "Times New Roman", serif; font-size: 1rem; line-height: 1.5; }
 .quote.says mark { background: var(--bad-bg); box-shadow: 0 2px 0 var(--bad); }
 .quote.answers mark { background: var(--good-bg); box-shadow: 0 2px 0 var(--good); }
+/* The family's answer is the point of the page, so it gets more room than the rest. */
+.quote.answers .q { -webkit-line-clamp: 5; line-clamp: 5; }
 .why-line { font-size: .88rem; color: var(--soft); -webkit-line-clamp: 2; line-clamp: 2; }
 .quote .where { font-size: .8rem; color: var(--main-dark); text-decoration: underline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .all { margin: .25rem 0 0; }
