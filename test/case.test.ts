@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Ask } from "../src/agent.ts";
-import {
+import { onlyStands,
   addPaper, approve, caseRules, check, confirmPayment, letterDate, setLetterDate, uncheckedSentences, draftLetter, markFiled, markSentByFamily, newCase, nextStep, ombudsmanPack,
   paymentMissing, receive, recordAward, send, skipPaper, standing, type CaseState, type Draft,
 } from "../src/case.ts";
@@ -254,6 +254,16 @@ test("the same refusal again goes to the ombudsman at once, with no change noted
   assert.equal(state.report!.reasons.length, 1);
   assert.equal(kind(state, "2025-01-15"), "file_ombudsman");
   assert.equal(nextStep(state, "2025-01-15").due, "2026-01-15");
+});
+
+test("saying the decision stands is not a new reason", async () => {
+  const { state, ai } = await complained({ replies: [{ kind: "refused", quote: "we maintain our decision to reject the claim", reasons: [{ claim: "Repeats the refusal.", quote: "we maintain our decision to reject the claim", same_as: 0 }] }] });
+  const r = await receive(state, "After review we maintain our decision to reject the claim.", ai.ask, noTrace, "2025-01-15");
+  assert.deepEqual(r.changed, []);
+  assert.equal(r.reply, "refused");
+  assert.equal(kind(state, "2025-01-15"), "file_ombudsman");
+  assert.ok(!onlyStands("We maintain our decision as the illness existed before the policy"));
+  assert.ok(!onlyStands("intimation of the hospital admission was not given within the time required under the policy"));
 });
 
 test("a new reason is found, checked against the papers and noted", async () => {

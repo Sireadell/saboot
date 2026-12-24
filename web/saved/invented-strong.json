@@ -1,11 +1,11 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "model": "sonnet",
  "report": {
   "reasons": [
    {
     "reason": {
-     "claim": "The claim is refused because the heart attack is said to be related to diabetes, a pre-existing disease excluded under clause 4.1.",
+     "claim": "The heart attack is linked to diabetes, a pre-existing disease excluded under clause 4.1.",
      "source": {
       "paper": "letter",
       "page": 1,
@@ -19,13 +19,13 @@
      {
       "side": "against_refusal",
       "role": "policy_term",
-      "why": "The exclusion lasts only 36 months from the first policy, and that period has ended.",
+      "why": "The exclusion lasts only until 36 months of continuous cover from the first policy have passed.",
       "source": {
        "paper": "policy",
        "page": 2,
-       "start": 104,
-       "end": 174,
-       "quote": "until 36 months of continuous cover have passed since the first policy",
+       "start": 26,
+       "end": 175,
+       "quote": "Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy.",
        "sentence": "Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy."
       },
       "kind": "policy",
@@ -35,7 +35,7 @@
      {
       "side": "against_refusal",
       "role": "fact",
-      "why": "Cover ran unbroken from June 2018, about 76 months before the November 2024 admission, which is well past 36 months.",
+      "why": "Cover has run without a break since June 2018, far more than 36 months before the November 2024 admission.",
       "source": {
        "paper": "policy",
        "page": 1,
@@ -45,13 +45,13 @@
        "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
       },
       "kind": "policy",
-      "weight": "supporting",
+      "weight": "decisive",
       "saidBy": "record"
      },
      {
       "side": "for_refusal",
       "role": "fact",
-      "why": "The diabetes was diagnosed before the policy began, so it is a pre-existing condition.",
+      "why": "The hospital records diabetes as existing before the first policy began.",
       "source": {
        "paper": "discharge",
        "page": 1,
@@ -67,7 +67,7 @@
      {
       "side": "against_refusal",
       "role": "fact",
-      "why": "The record shows no earlier heart disease, so the link between the heart attack and diabetes is only the insurer's claim.",
+      "why": "The hospital records no earlier heart condition, and nothing in the papers shows the heart attack was a direct complication of diabetes.",
       "source": {
        "paper": "discharge",
        "page": 1,
@@ -83,19 +83,20 @@
     ],
     "verdict": {
      "status": "CONTRADICTED",
-     "because": "By the dates in the papers the waiting period had ended. The papers speak against this reason.",
-     "need": null
+     "because": "By the dates in the papers the waiting period had ended.",
+     "need": null,
+     "settled": true
     }
    },
    {
     "reason": {
-     "claim": "The claim is refused because diabetes was not disclosed in the proposal form, which the insurer calls material non-disclosure.",
+     "claim": "Diabetes was not disclosed in the proposal form, which is a material non-disclosure.",
      "source": {
       "paper": "letter",
       "page": 1,
       "start": 174,
-      "end": 260,
-      "quote": "you did not disclose diabetes in the proposal form, which is a material non-disclosure",
+      "end": 261,
+      "quote": "you did not disclose diabetes in the proposal form, which is a material non-disclosure.",
       "sentence": "The heart attack is related to diabetes, a pre-existing disease excluded under clause 4.1. Further, you did not disclose diabetes in the proposal form, which is a material non-disclosure."
      }
     },
@@ -103,13 +104,13 @@
      {
       "side": "against_refusal",
       "role": "policy_term",
-      "why": "After 60 continuous months of cover, a claim cannot be contested for non-disclosure unless fraud is established, and cover had run about 76 months.",
+      "why": "After 60 continuous months of cover the policy bars contesting a claim for non-disclosure unless fraud is established.",
       "source": {
        "paper": "policy",
        "page": 2,
-       "start": 230,
-       "end": 327,
-       "quote": "no claim shall be contested for non-disclosure or misrepresentation, except for established fraud",
+       "start": 193,
+       "end": 328,
+       "quote": "After 60 continuous months of cover, no claim shall be contested for non-disclosure or misrepresentation, except for established fraud.",
        "sentence": "After 60 continuous months of cover, no claim shall be contested for non-disclosure or misrepresentation, except for established fraud."
       },
       "kind": "policy",
@@ -119,23 +120,55 @@
      {
       "side": "against_refusal",
       "role": "policy_term",
-      "why": "The official rules also bar contesting a claim for non-disclosure after sixty continuous months of cover.",
+      "why": "The official rules bar contesting a claim for non-disclosure after sixty continuous months, and the letter alleges no established fraud.",
       "source": {
        "paper": "rules",
        "page": 1,
-       "start": 122,
-       "end": 265,
-       "quote": "no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud",
+       "start": 0,
+       "end": 266,
+       "quote": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud.",
        "sentence": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud."
       },
       "kind": "other",
-      "weight": "supporting",
+      "weight": "decisive",
       "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fact",
+      "why": "About 78 months of continuous cover had passed by the November 2024 admission, beyond the 60-month moratorium.",
+      "source": {
+       "paper": "policy",
+       "page": 1,
+       "start": 88,
+       "end": 159,
+       "quote": "First policy with us: 10 June 2018, renewed every year without a break.",
+       "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
+      },
+      "kind": "policy",
+      "weight": "decisive",
+      "saidBy": "record"
+     },
+     {
+      "side": "against_refusal",
+      "role": "fairness",
+      "why": "The family says it told the agent about the diabetes and was advised not to write it down.",
+      "source": {
+       "paper": "statement",
+       "page": 1,
+       "start": 0,
+       "end": 84,
+       "quote": "We told the agent about the diabetes in 2018. He said it did not need to be written.",
+       "sentence": "We told the agent about the diabetes in 2018. He said it did not need to be written."
+      },
+      "kind": "family",
+      "weight": "supporting",
+      "saidBy": "family"
      },
      {
       "side": "for_refusal",
       "role": "fact",
-      "why": "Diabetes existed before the policy began in 2018, so it could have been disclosed.",
+      "why": "Diabetes pre-dated the 2018 proposal, so the non-disclosure allegation has a factual basis.",
       "source": {
        "paper": "discharge",
        "page": 1,
@@ -147,28 +180,13 @@
       "kind": "hospital",
       "weight": "supporting",
       "saidBy": "record"
-     },
-     {
-      "side": "against_refusal",
-      "role": "fairness",
-      "why": "The family says the agent told them diabetes need not be written down, so the omission may not be their fault.",
-      "source": {
-       "paper": "statement",
-       "page": 1,
-       "start": 46,
-       "end": 84,
-       "quote": "He said it did not need to be written.",
-       "sentence": "He said it did not need to be written."
-      },
-      "kind": "family",
-      "weight": "supporting",
-      "saidBy": "family"
      }
     ],
     "verdict": {
      "status": "CONTRADICTED",
-     "because": "The papers speak against this reason. There is also a hardship point, which sometimes wins part payment.",
-     "need": null
+     "because": "An official rule speaks against this reason. There is also a hardship point, which sometimes wins part payment.",
+     "need": null,
+     "settled": true
     }
    }
   ],
@@ -196,7 +214,7 @@
       "sentence": "Admitted 3 November 2024 with acute myocardial infarction."
      }
     ],
-    "text": "Cover ran 76 whole months, from 2018-06-10 to the admission on 2024-11-03."
+    "text": "Cover ran at least 76 whole months, from 2018-06-10 to the admission on 2024-11-03."
    },
    {
     "what": "moratorium",
@@ -228,9 +246,9 @@
      {
       "paper": "policy",
       "page": 2,
-      "start": 104,
-      "end": 174,
-      "quote": "until 36 months of continuous cover have passed since the first policy",
+      "start": 26,
+      "end": 175,
+      "quote": "Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy.",
       "sentence": "Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy."
      },
      {
@@ -260,10 +278,10 @@
   "nextPaper": null
  },
  "draft": {
-  "id": "377dc7ef761bd5d484388da423abbbbccfdb98bde0b8b96d6544efdec6a22000",
+  "id": "1d688c63637d238105a2239e421f43daa495d4a770a2b2b5765059b989e00beb",
   "to": "insurer",
   "subject": "Please review my refused health claim (Rs. 2,40,000)",
-  "body": "To the Grievance Officer,\n\nI ask you to review your refusal of my health insurance claim for Rs. 2,40,000.\n\nI note that the refusal rests on clause 4.1, which says expenses for a pre-existing disease are excluded until 36 months of continuous cover have passed since the first policy.\nI state that my first policy with the insurer began on 10 June 2018 and was renewed every year without a break.\nMy admission was on 3 November 2024, so the 36 months of continuous cover named in the exclusion had ended before I was admitted.\nThe discharge summary records no earlier heart disease, so I ask the insurer to show its proof that the heart attack is related to diabetes.\nI rely on clause 4.2 of the policy, which says that after 60 continuous months of cover no claim shall be contested for non-disclosure or misrepresentation except for established fraud.\nThe insurer has called my case a material non-disclosure, so I ask it to show its proof of established fraud, which is the exception its own clause 4.2 allows.\nI state that we told the agent about the diabetes in 2018 and that he said it did not need to be written.\n\nPlease review the decision and pay what is due under the policy.\nIf you do not agree, please tell me in writing which policy clause and which facts you rely on.\n\nYours faithfully,\nMeena Kulkarni",
+  "body": "To the Grievance Officer,\n\nI ask you to review your refusal of my health insurance claim for Rs. 2,40,000.\n\nI rely on clause 4.1, which says expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy.\nI state that my first policy with the insurer began on 10 June 2018 and was renewed every year without a break, and the hospital records my admission on 3 November 2024, so the 36 months in clause 4.1 had passed before I was admitted.\nThe hospital records \"No earlier heart disease.\", and I ask the insurer to show its proof that my heart attack was a direct complication of diabetes.\nI rely on clause 4.2, which says that after 60 continuous months of cover, no claim shall be contested for non-disclosure or misrepresentation, except for established fraud.\nI state that my cover began with the first policy on 10 June 2018 and ran without a break to my admission on 3 November 2024, so the 60 continuous months in clause 4.2 were complete when I was admitted.\nThe official rules say the same: \"no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud\" after sixty continuous months, and I ask the insurer to show its proof of any established fraud.\n\nPlease review the decision and pay what is due under the policy.\nIf you do not agree, please tell me in writing which policy clause and which facts you rely on.\n\nYours faithfully,\nMeena Kulkarni",
   "lines": [
    {
     "text": "I ask you to review your refusal of my health insurance claim for Rs. 2,40,000.",
@@ -280,7 +298,7 @@
     "from": "record"
    },
    {
-    "text": "I note that the refusal rests on clause 4.1, which says expenses for a pre-existing disease are excluded until 36 months of continuous cover have passed since the first policy.",
+    "text": "I rely on clause 4.1, which says expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy.",
     "sources": [
      {
       "paper": "policy",
@@ -293,7 +311,7 @@
     ]
    },
    {
-    "text": "I state that my first policy with the insurer began on 10 June 2018 and was renewed every year without a break.",
+    "text": "I state that my first policy with the insurer began on 10 June 2018 and was renewed every year without a break, and the hospital records my admission on 3 November 2024, so the 36 months in clause 4.1 had passed before I was admitted.",
     "sources": [
      {
       "paper": "policy",
@@ -302,12 +320,7 @@
       "end": 159,
       "quote": "First policy with us: 10 June 2018, renewed every year without a break.",
       "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
-     }
-    ]
-   },
-   {
-    "text": "My admission was on 3 November 2024, so the 36 months of continuous cover named in the exclusion had ended before I was admitted.",
-    "sources": [
+     },
      {
       "paper": "discharge",
       "page": 1,
@@ -318,24 +331,16 @@
      },
      {
       "paper": "policy",
-      "page": 1,
-      "start": 88,
-      "end": 159,
-      "quote": "First policy with us: 10 June 2018, renewed every year without a break.",
-      "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
-     },
-     {
-      "paper": "policy",
       "page": 2,
-      "start": 104,
-      "end": 174,
-      "quote": "until 36 months of continuous cover have passed since the first policy",
-      "sentence": "Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy."
+      "start": 0,
+      "end": 175,
+      "quote": "4.1 Pre-existing disease. Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy.",
+      "sentence": "4.1 Pre-existing disease. Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy."
      }
     ]
    },
    {
-    "text": "The discharge summary records no earlier heart disease, so I ask the insurer to show its proof that the heart attack is related to diabetes.",
+    "text": "The hospital records \"No earlier heart disease.\", and I ask the insurer to show its proof that my heart attack was a direct complication of diabetes.",
     "sources": [
      {
       "paper": "discharge",
@@ -344,11 +349,19 @@
       "end": 245,
       "quote": "No earlier heart disease.",
       "sentence": "No earlier heart disease."
+     },
+     {
+      "paper": "policy",
+      "page": 2,
+      "start": 26,
+      "end": 103,
+      "quote": "Expenses for a pre-existing disease and its direct complications are excluded",
+      "sentence": "Expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed since the first policy."
      }
     ]
    },
    {
-    "text": "I rely on clause 4.2 of the policy, which says that after 60 continuous months of cover no claim shall be contested for non-disclosure or misrepresentation except for established fraud.",
+    "text": "I rely on clause 4.2, which says that after 60 continuous months of cover, no claim shall be contested for non-disclosure or misrepresentation, except for established fraud.",
     "sources": [
      {
       "paper": "policy",
@@ -361,15 +374,23 @@
     ]
    },
    {
-    "text": "The insurer has called my case a material non-disclosure, so I ask it to show its proof of established fraud, which is the exception its own clause 4.2 allows.",
+    "text": "I state that my cover began with the first policy on 10 June 2018 and ran without a break to my admission on 3 November 2024, so the 60 continuous months in clause 4.2 were complete when I was admitted.",
     "sources": [
      {
-      "paper": "letter",
+      "paper": "policy",
       "page": 1,
-      "start": 180,
-      "end": 267,
-      "quote": "you did not disclose diabetes in the proposal form, which is a material non-disclosure.",
-      "sentence": "The heart attack is related to diabetes, a pre-existing disease excluded under clause 4.1. Further, you did not disclose diabetes in the proposal form, which is a material non-disclosure."
+      "start": 88,
+      "end": 159,
+      "quote": "First policy with us: 10 June 2018, renewed every year without a break.",
+      "sentence": "First policy with us: 10 June 2018, renewed every year without a break."
+     },
+     {
+      "paper": "discharge",
+      "page": 1,
+      "start": 50,
+      "end": 108,
+      "quote": "Admitted 3 November 2024 with acute myocardial infarction.",
+      "sentence": "Admitted 3 November 2024 with acute myocardial infarction."
      },
      {
       "paper": "policy",
@@ -382,15 +403,15 @@
     ]
    },
    {
-    "text": "I state that we told the agent about the diabetes in 2018 and that he said it did not need to be written.",
+    "text": "The official rules say the same: \"no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud\" after sixty continuous months, and I ask the insurer to show its proof of any established fraud.",
     "sources": [
      {
-      "paper": "statement",
+      "paper": "rules",
       "page": 1,
       "start": 0,
-      "end": 84,
-      "quote": "We told the agent about the diabetes in 2018. He said it did not need to be written.",
-      "sentence": "We told the agent about the diabetes in 2018. He said it did not need to be written."
+      "end": 266,
+      "quote": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud.",
+      "sentence": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud."
      }
     ]
    },
@@ -406,18 +427,17 @@
    }
   ],
   "problems": [
-   "Removed \"My cover began on 10 June 2018 and my admission was on 3 November 2024, so the 60 continuous months were complete when I was admitted.\" because these are not in the words it cites: 60.",
-   "Removed \"The official rules in force say the same, that after sixty continuous months no claim is contestable for non-disclosure or misrepresentation except on grounds of established fraud.\" because it mentions rules without a source that says so."
+   "Removed \"I state that we told the agent about the diabetes in 2018.\" because it gives something away."
   ]
  },
  "replyAnswers": {
   "ack": [
-   "{\"kind\":\"acknowledgement\",\"quote\":\"We acknowledge receipt of your representation\",\"reasons\":[]}\n"
+   "{\"kind\":\"acknowledgement\",\"quote\":\"We acknowledge receipt of your representation.\",\"reasons\":[]}\n"
   ],
   "new_reason": [
-   "{\"kind\":\"refused\",\"quote\":\"we maintain our decision to reject the claim\",\"reasons\":[{\"claim\":\"The claim is refused because intimation of the hospital admission was not given within the time required under the policy.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"same_as\":0}]}\n",
-   "{\"reasons\":[{\"claim\":\"The claim is refused because the insurer was not told of the hospital admission within the time the policy requires.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy.\",\"findings\":[{\"side\":\"for_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"The insurer must be told of a planned admission at least 48 hours before, and of an emergency within 24 hours.\",\"why\":\"The policy sets a notice deadline, which is the wording the insurer relies on.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"policy_term\",\"paper\":\"rules\",\"quote\":\"No claim shall be rejected or closed for want of documents or for delayed intimation of claim.\",\"why\":\"The official rules say a claim cannot be rejected because intimation was late, which defeats this ground.\",\"said_by\":\"record\",\"weight\":\"decisive\"},{\"side\":\"against_refusal\",\"role\":\"fact\",\"paper\":\"discharge\",\"quote\":\"Admitted 3 November 2024 with acute myocardial infarction. Angioplasty done 3 November 2024.\",\"why\":\"The admission was a heart attack treated at once, so it was an emergency and not a planned admission.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"procedure\",\"paper\":\"reply-1\",\"quote\":\"not given within the time required under the policy.\",\"why\":\"The message names no clause, no date of intimation and no length of delay.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"procedure\",\"paper\":\"rules\",\"quote\":\"details shall be conveyed to the claimant along with full details giving reference to the specific terms and conditions of the policy document.\",\"why\":\"The insurer must cite the specific policy terms, and the message does not.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"fairness\",\"paper\":\"discharge\",\"quote\":\"Admitted 3 November 2024 with acute myocardial infarction.\",\"why\":\"A patient in a cardiac emergency and her family could reasonably be slow to notify the insurer.\",\"said_by\":\"record\",\"weight\":\"supporting\"}]}],\"dates\":[{\"what\":\"cover_start\",\"date\":\"2018-06-10\",\"paper\":\"policy\",\"quote\":\"First policy with us: 10 June 2018, renewed every year without a break.\",\"first\":false},{\"what\":\"admission\",\"date\":\"2024-11-03\",\"paper\":\"discharge\",\"quote\":\"Admitted 3 November 2024 with acute myocardial infarction.\",\"first\":false}],\"amounts\":[]}\n",
-   "{\"rebuttals\":[{\"finding\":1,\"paper\":\"rules\",\"quote\":\"No claim shall be rejected or closed for want of documents or for delayed intimation of claim.\"}],\"lean\":{\"reason\":\"The insurer's only stated ground is late intimation, and the official rules in force bar rejecting a claim for delayed intimation, so the refusal likely fails.\",\"basis\":\"WORDING\",\"side\":\"PAY\"}}\n"
+   "{\"kind\":\"refused\",\"quote\":\"we maintain our decision to reject the claim\",\"reasons\":[{\"claim\":\"The reply repeats the earlier refusal after reviewing the representation, without giving a new ground for it.\",\"quote\":\"we maintain our decision to reject the claim\",\"same_as\":0},{\"claim\":\"Intimation of the hospital admission was not given within the time required under the policy.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"same_as\":0}]}\n",
+   "{\"reasons\":[{\"claim\":\"The insurer says it was not told of the hospital admission within the time the policy requires.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy.\",\"findings\":[{\"side\":\"for_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"The insurer must be told of a planned admission at least 48 hours before, and of an emergency within 24 hours.\",\"why\":\"The policy sets a notice deadline of 48 hours for planned admissions and 24 hours for emergencies.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"policy_term\",\"paper\":\"rules\",\"quote\":\"No claim shall be rejected or closed for want of documents or for delayed intimation of claim.\",\"why\":\"The official rule bars rejecting a claim for delayed intimation, so the notice clause cannot support refusal.\",\"said_by\":\"record\",\"weight\":\"decisive\"},{\"side\":\"against_refusal\",\"role\":\"fact\",\"paper\":\"discharge\",\"quote\":\"Admitted 3 November 2024 with acute myocardial infarction.\",\"why\":\"A heart attack admission was an emergency, so the 24-hour notice limit applied rather than the 48-hour limit, and it leaves little time to give notice.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"procedure\",\"paper\":\"reply-1\",\"quote\":\"We also observe that intimation of the hospital admission was not given within the time required under the policy.\",\"why\":\"The letter does not say when intimation was given or how late it was, so the allegation is not backed by any record.\",\"said_by\":\"insurer\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"fairness\",\"paper\":\"discharge\",\"quote\":\"Angioplasty done 3 November 2024.\",\"why\":\"Emergency angioplasty on the day of admission shows the family had urgent medical matters to deal with.\",\"said_by\":\"record\",\"weight\":\"supporting\"}]}],\"dates\":[{\"what\":\"cover_start\",\"date\":\"2018-06-10\",\"paper\":\"policy\",\"quote\":\"First policy with us: 10 June 2018, renewed every year without a break.\",\"first\":false},{\"what\":\"admission\",\"date\":\"2024-11-03\",\"paper\":\"discharge\",\"quote\":\"Admitted 3 November 2024 with acute myocardial infarction.\",\"first\":false}],\"amounts\":[]}\n",
+   "{\"rebuttals\":[],\"conflicts\":[{\"finding\":1,\"paper\":\"rules\",\"quote\":\"No claim shall be rejected or closed for want of documents or for delayed intimation of claim.\",\"reasonable\":true}],\"lean\":{\"reason\":\"The official rule bars rejecting a claim for delayed intimation, and the insurer's letter gives no date or lateness for the notice, so the notice ground is unlikely to stand.\",\"basis\":\"WORDING\",\"side\":\"PAY\"}}\n"
   ],
   "document": [
    "{\"kind\":\"document_request\",\"quote\":\"please send us the treating doctor's certificate stating since when the illness was known\",\"reasons\":[],\"document\":{\"name\":\"Treating doctor's certificate stating since when the illness was known\",\"quote\":\"send us the treating doctor's certificate stating since when the illness was known\"}}\n"

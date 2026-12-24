@@ -1,11 +1,11 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "model": "sonnet",
  "report": {
   "reasons": [
    {
     "reason": {
-     "claim": "The Zoladex and Xgeva injections did not need hospitalisation, so they are out-patient treatment and not covered under a policy that pays only for hospitalisation.",
+     "claim": "The Zoladex and Xgeva injections did not require hospitalisation, so they are out-patient treatment and the policy, which covers only treatment involving hospitalisation, does not pay for them.",
      "source": {
       "paper": "letter",
       "page": 1,
@@ -19,23 +19,31 @@
      {
       "side": "for_refusal",
       "role": "policy_term",
-      "why": "The policy defines hospitalisation as admission for at least 24 consecutive hours, apart from specified day care procedures.",
+      "why": "The policy defines hospitalisation as admission for at least 24 consecutive hours, except for specified day care procedures.",
       "source": {
        "paper": "policy",
        "page": 1,
-       "start": 463,
+       "start": 447,
        "end": 566,
-       "quote": "Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours",
+       "quote": "HOSPITALISATION Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours",
        "sentence": "Clause 2.19: HOSPITALISATION Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours except for the specified day care procedures/treatment, were such admission could be for a period of less than 24 consecutive hours."
       },
       "kind": "policy",
       "weight": "supporting",
-      "saidBy": "record"
+      "saidBy": "record",
+      "pulledBy": {
+       "paper": "policy",
+       "page": 1,
+       "start": 214,
+       "end": 250,
+       "quote": "because of technological advancement",
+       "sentence": "Clause 2.10: DAY CARE TREATMENT-Day care treatment means the medical treatment and/or surgical procedure which is-i.Undertaken under general or local anaesthesia in a hospital/day care centre in less than 24 hours because of technological advancement and ii."
+      }
      },
      {
       "side": "for_refusal",
       "role": "policy_term",
-      "why": "The day care definition expressly excludes treatment normally taken on an outpatient basis.",
+      "why": "The day care definition expressly leaves out treatment normally taken on an outpatient basis, which supports the insurer's view.",
       "source": {
        "paper": "policy",
        "page": 1,
@@ -67,14 +75,14 @@
      {
       "side": "against_refusal",
       "role": "policy_term",
-      "why": "The day care definition covers treatment that takes under 24 hours because of technological advancement, which supports the family's argument.",
+      "why": "Day care treatment covers procedures done in under 24 hours because of technological advancement that would earlier have needed longer hospitalisation, so lack of a 24-hour stay is not by itself a bar.",
       "source": {
        "paper": "policy",
        "page": 1,
-       "start": 116,
-       "end": 250,
-       "quote": "Undertaken under general or local anaesthesia in a hospital/day care centre in less than 24 hours because of technological advancement",
-       "sentence": "Clause 2.10: DAY CARE TREATMENT-Day care treatment means the medical treatment and/or surgical procedure which is-i.Undertaken under general or local anaesthesia in a hospital/day care centre in less than 24 hours because of technological advancement and ii."
+       "start": 259,
+       "end": 335,
+       "quote": "Which would have otherwise required a hospitalisation of more than 24 hours.",
+       "sentence": "Which would have otherwise required a hospitalisation of more than 24 hours."
       },
       "kind": "policy",
       "weight": "supporting",
@@ -91,7 +99,7 @@
      {
       "side": "against_refusal",
       "role": "policy_term",
-      "why": "The hospitalisation clause allows admissions of under 24 hours for day care procedures, so a 24-hour stay is not always required.",
+      "why": "The hospitalisation definition itself allows admission of under 24 hours for day care procedures.",
       "source": {
        "paper": "policy",
        "page": 1,
@@ -107,39 +115,39 @@
      {
       "side": "against_refusal",
       "role": "fact",
-      "why": "The injections were prescribed by the treating doctors as continuing treatment for Stage IV prostate cancer.",
+      "why": "The family argues that advances in medicine explain the lack of hospital stay and do not make the treatment non-medical.",
       "source": {
-       "paper": "medical",
+       "paper": "statement",
        "page": 1,
-       "start": 183,
-       "end": 295,
-       "quote": "he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months.",
-       "sentence": "During the course of such treatment, he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months."
+       "start": 509,
+       "end": 702,
+       "quote": "The fact that a treatment can now be safely administered without hospitalisation cannot, by itself, convert the treatment into something other than medical treatment for the underlying disease.",
+       "sentence": "The fact that a treatment can now be safely administered without hospitalisation cannot, by itself, convert the treatment into something other than medical treatment for the underlying disease."
       },
-      "kind": "hospital",
+      "kind": "family",
       "weight": "supporting",
-      "saidBy": "record"
+      "saidBy": "family"
      },
      {
       "side": "against_refusal",
       "role": "fact",
-      "why": "The records show hospital admissions on dates that appear to match the quarterly injection schedule, which may mean the injections were given during admissions.",
+      "why": "The insurer paid for related chemotherapy, and the injections were prescribed as continuing treatment after it.",
       "source": {
-       "paper": "medical",
+       "paper": "statement",
        "page": 1,
-       "start": 297,
-       "end": 434,
-       "quote": "Mr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021, incurring expenditure of Rs.71,252/-.",
-       "sentence": "Mr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021, incurring expenditure of Rs.71,252/-."
+       "start": 0,
+       "end": 85,
+       "quote": "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer.",
+       "sentence": "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer."
       },
-      "kind": "hospital",
+      "kind": "family",
       "weight": "supporting",
-      "saidBy": "record"
+      "saidBy": "family"
      },
      {
       "side": "against_refusal",
       "role": "fairness",
-      "why": "The family says he had no choice but to take the injections, as they were prescribed for a serious illness.",
+      "why": "The injections were prescribed by doctors for Stage IV cancer and were not a voluntary choice by the patient.",
       "source": {
        "paper": "statement",
        "page": 1,
@@ -155,23 +163,23 @@
      {
       "side": "against_refusal",
       "role": "fact",
-      "why": "The insurer paid for the related chemotherapy, which shows it treated the course of treatment as covered in part.",
+      "why": "The records show the injections were doctor-advised continuing treatment for Stage IV prostate cancer.",
       "source": {
-       "paper": "statement",
+       "paper": "medical",
        "page": 1,
-       "start": 0,
-       "end": 85,
-       "quote": "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer.",
-       "sentence": "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer."
+       "start": 183,
+       "end": 295,
+       "quote": "he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months.",
+       "sentence": "During the course of such treatment, he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months."
       },
-      "kind": "family",
+      "kind": "hospital",
       "weight": "supporting",
-      "saidBy": "family"
+      "saidBy": "record"
      }
     ],
     "verdict": {
-     "status": "NOT_PROVED",
-     "because": "The papers point the insurer's way, but nothing in them settles it. There is also a hardship point, which sometimes wins part payment.",
+     "status": "DISPUTED",
+     "because": "The insurer has a term and the facts fit it, but other wording can be read the other way: \"because of technological advancement\". There is also a hardship point, which sometimes wins part payment.",
      "need": null
     }
    }
@@ -186,10 +194,10 @@
   "nextPaper": null
  },
  "draft": {
-  "id": "686839c56ca4dab8e157e4f1c0424d17b5d7c76074575376555dc6a883a12a6c",
+  "id": "f24011c89b8c0a75dce9c3a229005ba3ee1a6b44f2f823e590d64e00650d9717",
   "to": "insurer",
   "subject": "Please review my refused health claim (Rs. 2,85,470)",
-  "body": "To the Grievance Officer,\n\nI ask you to review your refusal of my health insurance claim for Rs. 2,85,470.\n\nI state that the Zoladex and Xgeva injections were part of my family member's continuing treatment, as the medical record says \"he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months.\"\nI state that he was medically required to take these injections, because he \"was medically advised and required to undergo the injections as part of the treatment prescribed for his serious medical condition.\"\nI point out that the policy's own hospitalisation clause does not demand 24 hours in every case, and I ask the insurer to show that this treatment falls outside it.\nThe medical record shows hospital admissions, including that \"Mr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021,\" and I ask the insurer to show that the injections were not given during such admissions.\nThe refusal rests on the insurer's contention that \"administration of the injections Zoladex and Xgeva did not require hospitalisation,\" and I ask the insurer to prove that contention against the policy wording.\nUnder the official rules, where a claim is refused, \"details shall be conveyed to the claimant along with full details giving reference to the specific terms and conditions of the policy document,\" and I ask the insurer to give me those details for this refusal.\n\nPlease review the decision and pay what is due under the policy.\nIf you do not agree, please tell me in writing which policy clause and which facts you rely on.\n\nYours faithfully,\nSuresh Rao",
+  "body": "To the Grievance Officer,\n\nI ask you to review your refusal of my health insurance claim for Rs. 2,85,470.\n\nI state that the Zoladex and Xgeva injections were prescribed by the treating doctors as part of the continuing treatment after the chemotherapy cycles.\nThe medical record shows that he was advised to continue these injections after chemotherapy for his Stage IV prostate cancer.\nI note that the policy's own definition of hospitalisation allows admission for less than 24 hours in the case of specified day care procedures, and I ask the insurer to show why that wording does not apply here.\nI note that the policy's day care wording refers to treatment given in less than 24 hours because of technological advancement, and I ask the insurer to show that this wording does not cover these injections.\nI state that the lack of a hospital stay is because of advances in medicine and does not turn medical treatment for the disease into something else.\nI state that the insurer itself reimbursed the chemotherapy expenses, and these injections were prescribed as the continuing treatment after that chemotherapy.\nI ask the insurer to show, with the exact policy words, how its stand that the injections were out-patient treatment removes them from cover, since its refusal letters rest on that stand.\n\nPlease review the decision and pay what is due under the policy.\nIf you do not agree, please tell me in writing which policy clause and which facts you rely on.\n\nYours faithfully,\nSuresh Rao",
   "lines": [
    {
     "text": "I ask you to review your refusal of my health insurance claim for Rs. 2,85,470.",
@@ -206,80 +214,101 @@
     "from": "record"
    },
    {
-    "text": "I state that the Zoladex and Xgeva injections were part of my family member's continuing treatment, as the medical record says \"he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months.\"",
+    "text": "I state that the Zoladex and Xgeva injections were prescribed by the treating doctors as part of the continuing treatment after the chemotherapy cycles.",
+    "sources": [
+     {
+      "paper": "statement",
+      "page": 1,
+      "start": 173,
+      "end": 288,
+      "quote": "which were prescribed by the treating doctors as part of the continuing treatment following the chemotherapy cycles",
+      "sentence": "The dispute is confined to the expenses incurred towards Zoladex and Xgeva injections, which were prescribed by the treating doctors as part of the continuing treatment following the chemotherapy cycles."
+     }
+    ]
+   },
+   {
+    "text": "The medical record shows that he was advised to continue these injections after chemotherapy for his Stage IV prostate cancer.",
     "sources": [
      {
       "paper": "medical",
       "page": 1,
       "start": 185,
-      "end": 297,
-      "quote": "he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months.",
+      "end": 296,
+      "quote": "he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months",
       "sentence": "During the course of such treatment, he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months."
-     }
-    ]
-   },
-   {
-    "text": "I state that he was medically required to take these injections, because he \"was medically advised and required to undergo the injections as part of the treatment prescribed for his serious medical condition.\"",
-    "sources": [
+     },
      {
-      "paper": "statement",
+      "paper": "medical",
       "page": 1,
-      "start": 827,
-      "end": 961,
-      "quote": "He was medically advised and required to undergo the injections as part of the treatment prescribed for his serious medical condition.",
-      "sentence": "He was medically advised and required to undergo the injections as part of the treatment prescribed for his serious medical condition."
+      "start": 18,
+      "end": 67,
+      "quote": "suffering from Stage IV carcinoma of the prostate",
+      "sentence": "Mr Suresh Rao was suffering from Stage IV carcinoma of the prostate and had undergone treatment at HCG Hospital, Bengaluru, including chemotherapy."
      }
     ]
    },
    {
-    "text": "I point out that the policy's own hospitalisation clause does not demand 24 hours in every case, and I ask the insurer to show that this treatment falls outside it.",
+    "text": "I note that the policy's own definition of hospitalisation allows admission for less than 24 hours in the case of specified day care procedures, and I ask the insurer to show why that wording does not apply here.",
     "sources": [
      {
       "paper": "policy",
       "page": 1,
-      "start": 434,
-      "end": 699,
-      "quote": "Clause 2.19: HOSPITALISATION Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours except for the specified day care procedures/treatment, were such admission could be for a period of less than 24 consecutive hours.",
+      "start": 567,
+      "end": 698,
+      "quote": "except for the specified day care procedures/treatment, were such admission could be for a period of less than 24 consecutive hours",
       "sentence": "Clause 2.19: HOSPITALISATION Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours except for the specified day care procedures/treatment, were such admission could be for a period of less than 24 consecutive hours."
      }
     ]
    },
    {
-    "text": "The medical record shows hospital admissions, including that \"Mr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021,\" and I ask the insurer to show that the injections were not given during such admissions.",
+    "text": "I note that the policy's day care wording refers to treatment given in less than 24 hours because of technological advancement, and I ask the insurer to show that this wording does not cover these injections.",
     "sources": [
      {
-      "paper": "medical",
+      "paper": "policy",
       "page": 1,
-      "start": 299,
-      "end": 399,
-      "quote": "Mr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021",
-      "sentence": "Mr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021, incurring expenditure of Rs.71,252/-."
+      "start": 192,
+      "end": 250,
+      "quote": "in less than 24 hours because of technological advancement",
+      "sentence": "Clause 2.10: DAY CARE TREATMENT-Day care treatment means the medical treatment and/or surgical procedure which is-i.Undertaken under general or local anaesthesia in a hospital/day care centre in less than 24 hours because of technological advancement and ii."
      }
     ]
    },
    {
-    "text": "The refusal rests on the insurer's contention that \"administration of the injections Zoladex and Xgeva did not require hospitalisation,\" and I ask the insurer to prove that contention against the policy wording.",
+    "text": "I state that the lack of a hospital stay is because of advances in medicine and does not turn medical treatment for the disease into something else.",
+    "sources": [
+     {
+      "paper": "statement",
+      "page": 1,
+      "start": 592,
+      "end": 703,
+      "quote": "cannot, by itself, convert the treatment into something other than medical treatment for the underlying disease",
+      "sentence": "The fact that a treatment can now be safely administered without hospitalisation cannot, by itself, convert the treatment into something other than medical treatment for the underlying disease."
+     }
+    ]
+   },
+   {
+    "text": "I state that the insurer itself reimbursed the chemotherapy expenses, and these injections were prescribed as the continuing treatment after that chemotherapy.",
+    "sources": [
+     {
+      "paper": "statement",
+      "page": 1,
+      "start": 0,
+      "end": 85,
+      "quote": "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer.",
+      "sentence": "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer."
+     }
+    ]
+   },
+   {
+    "text": "I ask the insurer to show, with the exact policy words, how its stand that the injections were out-patient treatment removes them from cover, since its refusal letters rest on that stand.",
     "sources": [
      {
       "paper": "letter",
       "page": 1,
-      "start": 283,
-      "end": 365,
-      "quote": "administration of the injections Zoladex and Xgeva did not require hospitalisation",
+      "start": 382,
+      "end": 429,
+      "quote": "the treatment constituted out-patient treatment",
       "sentence": "Their principal contention was that administration of the injections Zoladex and Xgeva did not require hospitalisation and, therefore, the treatment constituted out-patient treatment."
-     }
-    ]
-   },
-   {
-    "text": "Under the official rules, where a claim is refused, \"details shall be conveyed to the claimant along with full details giving reference to the specific terms and conditions of the policy document,\" and I ask the insurer to give me those details for this refusal.",
-    "sources": [
-     {
-      "paper": "rules",
-      "page": 5,
-      "start": 58,
-      "end": 201,
-      "quote": "details shall be conveyed to the claimant along with full details giving reference to the specific terms and conditions of the policy document.",
-      "sentence": "In case, the claim is repudiated or disallowed partially, details shall be conveyed to the claimant along with full details giving reference to the specific terms and conditions of the policy document."
      }
     ]
    },
@@ -295,8 +324,23 @@
    }
   ],
   "problems": [
-   "Removed \"I state that the insurer treated this course of treatment as covered in part, since \"The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer.\"\" because it gives something away."
+   "Removed \"I state that I did not choose this treatment voluntarily, because the doctors advised and required it for his serious medical condition.\" because it says more than its source does."
   ]
  },
- "replyAnswers": {}
+ "replyAnswers": {
+  "ack": [
+   "{\"kind\":\"acknowledgement\",\"quote\":\"We acknowledge receipt of your representation.\",\"reasons\":[]}\n"
+  ],
+  "new_reason": [
+   "{\"kind\":\"refused\",\"quote\":\"we maintain our decision to reject the claim\",\"reasons\":[{\"claim\":\"The insurer maintains its earlier rejection of the claim after reviewing the representation, without giving a new ground (repeats the earlier refusal, but does not restate the out-patient reason).\",\"quote\":\"we maintain our decision to reject the claim\",\"same_as\":0},{\"claim\":\"Intimation of the hospital admission was not given within the time required under the policy.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"same_as\":0}]}\n",
+   "{\"reasons\":[{\"claim\":\"The Zoladex and Xgeva injection expenses are rejected because the injections were given without a qualifying hospitalisation or day care admission.\",\"quote\":\"we maintain our decision to reject the claim\",\"findings\":[{\"side\":\"for_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours\",\"why\":\"The policy defines hospitalisation as an admission of at least 24 consecutive in-patient hours, except for specified day care procedures.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"for_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"Treatment normally taken on an outpatient basis is not included in the scope of this definition.\",\"why\":\"The day care definition excludes treatment normally taken on an outpatient basis.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"for_refusal\",\"role\":\"fact\",\"paper\":\"statement\",\"quote\":\"the injections were administered without requiring Mr [NAME 1] to be hospitalised\",\"why\":\"The family accepts that the injections were given without hospitalisation.\",\"said_by\":\"family\",\"weight\":\"decisive\"},{\"side\":\"against_refusal\",\"role\":\"policy_term\",\"paper\":\"policy\",\"quote\":\"Which would have otherwise required a hospitalisation of more than 24 hours.\",\"why\":\"The day care definition covers treatment that would once have needed a long stay and is now given in under 24 hours, which the family says fits these injections.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"fact\",\"paper\":\"statement\",\"quote\":\"The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer.\",\"why\":\"The insurer paid for the chemotherapy of the same illness, so only the follow-up injections are disputed.\",\"said_by\":\"family\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"fairness\",\"paper\":\"statement\",\"quote\":\"He was medically advised and required to undergo the injections as part of the treatment prescribed\",\"why\":\"The injections were prescribed by doctors for Stage IV cancer, not chosen by the patient.\",\"said_by\":\"family\",\"weight\":\"supporting\"}]},{\"claim\":\"The claim is rejected because the hospital admission was not intimated to the insurer within the time the policy requires.\",\"quote\":\"intimation of the hospital admission was not given within the time required under the policy\",\"findings\":[{\"side\":\"against_refusal\",\"role\":\"procedure\",\"paper\":\"reply-1\",\"quote\":\"We also observe that intimation of the hospital admission was not given\",\"why\":\"The letter raises late intimation as an added ground without naming the policy clause, the time limit or the date intimation was actually given.\",\"said_by\":\"record\",\"weight\":\"supporting\"},{\"side\":\"against_refusal\",\"role\":\"policy_term\",\"paper\":\"rules\",\"quote\":\"the insurers must not repudiate such claims unless and until the reasons of delay are specifically ascertained, recorded\",\"why\":\"An insurer may not reject a claim for delay without ascertaining and recording the reasons for it, and the letter shows no such inquiry.\",\"said_by\":\"record\",\"weight\":\"decisive\"}]}],\"dates\":[],\"amounts\":[]}\n",
+   "{\"rebuttals\":[],\"conflicts\":[{\"finding\":1,\"paper\":\"policy\",\"quote\":\"except for the specified day care procedures/treatment\",\"reasonable\":false},{\"finding\":2,\"paper\":\"policy\",\"quote\":\"because of technological advancement\",\"reasonable\":false}],\"lean\":{\"reason\":\"The injections were admittedly given without hospitalisation and are normally outpatient treatment, so the hospitalisation and day care definitions do not cover them, and the late-intimation ground is unsupported but not needed to uphold the refusal.\",\"basis\":\"WORDING\",\"side\":\"REFUSE\"}}\n"
+  ],
+  "document": [
+   "{\"kind\":\"document_request\",\"quote\":\"please send us the treating doctor's certificate stating since when the illness was known\",\"reasons\":[],\"document\":{\"name\":\"Treating doctor's certificate stating since when the illness was known\",\"quote\":\"send us the treating doctor's certificate stating since when the illness was known\"}}\n"
+  ],
+  "paid": [
+   "{\"kind\":\"paid\",\"quote\":\"your claim has been approved in full\",\"reasons\":[]}\n"
+  ]
+ }
 }
