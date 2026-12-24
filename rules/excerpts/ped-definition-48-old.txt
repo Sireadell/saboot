@@ -1,0 +1,13 @@
+Source: IRDAI Master Circular on Standardization of Health Insurance Products, IRDAI/HLT/REG/CIR/193/07/2020, 22 July 2020
+Address: https://irdai.gov.in/documents/37343/366029/Master+Circular+on+Standardization+of+Health+Insurance+Products.pdf/40548736-71a8-1b76-e28d-0df899407e1e?version=1.2&t=1665033878433&download=true
+Place: Clause 33 definition (see also the corrigendum of 28 August 2020)
+Opened: 2026-12-24
+---
+33. Pre-Existing Disease (not applicable for Overseas Travel Insurance):
+   Pre-existing Disease means any condition, ailment, injury or disease:
+      a) That is/are diagnosed by a physician within 48 months prior to the effective
+         date of the policy issued by the insurer or
+     b) For which medical advice or treatment was recommended by, or received from,
+         a physician within 48 months prior to the effective date of the policy or its
+         reinstatement.
+         (Life Insurers may define norms for applicability of PED at reinstatement).

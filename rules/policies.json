@@ -1,0 +1,90 @@
+{
+ "note": "Short excerpts from policy wordings on insurers' own sites. They are examples of wording, not the rules. Always check the family's own policy and schedule. Page numbers are PDF page numbers.",
+ "policies": [
+  {
+   "insurer": "HDFC ERGO General Insurance",
+   "product": "my: Optima Secure, Policy Wording",
+   "version": "UIN HDFHLIP25041V062425",
+   "url": "https://www.hdfcergo.com/docs/default-source/downloads/policy-wordings/health/optima-secure-revision-pw.pdf",
+   "opened": "2026-12-24",
+   "clauses": [
+    {
+     "topic": "pre-existing disease",
+     "pdfPage": 28,
+     "text": "Pre-Existing Diseases: Code - Excl01 i. Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months (Unless specified otherwise in the Policy Schedule) of continuous coverage after the date of inception of the first policy with insurer. ii. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase. iii. If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations, then waiting period for the same would be reduced to the extent of prior coverage. iv. Coverage under the Policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer."
+    },
+    {
+     "topic": "specified disease waiting period",
+     "pdfPage": 28,
+     "text": "Specified Disease/Procedure waiting period: Code - Excl02 i. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Policy with us. This exclusion shall not be applicable for claims arising due to an Accident."
+    },
+    {
+     "topic": "moratorium",
+     "pdfPage": 34,
+     "text": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of sums insured only on the enhanced limits."
+    },
+    {
+     "topic": "room rent",
+     "pdfPage": 12,
+     "text": "Proportionate deduction on Room Rent: In case the Insured Person is admitted in a room that exceeds the category/limit stipulated in the Policy Schedule, the reimbursement/payment of Room Rent charges including all Associated Medical Expenses incurred at Hospital shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent charges. This condition is not applicable in respect of Hospitals where differential billing for Associated Medical Expenses is not followed based on Room Rent."
+    },
+    {
+     "topic": "notice",
+     "pdfPage": 41,
+     "text": "a. Within 24 hours from the date of emergency Hospitalization required or before the Insured Person's discharge from Hospital, whichever is earlier. b. At least 48 hours prior to admission in Hospital in case of a planned Hospitalization or decision to avail treatment under Section B-1.2 (Home Health Care)."
+    },
+    {
+     "topic": "exclusion: cosmetic surgery",
+     "pdfPage": 31,
+     "text": "Cosmetic or plastic Surgery: Code - Excl08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Necessary Treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitioner."
+    }
+   ],
+   "from": "official insurer site"
+  },
+  {
+   "insurer": "Bajaj Allianz General Insurance (Bajaj General)",
+   "product": "Health Guard, Policy Wordings",
+   "version": "UIN BAJHLIP25035V072425",
+   "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Policy-Wordings-print.pdf",
+   "opened": "2026-12-24",
+   "clauses": [
+    {
+     "topic": "pre-existing disease",
+     "pdfPage": 13,
+     "text": "Pre-existing Diseases waiting period (Excl01): a.Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first Health Guard Policy with us. b.In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase. c. If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations then waiting period for the same would be reduced to the extent of prior coverage. d.Coverage under the Policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Us."
+    },
+    {
+     "topic": "specified disease waiting period",
+     "pdfPage": 13,
+     "text": "Specified disease/procedure waiting period (Excl02): a.Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Health Guard Policy with Us. This exclusion shall not be applicable for claims arising due to an Accident."
+    },
+    {
+     "topic": "moratorium",
+     "pdfPage": 4,
+     "text": "After completion of sixty continuous months of coverage (including Portability and Migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as Moratorium period. The Moratorium would be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of sums insured only on the enhanced limits."
+    },
+    {
+     "topic": "room rent",
+     "pdfPage": 7,
+     "text": "Room rent and Boarding expenses as provided by the Hospital/Nursing Home subject to below limits Silver Plan - Up to 1% of Sum Insured per day (Excluding Cumulative Bonus) Gold Plan and Platinum Plan - Sum Insured 3 lacs to 7.5 lacs- maximum eligible room is Single Private Air-Conditioned room - Sum Insured 10 Lacs and above - eligible for any room category ii. If admitted in ICU, the Company will pay up to actual ICU expenses provided by Hospital."
+    },
+    {
+     "topic": "notice (cashless, emergency)",
+     "pdfPage": 22,
+     "text": "In case any treatment or procedure is to be taken on an Emergency basis, You or Your representative must intimate Us in writing immediately within 24 hours of hospitalization."
+    },
+    {
+     "topic": "notice (reimbursement)",
+     "pdfPage": 22,
+     "text": "You or some one claiming on Your behalf must inform Us in writing immediately within 48 hours of hospitalization in case of emergency hospitalization and 48 hours prior to hospitalization in case of planned hospitalization"
+    },
+    {
+     "topic": "exclusion: cosmetic surgery",
+     "pdfPage": 14,
+     "text": "Cosmetic or plastic Surgery (Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the Insured Person. For this to be considered a medical necessity, it must be certified by the attending Medical Practitioner."
+    }
+   ],
+   "from": "official insurer site"
+  }
+ ]
+}

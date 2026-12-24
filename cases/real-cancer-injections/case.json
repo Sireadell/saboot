@@ -1,0 +1,52 @@
+{
+ "note": "Built from a published court order. Every page is copied from the order. Names are invented, and the court's party labels (respondent No.1, the petitioners) are replaced by a name and 'the insurer'. The papers are not the original documents.",
+ "source": {
+  "court": "High Court of Karnataka at Bengaluru",
+  "case": "Writ Petition No. 14682 of 2024 (GM-RES)",
+  "date": "2026-09-01",
+  "url": "https://www.livelaw.in/pdf_upload/2026/09/07/med-insurance-698510.pdf",
+  "copy": "Copy of the court order hosted by LiveLaw. Not fetched from the court's own site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "family",
+  "summary": "The court refused to disturb an award ordering the insurer to pay Rs 2,85,470 with 6% interest, and added Rs 50,000 costs against the insurer. Not being admitted to hospital did not by itself defeat a claim for injections that were part of the continuing treatment of the insured cancer."
+ },
+ "names": [
+  "Suresh Rao"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "Refusal letters of 2022, as described in the decision (the letters themselves are not quoted)",
+   "pages": [
+    "The insurer had issued repudiation letters dated 05.02.2022, 29.03.2022, 14.09.2022 and 17.09.2022, consistently taking the stand that the expenses incurred by Mr Suresh Rao towards Zoladex and Xgeva injections were not covered under the policy.\n\nTheir principal contention was that administration of the injections Zoladex and Xgeva did not require hospitalisation and, therefore, the treatment constituted out-patient treatment. According to the insurer, the insurance policy extended coverage only to treatment involving hospitalisation and did not cover treatment undertaken otherwise than by way of hospitalisation.\n\nWhile several components of his medical expenditure were reimbursed, the amounts incurred towards the injections Zoladex and Xgeva were not reimbursed. Claiming a total sum of Rs.2,85,470/- towards the unpaid medical expenses."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy clauses, as quoted in the decision",
+   "pages": [
+    "Clause 2.10: DAY CARE TREATMENT-Day care treatment means the medical treatment and/or surgical procedure which is-i.Undertaken under general or local anaesthesia in a hospital/day care centre in less than 24 hours because of technological advancement and ii. Which would have otherwise required a hospitalisation of more than 24 hours. Treatment normally taken on an outpatient basis is not included in the scope of this definition.\n\nClause 2.19: HOSPITALISATION Means admission in a Hospital/Nursing Home for a minimum period of 24 in-patient care consecutive hours except for the specified day care procedures/treatment, were such admission could be for a period of less than 24 consecutive hours."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Suresh Rao was suffering from Stage IV carcinoma of the prostate and had undergone treatment at HCG Hospital, Bengaluru, including chemotherapy. During the course of such treatment, he was advised to continue two post-chemotherapy injections, namely, Zoladex and Xgeva, once every three months.\n\nMr Suresh Rao was admitted to Indira Hospital, Mangaluru, on 03.11.2021 and discharged on 04.11.2021, incurring expenditure of Rs.71,252/-. He was again admitted on 09.02.2022 and discharged on 10.02.2022, incurring expenditure of Rs.71,382/-. He was thereafter admitted on 25.05.2022 and discharged on 26.05.2022, and was once again admitted on 29.08.2022 and discharged on 30.08.2022, incurring expenditure of Rs.71,428/- on the latter occasion."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "The expenses incurred towards chemotherapy were admittedly reimbursed by the insurer. The dispute is confined to the expenses incurred towards Zoladex and Xgeva injections, which were prescribed by the treating doctors as part of the continuing treatment following the chemotherapy cycles.\n\nIt is not disputed that the injections were administered without requiring Mr Suresh Rao to be hospitalised. However, that was precisely because of the nature of the treatment and advancements in modern medical science. The fact that a treatment can now be safely administered without hospitalisation cannot, by itself, convert the treatment into something other than medical treatment for the underlying disease.\n\nIt is further submitted that Mr Suresh Rao did not voluntarily choose to undergo the treatment or incur the expenditure. He was medically advised and required to undergo the injections as part of the treatment prescribed for his serious medical condition."
+   ]
+  }
+ ]
+}

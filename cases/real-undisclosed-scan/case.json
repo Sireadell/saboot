@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published court order. Every page is copied from the order. Names are invented, and the court's party labels are replaced by names. The papers are not the original documents.",
+ "source": {
+  "court": "High Court of Karnataka at Bengaluru",
+  "case": "Writ Petition No. 14346 of 2021 (GM-RES)",
+  "date": "2022-10-21",
+  "url": "https://hindi.livelaw.in/pdf_upload/mediclaim-policy-440858-440940.pdf",
+  "copy": "Copy of the court order hosted by LiveLaw. Not fetched from the court's own site.",
+  "checked": "2026-12-24"
+ },
+ "outcome": {
+  "won": "insurer",
+  "summary": "The court dismissed the couple's petition. Symptoms and tests pointing to multiple sclerosis came one month before the policy started and were not disclosed, so the refusal stood."
+ },
+ "names": [
+  "Anita Thomas",
+  "Rajan Thomas"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "Refusal email dated 14-12-2020, as quoted in the decision",
+   "pages": [
+    "Dear MR RAJAN THOMAS, We refer the captioned claim intimation on 18/09/2020 and have carefully reviewed the documents submitted by you to validate the eligibility of claim basis policy terms and condition. We regret to inform you that the claim for Critical Illness does not meet the requirement for its eligibility as per the Policy terms and conditions. Since the claim is not admissible and losses not payable, we are constrained to close the claim as \"No claim\" in our records. We would like to draw your attention. Your claim has been declined due to below mentioned reason which is the basis for disallowing the claim, an extract of which is mentioned below for your ready reference. As per the documents received and verification, Insured was diagnosed to be suffering from Multiple Sclerosis since 27/03/2017. As the date of Inception of policy is 29/04/2017; the ailment is pre-existing in nature. Hence this claim is being repudiated as per Section 3 C 1 of policy terms conditions as per which no payment will be made by the Company for any claim directly or indirectly caused by, based on arising out of or howsoever attributable to any Critical illness for which care, treatment or advice was recommended by or received from a Physician, or which first manifested itself or was contracted before the start of the Policy Period or for which a claim has or could have been made under any earlier policy."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy and proposal form, as quoted in the decision",
+   "pages": [
+    "The loan came with \"Home Suraksha Plus' dated 29-04-2017 and was to be for a period of 5 years from 29-04-2017 to 28-04-2022. The policy covered major medical illness and procedures to an amount of Rs.56,87,368/- jointly for both the policyholders.\n\n\"Kindly tick the appropriate condition incase the person proposed for insurance (i) Has been diagnosed or is suffering from any symptoms or (ii) Has undergone treatment for any for the below mentioned conditions.\n\nOne of the afore-mentioned columns related to multiple sclerosis.\n\nSection 3 C 1 of policy terms conditions, as per which no payment will be made by the Company for any claim directly or indirectly caused by, based on arising out of or howsoever attributable to any Critical illness for which care, treatment or advice was recommended by or received from a Physician, or which first manifested itself or was contracted before the start of the Policy Period or for which a claim has or could have been made under any earlier policy."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Hospital records, as quoted in the decision",
+   "pages": [
+    "On 27-03-2017 Mrs Anita Thomas developed giddiness and vomiting. She is initially taken to Baptist Hospital who advised to undergo MRI on her. A team of medical experts at Baptist hospital on going through the results of MRI and other medical examination had opined as follows: \"DIAGNOSIS: ACUTE VERTIGO WHITE MATTER DISEASE OF CNS\"\n\nMRI done outside showed T2 hyper intense lesion in the dorso medial aspect of upper pons (multiple sclerosis). Neurology opinion was advised at discharge. It was seen that Mrs Anita Thomas was symptomatically better. Regular monitoring was also advised. The review was to be with the Neurology Department on 10-04-2017.\n\nThis discharge was made on 30-03-2017 after about 3 days of Mrs Anita Thomas being an inpatient.\n\nAfter treatment in 2020: Diagnosis: DEMYELINATING DISEASE - MULTIPLE SCLEROSIS - VITAMIN D DEFICIENCY."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case, as recorded in the decision",
+   "pages": [
+    "On 27-03-2017 Mrs Anita Thomas had developed only giddiness and vomiting and was diagnosed as vertigo and the further diagnosis of Mrs Anita Thomas was multiple sclerosis. It is for the first time the Doctors at Vikram Hospital opined that Mrs Anita Thomas is suffering from multiple sclerosis. Therefore, the couple had no occasion to mention a problem that would occur in future when the insurance policy was taken."
+   ]
+  }
+ ]
+}

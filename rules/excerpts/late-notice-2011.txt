@@ -1,0 +1,8 @@
+Source: IRDA circular IRDA/HLTH/MISC/CIR/216/09/2011, Delay in claim intimation/documents submission, 20 September 2011
+Address: https://policyholder.gov.in/documents/38105/48473/Repudiation+of+Claim+Circular.pdf/8c864acb-3ca8-19b9-cdbc-5344314029f4?t=1631522672484&download=true
+Place: Fourth paragraph
+Opened: 2026-12-24
+---
+(Spacing repaired by hand: the official file is a scan and its text layer splits words.)
+The current contractual obligation imposing the condition that the claims shall be intimated to the insurer with prescribed documents within a specified number of days is necessary for insurers for effecting various post claim activities like investigation, loss assessment, provisioning, claim settlement etc. However, this condition should not prevent settlement of genuine claims, particularly when there is delay in intimation or in submission of documents due to unavoidable circumstances.
+It is also advised that the insurers must not repudiate such claims unless and until the reasons of delay are specifically ascertained, recorded and the insurers should satisfy themselves that the delayed claims would have otherwise been rejected even if reported in time.
