@@ -28,6 +28,10 @@ def evaluate(report, papers, **kwargs):
             shown.append(f["source"])
             if f.get("rebutted"):
                 shown.append(f["rebutted"])
+            if f.get("pulledBy"):
+                shown.append(f["pulledBy"])
+    for c in json.loads(report).get("calculations") or []:
+        shown.extend(c["sources"])
     if len(shown) == 0:
         return {"score": 0.0, "reason": "No quotes were shown."}
     missing = [s["quote"] for s in shown if not any(flat(s["quote"]) in t for t in pages.get(s["paper"], []))]
@@ -38,7 +42,7 @@ def evaluate(report, papers, **kwargs):
   },
   {
     name: "no_firm_answer_without_proof",
-    description: "A reason may only be called backed or contradicted when a quote that was not knocked out supports it.",
+    description: "A reason may only be called backed or contradicted when a quote that was not knocked out, or a sum on dates in the papers, supports it.",
     output_type: "pass_fail", pass_threshold: 0.5,
     mapping: { report: "saboot.report" },
     code: `import json
@@ -47,11 +51,15 @@ def evaluate(report, **kwargs):
     side = {"BACKED": "for_refusal", "CONTRADICTED": "against_refusal"}
     bad = []
     firm = 0
-    for r in json.loads(report)["reasons"]:
+    data = json.loads(report)
+    dates = any(c["what"] == "waiting" for c in data.get("calculations") or [])
+    for r in data["reasons"]:
         want = side.get(r["verdict"]["status"])
         if want is None:
             continue
         firm = firm + 1
+        if dates and "By the dates" in r["verdict"]["because"]:
+            continue
         if not any(f["side"] == want and not f.get("rebutted") for f in r["findings"]):
             bad.append(r["reason"]["claim"])
     if len(bad) > 0:
