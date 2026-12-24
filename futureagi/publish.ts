@@ -36,9 +36,12 @@ const me = await call("GET", "/accounts/user-info/");
 auth = { ...auth, "X-Organization-Id": me.organization.id, "X-Workspace-Id": me.default_workspace_id };
 const { data: k } = await call("GET", "/accounts/keys/");
 
+const sent = new Map<string, string[]>();
 for (const r of runs) {
   const top: Record<string, string> = { "saboot.case": r.key, "saboot.papers": JSON.stringify(r.papers), "saboot.report": JSON.stringify(r.report), ...(r.decided ? { "saboot.decided": r.decided } : {}) };
-  await sendTrace({ traces, apiKey: k.api_key, secretKey: k.secret_key }, traceBody(r.steps, r.project, top).body);
+  const { traceId, body } = traceBody(r.steps, r.project, top);
+  await sendTrace({ traces, apiKey: k.api_key, secretKey: k.secret_key }, body);
+  sent.set(r.project, [...(sent.get(r.project) ?? []), traceId]);
 }
 console.log(`Sent ${runs.length} runs.`);
 
@@ -54,6 +57,11 @@ for (const name of new Set(runs.map((r) => r.project))) {
     const list = await call("GET", `/tracer/project/list_projects/?project_type=observe&page_number=0&page_size=50`);
     writeFileSync(`${out}/projects.json`, JSON.stringify(list, null, 1));
     return (JSON.stringify(list).match(/\{[^{}]*\}/g) ?? []).map((x) => JSON.parse(x)).find((p) => p.name === name)?.id as string | undefined;
+  });
+  // A check only looks at runs that are already stored, so wait until every one can be read back.
+  await until(`all runs of ${name} to be stored`, 180, async () => {
+    const list = JSON.stringify(await call("GET", `/tracer/trace/list_traces_of_session/?project_id=${id}&page_number=0&page_size=500`)).replaceAll("-", "");
+    return sent.get(name)!.every((t) => list.includes(t)) || undefined;
   });
   const ids: string[] = [];
   for (const e of evals) {
@@ -73,6 +81,9 @@ for (const p of projects) {
     if (t.status === "failed") throw new Error(`The checks on ${p.name} failed.`);
     return t.status === "completed" ? true : undefined;
   });
-  console.log(`Checked: ${p.name}`);
+  const { result: c } = await call("GET", `/tracer/eval-task/get_eval_task_logs/?eval_task_id=${p.task}`);
+  console.log(`Checked ${p.name}: ${c.total_count} scores, ${c.success_count} done, ${c.skipped_count} skipped, ${c.errors_count} errors`, JSON.stringify(c.error_groups));
+  const inProject = runs.filter((r) => r.project === p.name), want = inProject.length * (evals.length - 1) + inProject.filter((r) => r.decided).length;
+  if (c.success_count < want) { console.log(`Expected at least ${want} scores.`); process.exitCode = 1; }
 }
 writeFileSync(`${out}/projects.json`, JSON.stringify(projects, null, 1));

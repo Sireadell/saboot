@@ -10,8 +10,9 @@ await page.goto(`${ui}/auth/jwt/login`);
 await page.getByLabel(/email/i).fill(process.env.FAGI_ADMIN_EMAIL);
 await page.getByLabel("Password", { exact: true }).fill(process.env.FAGI_ADMIN_PASSWORD);
 await page.getByRole("button", { name: "Log in", exact: true }).click();
-await page.waitForURL((u) => !u.pathname.startsWith("/auth/"), { timeout: 60_000 });
-await shot("home");
+// The first sign-in goes to a page that asks for the organisation's name. The dashboard works without it.
+await page.waitForURL((u) => !u.pathname.endsWith("/login"), { timeout: 60_000 });
+await page.waitForTimeout(3000);
 for (const [i, p] of JSON.parse(readFileSync(file, "utf8")).entries()) {
   try {
     await page.goto(`${ui}/dashboard/observe/${p.id}/llm-tracing`);
