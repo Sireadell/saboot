@@ -19,7 +19,9 @@ for (const [i, p] of JSON.parse(readFileSync(file, "utf8")).entries()) {
     const first = page.locator('.ag-row [col-id="trace_name"]').filter({ hasText: /\w/ }).first();
     await first.waitFor({ timeout: 60_000 });
     await shot(`${i + 1}-traces`);
-    await first.click({ timeout: 30_000 });
+    // Open the same court case before and after the fix. The full run has only one row.
+    const same = page.locator(".ag-row").filter({ hasText: "real-cancer-injections, run 2" }).locator('[col-id="trace_name"]').first();
+    await ((await same.count()) ? same : first).click({ timeout: 30_000 });
     await shot(`${i + 1}-steps`);
     await page.getByRole("tab", { name: "Evals" }).first().click({ timeout: 15_000 });
     await shot(`${i + 1}-scores`);
