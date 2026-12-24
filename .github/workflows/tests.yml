@@ -1,0 +1,31 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: docker build -t saboot .
+      - name: Start it with 512 MB of memory and open a sample case
+        run: |
+          docker run -d --name saboot -m 512m -p 3000:3000 saboot
+          for i in $(seq 20); do curl -sf localhost:3000/ -o /dev/null && break; sleep 1; done
+          curl -sf localhost:3000/ | grep -q Saboot
+          docker stats --no-stream saboot
+          docker logs saboot

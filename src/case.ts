@@ -515,6 +515,6 @@ export function ombudsmanPack(state: CaseState, today: string): Pack {
     })),
     amounts: { claimed: s.claimed, paid: s.paid, inDispute: s.balance, withinLimit: s.balance === undefined || withinLimit(s.balance) },
     missing,
-    filing: "You file this yourself (or your legal heir, nominee or assignee does) with the Insurance Ombudsman office for your area. Do not use an agent. It costs nothing. The ombudsman will not take a matter that is already with a court, consumer forum or arbitrator. This is information, not legal advice.",
+    filing: "You file this yourself (or your legal heir, nominee or assignee does) with the Insurance Ombudsman office for your area. Do not use an agent. It costs nothing. The ombudsman will not take a matter that is already with a court, consumer forum or arbitrator.",
   };
 }
