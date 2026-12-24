@@ -1,5 +1,6 @@
 // node futureagi/collect.ts : gathers recorded runs into futureagi/runs.json for publish.ts.
-// "before" and "after" are the same cases and the same AI model, on the checking code before and after the fix.
+// "before" and "after" are the same cases and the same AI model, before and after the fix.
+// The first AI step uses the same saved answers in both. The second step was asked again, because its question changed.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Paper } from "../src/papers.ts";
 import { rulesAsPaper } from "../src/rules.ts";
