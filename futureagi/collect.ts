@@ -5,10 +5,16 @@ import type { Paper } from "../src/papers.ts";
 import { rulesAsPaper } from "../src/rules.ts";
 import type { Step } from "../src/trace.ts";
 import type { Run } from "./publish.ts";
+import { traceBody } from "./send.ts";
 
 const at = (f: string) => new URL(`../${f}`, import.meta.url);
 const json = (f: string) => JSON.parse(readFileSync(at(f), "utf8"));
 const steps = (f: string): Step[] => readFileSync(at(f), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+// These runs were recorded part by part, so one outer step is put round them, from the first start to the last end.
+function whole(parts: Step[], key: string, report: Run["report"]): Step[] {
+  const at = Math.min(...parts.map((s) => s.at)), end = Math.max(...parts.map((s) => s.at + s.ms));
+  return [{ id: 0, parent: null, name: "check the claim", at, ms: end - at, input: key, output: { outlook: report.outlook, reasons: report.reasons.map((r) => r.verdict.status) } }, ...parts.map((s) => ({ ...s, parent: s.parent ?? 0 }))];
+}
 const decided = json("eval/court/expected.json") as Record<string, string>;
 const cases = json("eval/cases.json").cases as { n: number; letter: string; record: string; family: string; policy: string[] }[];
 const split = json("eval/split.json") as { dev: number[]; unseen: number[] };
@@ -33,14 +39,16 @@ for (const label of ["before", "after"] as const) {
   const project = `saboot-${label}-the-fix`;
   for (const [name, file, day] of court) for (const i of [1, 2, 3]) {
     const f = `runs/eval/${label}-haiku-${name}-run${i}`;
-    runs.push({ project, key: `${name}, run ${i}`, decided: decided[name], papers: [...json(file).papers, rulesAsPaper(day)], report: json(`${f}.json`), steps: steps(`${f}.steps.jsonl`) });
+    const key = `${name}, run ${i}`, report = json(`${f}.json`);
+    runs.push({ project, key, decided: decided[name], papers: [...json(file).papers, rulesAsPaper(day)], report, steps: whole(steps(`${f}.steps.jsonl`), key, report) });
   }
   for (const n of both) {
-    const x = dev[label].find((y) => y.n === n)!;
-    runs.push({ project, key: `ombudsman case ${n}`, decided: x.outcome, papers: papersOf(n), report: x.report!, steps: steps(`runs/eval/${label}-haiku-dev-case${n}.steps.jsonl`) });
+    const x = dev[label].find((y) => y.n === n)!, key = `ombudsman case ${n}`;
+    runs.push({ project, key, decided: x.outcome, papers: papersOf(n), report: x.report!, steps: whole(steps(`runs/eval/${label}-haiku-dev-case${n}.steps.jsonl`), key, x.report!) });
   }
 }
 // Extra recorded runs, one file each, such as a full run timed live.
 if (existsSync(at("runs/futureagi-extra.json"))) runs.push(...json("runs/futureagi-extra.json"));
+for (const r of runs) traceBody(r.steps, r.project); // Fails here, not on GitHub, if a run cannot be sent.
 writeFileSync(at("futureagi/runs.json"), JSON.stringify(runs));
 console.log(runs.length, "runs;", "left out:", split.dev.filter((n) => !both.includes(n)).join(" ") || "none");

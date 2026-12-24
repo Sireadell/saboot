@@ -35,7 +35,7 @@ jobs:
       - name: Save the scores
         if: always()
         run: |
-          cd future-agi && docker compose exec -T postgres psql -U futureagi -d futureagi --csv -c "select c.name as check_name, p.name as project, l.trace_id, l.output_float, l.output_bool, l.status, l.eval_explanation from tracer_eval_logger l join tracer_custom_eval_config c on c.id = l.custom_eval_config_id join tracer_project p on p.id = c.project_id order by 2, 1, 3" | tee /tmp/shot/out/scores.csv
+          cd future-agi && docker compose exec -T postgres psql -U futureagi -d futureagi --csv -c "select c.name as check_name, p.name as project, l.trace_id, l.output_float, l.output_bool, l.status, l.eval_explanation from tracer_eval_logger l join tracer_custom_eval_config c on c.id = l.custom_eval_config_id join tracer_project p on p.id = c.project_id where p.name like 'saboot%' order by 2, 1, 3" | tee /tmp/shot/out/scores.csv
       - name: Screenshots
         if: always()
         run: cd /tmp/shot && node screenshots.mjs out/projects.json out
