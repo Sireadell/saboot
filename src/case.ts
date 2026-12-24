@@ -175,7 +175,7 @@ function needs(report: Report): { need: Need; reasons: string[]; paper: string }
 const askFor = (n: NonNullable<ReturnType<typeof needs>>) =>
   `Ask for ${n.paper} next. Without it we cannot check: ${n.reasons.join(" ")} If you cannot get it, say so and we will carry on.`;
 const weak = (report?: Report) =>
-  report?.outlook === "WEAK" ? " Be aware: the papers support at least one of the insurer's reasons, so this case is weak. You can still ask, and the letter will only say true things." : "";
+  report?.outlook === "WEAK" ? " Be aware: the papers support at least one of the insurer's reasons, so this is a harder case. It is not a lost one: in published decisions, families have still been paid on cases like this. Asking is free, and the letter will only say true things." : "";
 
 function letterStep(state: CaseState, events: Event[], to: "insurer", why: string, due?: string): Step {
   const since = lastFact(events);

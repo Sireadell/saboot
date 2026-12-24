@@ -261,7 +261,7 @@ ${bundle}`, "bad");
     if (!lines.length) problems.push("No sentence of argument passed the checks. The letter only asks for a review and states the record.");
     const out = assemble(state, today, to!, lines);
     const warning = report.outlook === "WEAK"
-      ? "This is a weak case: the papers support at least one of the insurer's reasons, and that alone can be enough to refuse. The letter does not argue that reason. You may still send it. It only says things the papers or your own record show."
+      ? "This is a harder case: the papers support at least one of the insurer's reasons, and that alone can be enough to refuse. The letter does not argue that reason. You can still send it, and families have been paid on cases like this. It only says things the papers or your own record show."
       : report.outlook === "NEED_PAPER" ? "A paper is still missing, so some reasons could not be checked." : undefined;
     const undated = dated ? undefined : "We could not find the date on the refusal letter, so today's rules were used. Please tell us the date before you send this.";
     const draft: Draft = { id: hashOf({ to: to!, ...out }), to: to!, ...out, problems, warning: [warning, undated].filter(Boolean).join(" ") || undefined };

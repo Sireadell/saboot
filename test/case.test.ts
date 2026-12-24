@@ -148,12 +148,12 @@ test("letter: the second check can only remove sentences", async () => {
   assert.match(d.problems.join(" "), /says more than its source/);
 });
 
-test("letter: a weak case is said plainly, and a backed reason is not argued", async () => {
+test("letter: a harder case is said plainly, and a backed reason is not argued", async () => {
   const { state, ai } = await started({ against: false });
   assert.equal(state.report!.outlook, "WEAK");
-  assert.match(nextStep(state, "2025-01-05").why, /weak/);
+  assert.match(nextStep(state, "2025-01-05").why, /harder case. It is not a lost one/);
   const d = await draftLetter(state, ai.ask, noTrace, "2025-01-06");
-  assert.match(d.warning!, /weak case/);
+  assert.match(d.warning!, /harder case/);
   assert.ok(!d.body.includes(good.text));
   assert.match(d.problems[0], /support the insurer/);
 });
