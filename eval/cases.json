@@ -1,0 +1,347 @@
+{
+ "source": "Health claim awards of the Insurance Ombudsman offices of India, 2005 to 2014, from public compilations. record, letter and family are summaries of each published decision with the ruling taken out (made by an AI and checked in code). policy holds only wording the decision itself quotes or restates, copied word for word. Names of people are removed.",
+ "cases": [
+  {
+   "n": 1,
+   "outcome": "PART",
+   "basis": "PROOF",
+   "letter": "There were discrepancies between the police and hospital papers on the injuries. A deep lacerated wound would be unlikely to leave only a small scar, and the injuries did not warrant six days of hospitalisation. The claim was rejected under clause 5.5 as fabricated or manipulated.",
+   "record": "Individual Health Insurance Policy-2009 for 24.08.2010 to 23.08.2011, sum insured Rs.1,25,000. The complainant claimed Rs.86,870 for hospitalisation at Surgicare Hospital, Andheri, Mumbai from 16.02.2011 to 22.02.2011 after a road accident on 16.02.2011 in which her scooter skidded. The TPA repudiated the claim citing clause 5.5, stating the ICPs and the claim had been manipulated. The police papers mention contusion but no other injury, while the hospital papers record a deep lacerated wound of 8cm x 2cm x 2cm on the left leg, chest contusion, and severe low back pain. An investigator visited her home about six months later and photographed the site, noting a single stitch mark of about an inch. Hospital progress notes of 20.02.11 and 21.02.11 record her as better with no fresh complaints and advised discharge, with no notes for 22.02.11. The treating doctor stated that a superficial wound infection required IV antibiotics thrice daily for 5 days.",
+   "family": "She fell on the road, sustained a deep leg wound and chest contusion, and was taken to the hospital by passers-by. The wound became infected on the fourth day and she had severe backache. She lived far away with nobody at home to care for her, so she stayed until 22.02.2011. She said the accident and injuries were genuine.",
+   "policy": []
+  },
+  {
+   "n": 2,
+   "outcome": "REFUSED",
+   "basis": "PROOF",
+   "letter": "In the first case the deductions were made under the cited policy conditions and for late submission of papers. In the second, the amount deducted was for bed charges that the hospital did not charge.",
+   "record": "Two partial-repudiation complaints against the same insurer. First: hospitalisation for UI, fatty liver disease and high blood pressure; expense Rs 38,964, settled for Rs 27,568 after deducting Rs 11,396 under policy conditions 2.1, 2.3 and 2.4 and for late submission of claim papers. Second: knee replacement under a Senior Citizen Mediclaim policy; claim Rs 2,08,300, settled for Rs 1,01,250 with Rs 1,07,050 repudiated under policy conditions. The complainant received a cashless authority letter but could not use it because a deposit was required before the operation. The claim was then submitted for reimbursement and sanctioned at under Rs 17,000 less than the cashless approval, and he demands that amount plus interest for late payment.",
+   "family": "In the first case the complainant disputed the partial settlement. In the second, having been approved for cashless treatment, he wants the Rs 17,000 shortfall plus interest for late payment.",
+   "policy": []
+  },
+  {
+   "n": 3,
+   "outcome": "PAID",
+   "basis": "WORDING",
+   "letter": "The surgeon fees were deducted because they did not form part of the main hospital bill, as required by a policy condition. The insurer defended its decision.",
+   "record": "Individual Mediclaim Policy for 06.06.2012 to 05.06.2013, sum insured Rs.2,50,000 plus 40% cumulative bonus. The complainant underwent RF ablation at Breach Candy Hospital, Mumbai on 24.12.2012. The TPA settled the claim for Rs.1,18,567 and deducted surgeon fees of Rs.75,000 because they were not part of the main hospital bill. The complainant says the hospital advised paying the surgeon directly, that he paid in cash and received a proper stamped receipt. After the hearing the hospital declined his request for a consolidated bill, saying the Rs.75,000 was not paid to the hospital. The insurer reconfirmed in March 2014 that it disallowed the fees.",
+   "family": "The fees were paid directly to the surgeon on the hospital's advice against a stamped receipt, and he was unaware of any provision requiring doctor fees to be included in the hospital bill.",
+   "policy": []
+  },
+  {
+   "n": 4,
+   "outcome": "PAID",
+   "basis": "WORDING",
+   "letter": "The disease has a two-year waiting period under clause 4.3 and was not covered in the first two years of the policy period, so the claim is not payable.",
+   "record": "Family floater policy held since 15.02.2010 and renewed for 15.02.2011 to 14.02.2012. The complainant's father was hospitalised from 18.08.2011 with chest pain; the complainant gives the discharge date as 27.08.2011 and the insurer's reply as 20.08.2011. The insurer's reply records the diagnosis as CAD-Acute IWMI with hypertension. The claim was rejected, the grievance officer also rejected it, and the complainant says he got no response from the insurer. The insurer relied on clause 4.3, a two-year waiting period. The father had earlier held a policy with another insurer for 4 to 5 years.",
+   "family": "The claim is payable and the insurer denied it wrongly. The father had earlier been insured with another company for 4 to 5 years, original documents were submitted, and the insurer did not respond to follow-up.",
+   "policy": []
+  },
+  {
+   "n": 5,
+   "outcome": "PART",
+   "basis": "WORDING",
+   "letter": "The company filed no reply despite a direction at the hearing to do so within 10 days. According to the complainant, the TPA said the policy was new and so paid only Rs 50,000.",
+   "record": "The insured daughter of the policyholder was admitted to a Delhi hospital on 21.11.2007 and discharged on 22.11.2007 on a cashless basis. The TPA agreed to pay Rs 50,000 and the policyholder paid the balance of Rs 21,245. The policyholder says the policy has been continuous since 2001. The TPA treated it as a new policy. The daughter was later treated at a second institute, and bills of Rs 30,384 with the original MRI report were forwarded to the company. The policyholder approached the company many times without the claim being settled.",
+   "family": "The policy has run continuously since 2001, so the entire claim should have been settled on the basis of the enhanced cover. The second set of bills with the MRI report was also submitted and remains unpaid.",
+   "policy": []
+  },
+  {
+   "n": 6,
+   "outcome": "PAID",
+   "basis": "PROOF",
+   "letter": "The claim is not payable because of a pre-existing disease under clause 4.1, as the patient had suffered from back pain for 10 years and had taken treatment as an OPD patient.",
+   "record": "Mediclaim complaint against National Insurance Company about a claim that remained unsettled through a TPA. The complainant states he has held a mediclaim policy continuously with the same insurer since 1997 and had sent the last five years of policies to the TPA. He filed a doctor's certificate that the treatment could only be given in an operation theatre. The insurer's written reply dated 16.01.2013 states the patient had back pain for 10 years and had taken OPD treatment, and cites clause 4.1 of the policy.",
+   "family": "He has been insured continuously for about 15 years since 1997 without a break, so there is no question of a pre-existing disease. He answered all the TPA's queries and the treatment needed an operation theatre.",
+   "policy": [
+    "It has been mentioned in the written reply that claim was not payable due to clause 4.1 of the policy."
+   ]
+  },
+  {
+   "n": 7,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "The ailment was contracted in 2008 and is pre-existing, so the enhanced portion of the sum insured is not available. The claim was settled at Rs 18,722 against the pre-enhancement cover and nothing more is payable.",
+   "record": "The complainant had held a mediclaim policy for several years. In 2009-10 the sum insured was enhanced from Rs 50,000 to Rs 1 lakh, and the policy was renewed for 2010-11. He was hospitalised and incurred about Rs 2 lakh. Sum insured including cumulative bonus was Rs 1,05,000, and an earlier claim of Rs 33,778 had been paid in the same year, leaving Rs 71,222. The insurer paid Rs 18,722. The discharge summary records medication for severe MVR since 2008. Clause 3.1 defines pre-existing disease and clause 6 states that restrictions applicable to a fresh policy also apply to the enhanced sum insured.",
+   "family": "After the earlier claim, Rs 71,222 of sum insured remained available, but the insurer paid only Rs 18,722 against about Rs 2 lakh of expenses.",
+   "policy": [
+    "Pre-existing disease/ ailment is defined in Clause 3.1 of the policy conditions.",
+    "As per Clause 6, all the restrictions applicable to a fresh policy will also be applicable to the enhanced sum insured."
+   ]
+  },
+  {
+   "n": 8,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "Surgeon and anesthetist fees that do not form part of the main hospital bill were deducted under condition 1.2. After the hearing the company said the insured had not provided a consolidated hospital bill including doctor charges, so the balance could not be admitted.",
+   "record": "Individual health policy for 30.11.2011 to 29.11.2012 covering the policyholder and his wife, sum insured Rs 4,00,000. The wife underwent transcatheter ASD closure at a Mumbai hospital on 01.06.2012. The claim of Rs 3,83,788 was settled at Rs 1,83,100, with Rs 2,00,688 deducted. About Rs 2 lakh of the deduction was surgeon and anesthetist fees that were not part of the main hospital bill. Those doctors issued receipts for payments made to them directly, by cheque. Condition 1.2 of the policy was relied on by the insurer.",
+   "family": "The hospital and surgeon refused to include the fees in the hospital bill, saying this is their usual practice because doctor charges are negotiable. The doctors issued proper receipts, their services were needed for the surgery, and he asked that the balance be settled.",
+   "policy": []
+  },
+  {
+   "n": 9,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "The TPA considered the cashless request and declined it. There was no reason for humiliation. The post-discharge claim was settled to the complainant's satisfaction and no ground for compensation for mental agony was made out.",
+   "record": "The complainant held a health care floater policy taken in 2007 and renewed from time to time. On 20.04.2012 he was admitted to a hospital with severe chest pain and underwent angioplasty. The hospital requested cashless facility and the TPA rejected the request. At discharge the hospital demanded full payment, and the family paid with help from relatives. A reimbursement claim of Rs 1,50,480 was later submitted. The complainant sought compensation of Rs 20 lakh.",
+   "family": "Refusal of cashless facility forced full payment at discharge, leaving him and his family demoralised and humiliated and affecting his dignity and status, so he sought Rs 20 lakh compensation.",
+   "policy": [
+    "Cashless facility is an added service apart from reimbursement benefit provided under the policy conditions.",
+    "Admissibility of the claim in relation to policy conditions dealing with exclusions, waiting period, etc are to be taken into consideration before allowing Cashless facility.",
+    "The provisions of the policy would lead us to the conclusion that Cashless facility is an exception whereas reimbursement is the rule. Both are subject to the policy conditions."
+   ]
+  },
+  {
+   "n": 10,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "The ailment is pre-existing, so the sum insured of policy year 2008-2009 with cumulative bonus applies, because the enhanced sum insured is available for such ailments only after four continuous years. A donor's claim can be considered only within the sum insured available for the patient.",
+   "record": "Separate policies of Rs. 4,00,000 each were held by the complainant and his wife. A kidney transplant claim for Rs. 6,03,619, in which the wife was the kidney donor, was settled at Rs. 2,20,000. A claim for Rs. 62,240 for expenses incurred on the wife was not allowed. The insurer's representative said the discharge summary records that the complainant had chronic kidney disease since 2001. The insurer says it used the sum insured for policy year 2008-2009 with cumulative bonus, and that enhanced sum insured becomes available for such ailments only after four continuous years.",
+   "family": "Sufficient sum insured was available under the policy, yet his own claim was settled for a lesser amount and his wife's claim as organ donor was denied altogether.",
+   "policy": [
+    "benefit of enhanced sum insured becomes available for such ailments only after a period of four continuous years.",
+    "a claim of an organ donor can be looked into only against the sum insured available for the patient."
+   ]
+  },
+  {
+   "n": 11,
+   "outcome": "PAID",
+   "basis": "WORDING",
+   "letter": "The claim is not payable because of a pre-existing disease. Exclusion clause 4.3 applies, and the disease has a 2-year waiting period. If payable at all, only Rs. 1 lakh is available because of the balance sum insured.",
+   "record": "The complainant took a policy in January 2009. In January 2011 he developed a heart problem and was admitted to a hospital, where blocked arteries were found and a stent was inserted. Cashless facility was refused and the claim was reported to the TPA. The TPA denied the claim under exclusion clause 4.3 of the policy after scrutiny of papers and investigations. The insurer states the sum insured left available is Rs. 1 lakh. The complainant says he borrowed money from friends and relatives to pay for treatment.",
+   "family": "The claim is payable and was wrongly denied. He underwent urgent treatment, was promised settlement within 45 days, and has borrowed money to pay for it.",
+   "policy": [
+    "claim was denied on the basis of various investigations/scrutiny of papers under exclusions clause 4.3 of the policy.",
+    "It was stated that the disease for which claim was put up has 2 years of waiting period.",
+    "in case claim is found payable, the same is payable only to the extent of Rs. 1 Lakh due to balance sum insured."
+   ]
+  },
+  {
+   "n": 12,
+   "outcome": "PART",
+   "basis": "FAIRNESS",
+   "letter": "The claim was in the first year of the policy and the ailment carries a 2-year waiting period.",
+   "record": "The complainant and family were covered under a group mediclaim policy of a club issued by the insurer. The complainant says cover ran from 01.07.2001 to 30.06.2009 without break, with public sector insurers only, sum insured Rs 3,00,000. The policy was renewed on 07.07.2009 with the sum insured raised to Rs 5 lakh. His wife was admitted on 17.05.2010 for wire insertion and wide excision of the left breast after micro calcification was found on routine examination. A claim of Rs 94,948 was rejected as the first year of the policy, with a 2-year waiting period for the ailment. At the hearing the insurer produced the biopsy report. It was asked to produce the proposal for 07.07.2009 to 06.07.2010 within a week and no report was submitted.",
+   "family": "He has been insured continuously since 2001 with public sector insurers, so the renewal cannot be treated as a first-year policy. He asked for continuity benefit and for the gap to be condoned, and the insurer never communicated a decision on this.",
+   "policy": [
+    "the disease for which claim was made has waiting policy of 2 years.",
+    "The disease for which claim was preferred has two years waiting period."
+   ]
+  },
+  {
+   "n": 13,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "Intimation came almost two months after the accident, against policy condition 53. The papers lack a radiologist report, discharge certificate and case summary. There was no surgery under general anesthesia. The TPA repudiated because neither person was treated as an inpatient.",
+   "record": "Family mediclaim policy for 20.03.2011 to 19.03.2012. On 25.01.2012 the policyholder and his wife were knocked down by a speeding vehicle while walking on a roadside. They were taken to a civil hospital, then treated at several other places. A claim of Rs 13,000 was lodged and some cash memos were not submitted. A discharge slip from the first referral unit shows the wife admitted and discharged on 25.01.2012. Policy condition 3.5 defines hospitalization as admission as an inpatient for the sole purpose of treatment, with a minimum period of stay of 24 hours. Claim intimation was received by the insurer on 27.03.2012. No radiologist report, discharge certificate or case summary was among the claim papers, and no surgery under general anesthesia was involved.",
+   "family": "The TPA rejected the claim saying 24 hours of hospitalization is required. He kept back some cash memos because the insurer advised submitting them in a second claim. They were injured in a road accident and treated in several places while the policy was in force.",
+   "policy": [
+    "Hospitalization Period : The period for which an insured person is admitted in the hospital as inpatient and stays there for the sole purpose of receiving the necessary and reasonable treatment for the disease / ailment contracted / injuries sustained during the period of policy. The minimum period of stay shall be 24 hours."
+   ]
+  },
+  {
+   "n": 15,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "The insured was not admitted to the hospital and the CT angiography, an imaging technique, was done on OPD basis. The policy pays only hospitalisation expenses, so the claim was denied.",
+   "record": "Individual Mediclaim Policy for 30.07.2010 to 29.07.2011, sum insured Rs.1,00,000 plus 5% cumulative bonus, covered the complainant's mother. She had a CT angiography at P.D. Hinduja Hospital, Mumbai on 09.10.2010. The complainant says she was under a cardiologist for heart problems, developed dyspnoea, and the doctor found variations on ECG and advised a CT angiogram. She was not admitted to the hospital and the test was done on an OPD basis. The complainant says the denial letter reached him after nearly 15 months.",
+   "family": "The CT angiogram was advised by the treating cardiologist to evaluate the coronary arteries. He argued that angiography is covered under the policy and no hospital admission was needed. He also said the late denial letter forfeited his chance of approaching another office.",
+   "policy": [
+    "the policy pays for only hospitalization expenses."
+   ]
+  },
+  {
+   "n": 16,
+   "outcome": "PAID",
+   "basis": "WORDING",
+   "letter": "The TPA and insurer said the patient was treated conservatively with an injection and discharged with follow-up advice, that OPD procedure is not covered under the policy conditions, and that the claim was therefore not payable.",
+   "record": "A mediclaim of Rs. 23,580 was submitted through a TPA. The TPA's rejection noted the patient was hospitalized with an L4-L5 diagnosis, was treated conservatively with an injection and was discharged with follow-up advice, and that OPD procedures are not covered under the policy conditions. The complainant says the patient was in hospital from 7:00 am to 7:00 pm and was discharged at his own insistence because he did not want to stay overnight. The complainant relies on clause 2.6 of the policy, which he describes as making a claim payable where an operation is done under anesthesia even if the patient stays under 24 hours. Clause 2.5 of the policy contains a definition of surgery.",
+   "family": "The claim is payable under clause 2.6, since an operation under anesthesia is covered even if the stay is under 24 hours. The patient was in hospital for about 12 hours and left on his own insistence. The insurer denied the claim for wrong reasons.",
+   "policy": []
+  },
+  {
+   "n": 17,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "Cataract was noted as pre-existing when the policy was issued, so clause 4.1 applies. The group cover ended on 11-02-2011, a break of more than three months, and clause 3.24 condones only up to seven days, so continuity cannot be claimed.",
+   "record": "The policyholder and his wife held an insurer policy for 02-06-2011 to 01-06-2012, based on a proposal form submitted on 01-06-2011. They had earlier been covered as dependants under a group mediclaim policy from 2006. That group cover ended on 11-02-2011. The policy schedule notes hypertension and cataract in both eyes as pre-existing conditions for the wife. Her cataract surgery claim was repudiated under clause 4.1. Clause 3.24 says a break in insurance of up to seven days may be condoned at the discretion of the company, with no claim bonus and health check-up benefits unaffected.",
+   "family": "He asked for continuity of cover from the earlier group policy. Denying continuity goes against policy conditions and legal principles, so the repudiation should be set aside.",
+   "policy": [
+    "As per clause 3.24, break upto seven days can only be condoned.",
+    "Clause 3.24 states that break in insurance upto seven days may be condoned at the discretion of the Company and in such a case, the No Claim Bonus and Health Check-up benefits shall be unaffected."
+   ]
+  },
+  {
+   "n": 18,
+   "outcome": "REFUSED",
+   "basis": "OTHER",
+   "letter": "The insured had a known history of loss of consciousness before the policy began and did not disclose it in the proposal, so the policy was terminated for pre-existing disease and non-disclosure of material facts.",
+   "record": "Critical Care (Secure Mind) policy for 28.03.2012 to 27.03.2013. The insured had a stroke on 04.10.2012, was first treated in one town and then admitted to a medical college hospital from 06.10.2012 to 09.10.2012 with ischemic CVA and right sided hemiparesis. A claim of Rs 6 lakh was lodged. The insurer terminated the policy and repudiated the claim. It relied on a prescription dated 14.02.2010 and a statement given by the insured on 08.12.2012 recording loss of consciousness, and said this was not disclosed in the proposal form.",
+   "family": "He had a minor stroke during the policy period, was treated and submitted all claim documents, but the claim was repudiated.",
+   "policy": []
+  },
+  {
+   "n": 19,
+   "outcome": "PAID",
+   "basis": "FAIRNESS",
+   "letter": "The TPA said the indoor treatment given did not necessitate hospitalisation. The insurer rejected the claim under exclusion clause 4.10 and said only a few investigations were done during the stay, so hospitalisation was not warranted.",
+   "record": "Group Mediclaim (floater) policy issued to an employer's employees for 4.9.2010 to 3.9.2011 covered the complainant's son. The child was in a road accident on 1.9.2011 while the family travelled by bus, and was hospitalised at a hospital in Davangere from 1.9.2011 to 2.9.2011 for a cut lacerated wound over the forehead and soft tissue injury to the left elbow. A claim of Rs.4039 was lodged. The hospital papers record the history as a road traffic accident on 1.9.2011 and carry a medico-legal case number. The insurer states it settled two other claims from the same family for hospitalisation of the wife and another child. The TPA repudiated the claim and the insurer upheld that decision, citing exclusion clause 4.10.",
+   "family": "The complainant disputed the repudiation after his representation to the insurer failed. He did not attend the hearing and asked, by telephone, that his written statement be taken on record.",
+   "policy": [
+    "It is well understood that the expenses incurred on the tests done for a mere check-up are not payable under Mediclaim Policy."
+   ]
+  },
+  {
+   "n": 20,
+   "outcome": "PART",
+   "basis": "OTHER",
+   "letter": "The claim was settled as per the policy terms and conditions, with reference to the pre-enhanced sum insured of Rs.1 lakh applicable under the happy family floater policy, after deductions of Rs.7,655.",
+   "record": "The complainant held a happy family floater policy with the insurer. His wife was treated at Sir Ganga Ram Hospital and he paid a hospital bill of Rs.35,000. He sent a representation to the insurer's grievance officer. The insurer's written reply says the claim was settled for Rs.15,035 after deductions of Rs.7,655, by TPA cheque dated 01.03.2012, with reference to a pre-enhanced sum insured of Rs.1 lakh.",
+   "family": "He paid Rs.35,000 for his wife's treatment and was not reimbursed in full. He asked the forum to direct the insurer to settle the claim. He did not attend the hearing.",
+   "policy": [
+    "As per happy family floater policy, sum insured of Rs.1lac was applicable."
+   ]
+  },
+  {
+   "n": 21,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "Only investigations were done during hospitalization, with no treatment and no diagnosis of any ailment, so exclusion clause 4.10 applies and the repudiation is legal and proper.",
+   "record": "The complainant held a mediclaim policy. She had intermittent fever and was admitted to a hospital, where several investigations were carried out. The insurer repudiated the claim. Exclusion clause 4.10 of the policy is cited by the insurer. A discharge summary and a medical certificate exist for the hospitalization.",
+   "family": "The claim was rejected without any valid reason and she is entitled to receive it.",
+   "policy": []
+  },
+  {
+   "n": 22,
+   "outcome": "PAID",
+   "basis": "WORDING",
+   "letter": "The claim was settled per the policy terms. The TPA reported a history of carcinoma since 2006, so under company guidelines the enhanced sum insured does not apply to a pre-existing disease and the claim was settled within the limits of the earlier cover.",
+   "record": "The complainant's wife was hospitalized and a claim was lodged on 22.12.2010 under a family floater Parivar Mediclaim policy with a sum insured of Rs.5 lakh. Expenses were Rs.2,19,368.85, cashless facility was allowed for Rs.82,725 and the net claim was about Rs.1,36,643. On 17.01.2011 the TPA informed that Rs.1,34,769 was disallowed. A further claim of Rs.13,483 for ongoing treatment was also filed. The policy was first taken for Rs.1 lakh as an individual mediclaim in 2006-07 and converted in 2008-09 to the family floater for Rs.5 lakh. The policy terms limit payment to 50 percent of the sum insured per disease.",
+   "family": "The brain tumor was detected in 2009 and the disallowance of Rs.1,23,316 for exhausted limit under the old sum insured and of small amounts as pre 30 days was unjustified. The policy allows 50 percent of the sum insured for a disease such as cancer, so the whole claim is admissible, and a pre-hospitalization period is irrelevant given the nature of the disease.",
+   "policy": [
+    "As per policy terms and conditions 50 % of sum insured is admissible."
+   ]
+  },
+  {
+   "n": 23,
+   "outcome": "REFUSED",
+   "basis": "OTHER",
+   "letter": "Hospital records show hypertension for the last 8 years. The claim was rejected for non-disclosure of a pre-existing ailment, which vitiated the policies, so they were terminated and premiums refunded.",
+   "record": "The policyholder had held the insurer's health care policy for about 3 years. He was hospitalized for 1 day for stomach discomfort. The discharge summary and medical certificate give the diagnosis as GERD and gastric erosions and record that he is a known hypertensive on treatment for 8 years. Clause 1 of Part II of the policy schedule defines pre-existing ailment. The claim for reimbursement was rejected and the policy was terminated, with the premiums refunded.",
+   "family": "He had taken the policy for about 3 years and was hospitalized for one day. He disputes the rejection of the claim and the termination of the policy.",
+   "policy": [
+    "Hypertension was not an ailment contracted within 48 months of the inception of the policy.",
+    "So, Hypertension is not a pre-existing ailment as defined in Clause 1 of Part II of the policy schedule."
+   ]
+  },
+  {
+   "n": 24,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "The treating doctor's certificate shows hypertension for 5 years and diabetes for 6 months. Under exclusion clause 4.1, pre-existing ailments and their complications are not payable for four years of continuous cover. The claim fell in the first policy year and the ailment is a complication of pre-existing hypertension, so it is inadmissible.",
+   "record": "Family floater policy for the complainant and her parents ran 20.01.2011 to 19.01.2012, sum insured Rs 2,00,000. The mother was hospitalised 25.11.2011 to 03.12.2011 for CABG and a claim was lodged in the first year of the policy. The third-party administrator rejected it, citing a complication of pre-existing hypertension and a 2-year waiting period for diabetes. The treating doctor's certificate states diabetes for 6 months and hypertension for 5 years. Clause 4.1 excludes expenses for pre-existing ailments (treated or untreated, declared or not declared in the proposal form) and complications arising from them until four years of continuous coverage are complete.",
+   "family": "The mother had hypertension when the policy was taken and this was disclosed in the proposal form. She did not have diabetes at that time. The policy had been renewed continuously and the claim should be paid.",
+   "policy": [
+    "As per Exclusion clause 4.1 of the policy, expenses on treatment of a pre-existing ailment or its complications are not payable upto 4 years of the policy being in force continuously.",
+    "The policy vide clause 4.1 excludes payment of expenses incurred for pre-existing ailments (treated/untreated, declared/not declared in the proposal form) and any complications arising therefrom until completion of four years of continuous coverage.",
+    "Diabetes for which there is a Waiting period of 2 years under the policy."
+   ]
+  },
+  {
+   "n": 25,
+   "outcome": "REFUSED",
+   "basis": "PROOF",
+   "letter": "The documents called for earlier were not provided. The investigation showed the patient is an employee of the same hospital where treatment was taken. A copy of the hospital's attendance register was shown to argue that records were tampered with to lodge a fake claim.",
+   "record": "Claim for about seven days of hospital admission under a policy from Bharti Axa General Insurance. An investigator deputed by the insurer visited the hospital and verified the treatment record. The claim was rejected.",
+   "family": "All requisite documents were made available. The correction in the attendance register was a simple correction and it was wrong to ascribe any motive to it.",
+   "policy": []
+  },
+  {
+   "n": 26,
+   "outcome": "PART",
+   "basis": "PROOF",
+   "letter": "The claim was settled as per the terms and conditions of the policy.",
+   "record": "The complainant submitted a mediclaim bill of Rs 56,304 on 02.03.2011. The insurer paid Rs 41,885 on 09.08.2011. The complainant says he asked for reasons for the shortfall and got no reply. The insurer filed a written reply dated 07.05.2012 and a process sheet detailing the deductions made while settling the claim.",
+   "family": "The balance was wrongly withheld and no reasons for short payment were given. All requisite documents had been provided to the insurer to settle the claim.",
+   "policy": []
+  },
+  {
+   "n": 27,
+   "outcome": "PAID",
+   "basis": "PROCEDURE",
+   "letter": "The claim was not payable because intimation of the hospitalisation was given late.",
+   "record": "Group floater mediclaim policy for 17.04.2009 to 16.04.2010, sum insured Rs 1,00,000, issued by a public sector insurer. The policyholder's wife was admitted to hospital for an operation on 29.03.2010. Intimation was sent by fax on 02.04.2010 while she was still in hospital. The insurer repudiated the claim on 23.04.2010 on the ground that intimation to the TPA was late.",
+   "family": "The patient's condition was critical and relatives were busy with her. Intimation was given within 7 days of admission, he submitted all required documents, and the claim was payable.",
+   "policy": []
+  },
+  {
+   "n": 28,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "This was a first year policy and under exclusion clause 4.3 hypertension is not covered for two years from inception.",
+   "record": "Mediclaim policy for 23.09.2010 to 22.09.2011, the first year of the policy. The insured was hospitalised from 04.09.2011 to 06.09.2011 for acute vertigo (peripheral type, BPPV). The discharge certificate lists systemic hypertension and past upper GI bleed as background and notes hypertension on medication. A claim of Rs 28,667 was lodged on 26.09.2011. The TPA repudiated it by letter dated 19.12.2011, citing history of hypertension and upper GI bleed and the first year of the policy. Exclusion clause 4.3 provides a waiting period from inception of cover for specified conditions, with hypertension at two years.",
+   "family": "The claim was lodged with all supporting documents and was repudiated without justified ground.",
+   "policy": []
+  },
+  {
+   "n": 29,
+   "outcome": "PAID",
+   "basis": "FAIRNESS",
+   "letter": "The claim is not payable for the reasons mentioned in the repudiation letter.",
+   "record": "Hospitalization claim under a National Insurance Company mediclaim policy that had continued for a considerable time. The claim was repudiated by a letter dated 13.07.2009. The complainant had written to the insurer's grievance redressal officer and says he received no reply.",
+   "family": "The insurer repudiated the claim because the hospital where treatment was taken is not on the insurer's approved list of hospitals, and the policy had been continued for a considerable time. He also says he received no reply to his representation.",
+   "policy": []
+  },
+  {
+   "n": 30,
+   "outcome": "PART",
+   "basis": "WORDING",
+   "letter": "The sum insured for this illness was exhausted, and the disease pre-dated the enhanced floater cover, so the claim was settled only up to the original sum insured.",
+   "record": "The family had held mediclaim cover since 2004-2005 with earlier insurers, with a sum insured of Rs 4 lakh for the policyholder and spouse. A family floater policy with a floater sum insured of Rs 8 lakh was taken from the respondent for 2/11/2010 to 2011. The spouse was admitted on 22/12/2010 with abdominal pain, nausea and loose motions for 2-3 months and fever for 1 month, and was diagnosed with carcinoma ovary with metastasis. She had chemotherapy cycles on 30/12/2010, 20/1/2011 and 10/2/2011, surgery on 8/3/2011, and further chemotherapy from 7/4/2011 to 29/10/2011. Claims totalling Rs 8 lakh were lodged. The TPA settled Rs 5,79,944 up to the original Rs 4 lakh sum insured and the later claims were rejected.",
+   "family": "The ailment was not pre-existing because it was detected after the policy was taken from this insurer. As he held a floater cover of Rs 8 lakh, the full amount should be paid.",
+   "policy": []
+  },
+  {
+   "n": 31,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "The condition results from an abnormal conception and its treatment is outside the policy cover. Any treatment arising from or traceable to pregnancy, child-birth or their complications is specifically excluded.",
+   "record": "Hospitalization claim under a medi-claim policy for the complainant's wife, who was treated for an abnormal growth in the uterus described as a hydatidiform mole. The policy contains a clause excluding treatment arising from or traceable to pregnancy or child-birth or its complications. The insurer declined the claim on the ground that the hospitalization was related to pregnancy or child-birth.",
+   "family": "The wife had an abnormal growth in the uterus that could turn malignant. She was treated for a life-threatening complication and timely surgery was needed to avoid serious complications later.",
+   "policy": [
+    "any treatment arising from or traceable to pregnancy/ child-birth or its complications is specifically excluded under the medi-claim policy."
+   ]
+  },
+  {
+   "n": 32,
+   "outcome": "PAID",
+   "basis": "WORDING",
+   "letter": "The claim was not payable under clause 4.3 of the policy because it was made in the first year of the policy period.",
+   "record": "The policyholder's wife had acute chest and left shoulder pain on 22.02.2011 and was admitted to a heart institute. She was advised stenting after angiography and was discharged on 26.02.2011. The TPA was informed that day and cashless facility was denied. The claim file was closed and later reopened after persuasion. The insurer's written reply dated 21.10.2011 stated that the disease falls under clause 4.3 of the policy, and the claim arose in the first year of the policy period.",
+   "family": "The claim was payable and was wrongly denied. All requisite documents were submitted, and an agent had advised him to change the policy.",
+   "policy": [
+    "the diseases mentioned in clause 4.3"
+   ]
+  },
+  {
+   "n": 33,
+   "outcome": "REFUSED",
+   "basis": "WORDING",
+   "letter": "Clause 2.3.2 was wrongly quoted as 4.3 in the repudiation letter, and the two clauses are similar. The wife underwent Polypectomy, not D&C, which relates to the genito-urinary system and is excluded in the first two years, so the repudiation is legal and proper.",
+   "record": "The complainant held an Accident and Health Care policy covering his wife. She was hospitalised at a hospital in Thiruvananthapuram on 19.08.2010 for a procedure. The insurer repudiated the claim because she was not hospitalised for a minimum of 24 hours, and its repudiation letter quoted exclusion clause 4.3. The policy conditions issued to the complainant contain clause 2.3.2, under which procedures relating to the genito-urinary system are not covered for the first two years from inception, and a definition (No.4) of hospitalisation. The discharge summary and the attending doctor's medical certificate record the procedure as Polypectomy, done under general anaesthesia, with the history noted as a mass coming down per vagina for one month.",
+   "family": "His policy conditions have no exclusion clause 4.3. His wife underwent D&C, so he argued the 24-hour minimum did not apply. He claimed reimbursement of the entire hospital expense plus Rs.5,000 as compensation and costs.",
+   "policy": [
+    "As per definition No.4 relating to hospitalisation, if surgical procedure involved has to be done under general anesthesia, the condition of minimum 24 hours hospitalisation will have no application."
+   ]
+  },
+  {
+   "n": 34,
+   "outcome": "PAID",
+   "basis": "PROCEDURE",
+   "letter": "The complaint relates to a different regional office, and the policy number was not mentioned in the notice, so the record was difficult to trace.",
+   "record": "The complainant held a mediclaim policy for 16.04.2009 to 15.04.2010 and renewed it for 16.04.2010 to 15.04.2011, paying Rs. 10,473 by cheque on 22.03.2010. His wife was admitted to a nursing home on 19.12.2010, gave birth and was discharged on 22.12.2010, with a total bill of Rs. 25,300. Cashless facility was refused, and he submitted the documents for reimbursement on 28.12.2010. He followed up several times and also approached the company's grievance officer without receiving a reply. The insurer's representative said the complaint relates to another regional office. The insurer's written reply dated 03.05.2012 says the policy number was not mentioned in the notice, so the record was hard to trace.",
+   "family": "The claim is payable and the company has not paid or replied despite repeated follow-up. There is no break in the policy.",
+   "policy": []
+  }
+ ]
+}

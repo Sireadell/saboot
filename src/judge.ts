@@ -2,26 +2,45 @@
 import type { Found, Kind, Paper } from "./papers.ts";
 
 export type Side = "for_refusal" | "against_refusal";
-export type Finding = { side: Side; role: "policy_term" | "fact"; why: string; source: Found; kind: Kind; rebutted?: Found };
+export type Role = "policy_term" | "fact" | "procedure" | "fairness";
+// pulledBy: other wording, in the policy or an official rule, that can be read against this clause.
+// weight: "decisive" would settle the reason on its own, "supporting" would not. Left out means decisive.
+// saidBy: a paper can merely report what one side claims. That is still that side's word, not proof.
+export type Finding = { side: Side; role: Role; why: string; source: Found; kind: Kind; rebutted?: Found; weight?: "decisive" | "supporting"; pulledBy?: Found; saidBy?: "insurer" | "family" | "record" };
 export type Status = "BACKED" | "DISPUTED" | "CONTRADICTED" | "NOT_PROVED";
 export type Verdict = { status: Status; because: string; need: Kind | null };
+// The official rules paper (id "rules") is not about this family. It can defeat a ground, but it proves nothing against them.
+const isRule = (f: Finding) => f.source.paper === "rules";
 
-export function decide(findings: Finding[], papers: Paper[]): Verdict {
+// Set only when the reason rests on a waiting period and code could work out the dates.
+export type Timing = "ended" | "running";
+
+export function decide(findings: Finding[], papers: Paper[], timing?: Timing): Verdict {
   // A side's own word is not proof: the refusal letter cannot prove itself, and neither can the family's statement.
   const live = findings.filter((f) => !f.rebutted && f.kind !== "letter");
-  const term = live.filter((f) => f.role === "policy_term" && f.kind === "policy" && f.side === "for_refusal");
-  const facts = live.filter((f) => f.role === "fact" && f.side === "for_refusal" && f.kind !== "family");
-  const admitted = live.filter((f) => f.role === "fact" && f.side === "for_refusal" && f.kind === "family");
-  const against = live.filter((f) => f.side === "against_refusal" && f.kind !== "family");
+  const byFamily = (f: Finding) => f.kind === "family" || f.saidBy === "family";
+  const byInsurer = (f: Finding) => f.saidBy === "insurer" && f.kind !== "policy";
+  const term = live.some((f) => f.role === "policy_term" && f.kind === "policy" && f.side === "for_refusal");
+  // An admission by the family counts against the family. The insurer's own claim does not count for the insurer.
+  const supported = timing === "running" || live.some((f) => f.role === "fact" && f.side === "for_refusal" && !byInsurer(f) && !isRule(f));
+  const against = live.filter((f) => f.side === "against_refusal" && f.role !== "fairness" && !byFamily(f));
+  const decisive = against.some((f) => f.weight !== "supporting");
+  const plea = findings.some((f) => f.role === "fairness" && !f.rebutted) ? " There is also a hardship point, which sometimes wins part payment." : "";
   const has = (k: Kind) => papers.some((p) => p.kind === k);
-  const supported = facts.length + admitted.length > 0;
+  const v = (status: Status, because: string, need: Kind | null = null): Verdict => ({ status, because: because + plea, need });
 
-  if (!has("policy")) return { status: "NOT_PROVED", because: "The policy is not here, so the rule the insurer relies on cannot be checked.", need: "policy" };
-  if (against.length && term.length && supported) return { status: "DISPUTED", because: "The papers support both sides on this reason.", need: null };
-  if (against.length) return { status: "CONTRADICTED", because: "The papers speak against this reason.", need: null };
-  if (!term.length) return { status: "NOT_PROVED", because: "No policy term supporting this reason was found in the policy.", need: null };
-  if (!supported) return { status: "NOT_PROVED", because: "The policy has the term, but no paper shows that it applies here.", need: has("hospital") ? null : "hospital" };
-  return { status: "BACKED", because: "The policy has the term and the papers show it applies.", need: null };
+  // Arithmetic and regulation settle a reason the same way every time, whatever else the AI noticed.
+  if (against.some((f) => isRule(f) && f.weight !== "supporting")) return v("CONTRADICTED", "An official rule speaks against this reason.");
+  if (!has("policy")) return v("NOT_PROVED", "The policy is not here, so the rule the insurer relies on cannot be checked.", "policy");
+  if (timing === "ended") return v("CONTRADICTED", "By the dates in the papers the waiting period had ended.");
+  if (decisive && term && supported) return v("DISPUTED", "The papers support both sides on this reason.");
+  if (decisive) return v("CONTRADICTED", "The papers speak against this reason.");
+  if (!term) return v("NOT_PROVED", "No policy term supporting this reason was found in the policy.");
+  if (!supported) return v("NOT_PROVED", "The policy has the term, but no paper shows that it applies here.", has("hospital") ? null : "hospital");
+  // Unclear insurer wording is read the policyholder's way, so a clause that other wording pulls against is not settled.
+  const pull = live.find((f) => f.role === "policy_term" && f.side === "for_refusal" && f.pulledBy)?.pulledBy;
+  if (pull) return v("DISPUTED", `The insurer has a term and the facts fit it, but other wording can be read the other way: "${pull.quote}".`);
+  return v("BACKED", "The policy has the term and the papers show it applies.");
 }
 
 export type Outlook = "STRONG" | "ARGUABLE" | "WEAK" | "NEED_PAPER";
@@ -31,5 +50,5 @@ export function outlook(v: Verdict[]): Outlook {
   if (v.some((x) => x.status === "BACKED")) return "WEAK";
   if (v.some((x) => x.need)) return "NEED_PAPER";
   if (v.some((x) => x.status === "DISPUTED")) return "ARGUABLE";
-  return v.some((x) => x.status === "CONTRADICTED") ? "STRONG" : "ARGUABLE";
+  return v.every((x) => x.status === "CONTRADICTED") ? "STRONG" : "ARGUABLE";
 }

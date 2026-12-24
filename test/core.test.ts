@@ -54,8 +54,8 @@ test("one reason that stands makes the case weak, whatever the others are", () =
   assert.equal(outlook([v("CONTRADICTED"), v("DISPUTED")]), "ARGUABLE");
 });
 
-const fake = (findings: object[], rebuttals: object[] = []) => async (p: string) =>
-  JSON.stringify(p.startsWith("Split") ? { reasons: [{ claim: "Two year wait", quote: "excluded for two years" }] } : p.startsWith("An insurer") ? { findings } : { rebuttals });
+const fake = (findings: object[], rebuttals: object[] = [], more: object = {}) => async (p: string) =>
+  JSON.stringify(p.startsWith("Read") ? { reasons: [{ claim: "Two year wait", quote: "excluded for two years", findings }], ...more } : { rebuttals, lean: { side: "PAY", basis: "WORDING" } });
 const term = { side: "for_refusal", role: "policy_term", paper: "policy", quote: "not covered during the first two years", why: "wait" };
 const later = { side: "against_refusal", role: "fact", paper: "hospital", quote: "Admitted 5 April 2013", why: "after the wait" };
 test("an invented quote is dropped and cannot change the result", async () => {
@@ -77,6 +77,91 @@ test("stops with an error instead of guessing when the AI reply is unreadable", 
 test("the phone number never reaches the AI", async () => {
   const seen: string[] = []; const a = fake([term, later]);
   await checkCase(papers, async (p) => (seen.push(p), a(p)), noTrace);
-  assert.equal(seen.length, 3);
+  assert.equal(seen.length, 2);
   assert.ok(seen.every((p) => !p.includes("43210")));
+});
+
+test("a supporting point cannot overturn a reason, and a side's claim repeated in a record is not proof", () => {
+  assert.equal(decide([T, F, { ...A, weight: "supporting" }], papers).status, "BACKED");
+  assert.equal(decide([T, F, { ...A, saidBy: "family" }], papers).status, "BACKED");
+  assert.equal(decide([T, { ...F, saidBy: "insurer" }], papers).status, "NOT_PROVED");
+  assert.equal(decide([T, F, { ...A, role: "fairness" }], papers).status, "BACKED");
+  assert.equal(decide([T], papers, "ended").status, "CONTRADICTED");
+  assert.equal(decide([T], papers, "running").status, "BACKED");
+});
+
+const timed: Paper[] = [
+  { id: "letter", kind: "letter", title: "Refusal", pages: ["Your claim is refused. Cataract surgery is excluded for two years."] },
+  { id: "policy", kind: "policy", title: "Policy", pages: ["Cataract is not covered during the first two years of cover."] },
+  { id: "hospital", kind: "hospital", title: "Record", pages: ["The first policy began on 01.03.2010. Admitted on 5 April 2013 for cataract. Claimed Rs. 40,000 and paid Rs. 0 only."] },
+];
+const dates = [
+  { what: "cover_start", date: "2010-03-01", paper: "hospital", quote: "first policy began on 01.03.2010", first: true },
+  { what: "admission", date: "2013-04-05", paper: "hospital", quote: "Admitted on 5 April 2013" },
+];
+const waitingCase = (findings: object[], d: object[]) => checkCase(timed, async (p) => JSON.stringify(p.startsWith("Read")
+  ? { reasons: [{ claim: "Two year wait", quote: "excluded for two years", waiting: { paper: "policy", quote: "during the first two years" }, findings }], dates: d }
+  : { rebuttals: [] }), noTrace);
+
+test("code does the waiting period sum and drops a finding that disagrees with it", async () => {
+  const wrong = { side: "for_refusal", role: "fact", paper: "hospital", quote: "Admitted on 5 April 2013", why: "Admission was within the waiting period." };
+  const r = await waitingCase([term, wrong], dates);
+  assert.deepEqual(r.calculations!.map((c) => c.what), ["cover", "waiting"]);
+  assert.equal(r.calculations![0].value, 37);
+  assert.equal(r.reasons[0].findings.length, 1);
+  assert.equal(r.dropped[0].step, "date check");
+  assert.equal(r.reasons[0].verdict.status, "CONTRADICTED");
+  assert.equal(r.outlook, "STRONG");
+  assert.equal(r.lean!.side, "PAY");
+});
+test("a date the quote does not contain is never used", async () => {
+  const r = await waitingCase([term], [{ ...dates[0], date: "2009-03-01" }, dates[1]]);
+  assert.deepEqual(r.calculations, []);
+  assert.equal(r.reasons[0].verdict.status, "NOT_PROVED");
+});
+
+test("an admission date alone does not prove the insurer was told late", async () => {
+  const notice: Paper[] = [
+    { id: "letter", kind: "letter", title: "Refusal", pages: ["The insurer was not told about the admission in time."] },
+    { id: "policy", kind: "policy", title: "Policy", pages: ["The insurer must be told of an emergency within 24 hours."] },
+    { id: "hospital", kind: "hospital", title: "Record", pages: ["Admitted 5 April 2013 with chest pain."] },
+  ];
+  const r = await checkCase(notice, async (p) => JSON.stringify(p.startsWith("Read") ? { reasons: [{ claim: "The insurer was not told in time", quote: "was not told about the admission in time", findings: [
+    { side: "for_refusal", role: "policy_term", paper: "policy", quote: "told of an emergency within 24 hours", why: "rule" },
+    { side: "for_refusal", role: "fact", paper: "hospital", quote: "Admitted 5 April 2013", why: "date" },
+  ] }] } : { rebuttals: [] }), noTrace);
+  assert.equal(r.reasons[0].verdict.status, "NOT_PROVED");
+  assert.equal(r.dropped[0].step, "absence check");
+});
+test("an ended waiting period settles a pre-existing reason the same way whatever else is found", async () => {
+  const ped: Paper[] = [
+    { id: "letter", kind: "letter", title: "Refusal", pages: ["Refused because it is a pre-existing disease."] },
+    { id: "policy", kind: "policy", title: "Policy", pages: ["A pre-existing disease is excluded until 36 months of continuous cover have passed."] },
+    { id: "hospital", kind: "hospital", title: "Record", pages: ["First policy began 10 June 2018. Admitted 3 November 2024. Diabetes since 2016 on tablets."] },
+  ];
+  const reply = (findings: object[]) => async (p: string) => JSON.stringify(p.startsWith("Read") ? { reasons: [{ claim: "It is a pre-existing disease", quote: "it is a pre-existing disease", findings }], dates: [
+    { what: "cover_start", date: "2018-06-10", paper: "hospital", quote: "First policy began 10 June 2018" },
+    { what: "admission", date: "2024-11-03", paper: "hospital", quote: "Admitted 3 November 2024" },
+  ] } : { rebuttals: [] });
+  for (const findings of [[], [{ side: "for_refusal", role: "fact", paper: "hospital", quote: "Diabetes since 2016 on tablets", why: "history" }]]) {
+    assert.equal((await checkCase(ped, reply(findings), noTrace)).reasons[0].verdict.status, "CONTRADICTED");
+  }
+});
+test("an official rule can defeat a ground even with no policy, but not a moratorium that has not run", async () => {
+  const official: Paper = { id: "rules", kind: "other", title: "Rules", pages: ["No claim shall be rejected or closed for delayed intimation of claim.", "After sixty continuous months of cover the moratorium period is over."] };
+  const run = async (quote: string) => (await checkCase([papers[0], official], async (p) => JSON.stringify(p.startsWith("Read") ? { reasons: [{ claim: "Refused", quote: "Your claim is refused", findings: [
+    { side: "against_refusal", role: "policy_term", paper: "rules", quote, why: "rule", weight: "decisive" }] }] } : { rebuttals: [] }), noTrace)).reasons[0].verdict;
+  assert.equal((await run("No claim shall be rejected or closed")).status, "CONTRADICTED");
+  assert.equal((await run("sixty continuous months of cover")).need, "policy");
+});
+
+test("wording that pulls the other way makes a backed reason disputed, only when it is really in the policy", async () => {
+  assert.equal(decide([{ ...T, pulledBy: T.source }, F], papers).status, "DISPUTED");
+  const wait = { side: "for_refusal", role: "fact", paper: "hospital", quote: "Admitted 5 April 2013", why: "surgery" };
+  const run = async (quote: string, paper = "policy") => (await checkCase(papers, async (p) => JSON.stringify(p.startsWith("Read")
+    ? { reasons: [{ claim: "Two year wait", quote: "excluded for two years", findings: [term, wait] }] }
+    : { rebuttals: [], conflicts: [{ finding: 1, paper, quote, reasonable: true }] }), noTrace)).reasons[0].verdict.status;
+  assert.equal(await run("After that it is covered in full"), "DISPUTED");
+  assert.equal(await run("words that are not there"), "BACKED");
+  assert.equal(await run("cataract – left eye", "hospital"), "BACKED");
 });
