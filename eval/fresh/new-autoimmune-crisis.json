@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "District Consumer Disputes Redressal Commission X, New Delhi",
+  "case": "Complaint Case No. CC/49/2019",
+  "date": "2024-04-05",
+  "url": "https://livelaw.in/pdf_upload/max-bupa-health-insurance-co-539259.pdf",
+  "copy": "Copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2018-06-14",
+ "outcome": {
+  "won": "family",
+  "summary": "The commission ordered the second hospital bill to be paid with interest, compensation and costs."
+ },
+ "names": [
+  "Mr Prakash Mehra"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The preauthorization request was denied vide letter dated 14.06.2018 stating that expenses for screening, counselling, and treatment of complication related to auto immune disorder disease fall under the provision of permanent exclusion as per the clause 8.4 of the policy terms and conditions.\n\n“Reasons for Denial: In accordance with clause 8.4 Expenses for Screening, counselling, treatment or complications related to auto immune disease will not be covered.”"
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "8.Permanent exclusion….. We shall not be liable to make any payment under this Policy directly or indirectly caused by, based on, arising out of or howsoever attributable to an of the following unless specifically mentioned elsewhere in the Policy. 8.4Autoimmune Disorders Screening, counselling, treatment of complications related to autoimmune diseases.”"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Final Diagnosis Acute Lower Respiratory Tract Infection with Type I Respiratory Failure Myasthenia Gravis with Impending Myasthenic Crises DM TYPE 2 Case Summary Mr. Prakash Mehra, 56Yrs/Male was admitted with complaints of difficulty in breathing since 2-3 days, restlessness, drowsy, palpitation, generalized body weakness since 2 days.\n\nMyasthenic crisis with respiratory failure type l PRESENTING COMPLAINTS: Mr. Prakash Mehra 54 years old male, presented with complaints of breathing difficulty, difficulty in swallowing, change in voice and drooping of right eyelid since2-3 days.\n\nPatient manged with IVIG of 5 days, steroids and immunomodulation also given alongwith oxygen support and IV antibiotics.Patient showed improvement pyridostigmine also given. He was shifted to room on day 3 of IVIG. Antibiotics course completed and now patient is being discharged on oral steroids, MMF and pyridostigmine.”"
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "Mr Prakash Mehra purchased a policy from the insurer on the payment of premium amount. Mr Prakash Mehra states that the policy was continuing for the long time.\n\nOn 08.06.2018, Mr Prakash Mehra was suffering from breathing difficulty and took treatment from a hospital. He spent Rs.48,923/- towards the bills of the hospital. Mr Prakash Mehra applied for cashless claim which was duly processed. 4. On 13.06.2018, Mr Prakash Mehra was again admitted in another hospital wherein he was shifted to ICU. Mr Prakash Mehra paid Rs.5,62,984/- towards hospital bill. Mr Prakash Mehra prays for re-imbursement of these bills along with interest @24% and compensation amounting to Rs.2,00,000/-."
+   ]
+  }
+ ]
+}

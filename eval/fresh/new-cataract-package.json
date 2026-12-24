@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The discharge date is used.",
+ "source": {
+  "court": "Insurance Ombudsman, Ahmedabad",
+  "case": "Complaint No. AHD-G-051-1415-0697",
+  "date": "2015-08-13",
+  "url": "https://cioins.co.in/GIC/mediclaim/GENERAL_INSURANCE_MEDICLAIM_APRIL_2015TOSEPT-2015.pdf",
+  "copy": "Official compilation on the Council for Insurance Ombudsmen's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-08-05",
+ "outcome": {
+  "won": "family",
+  "summary": "The Ombudsman directed the deducted Rs 14,593 to be paid with interest."
+ },
+ "names": [
+  "Mr Jayesh Solanki"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Rs.14,593/- was deducted stating that the said hospital is a part of the GIPSA PPN. As per the MOU, the hospital was supposed to charge Rs.20,500/- & accordingly the amount was sanctioned by the TPA."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "“Actual expenses incurred or 25% of the sum insured whichever is less is payable.”"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Jayesh Solanki was admitted in a hospital for the surgery of Right Eye Cataract on 05.08.2014 & was discharged on the same day."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "He had incurred total expense of Rs.35,524/-. His claim was partially settled for Rs.20,931/-\n\nMr Jayesh Solanki submitted that he was eligible for the claim of Rs.56,250/- as per Policy Condition No. 1.2.1-A , according to which Cataract Surgery could be paid up to 25% of Sum Insured or actual expense whichever is less is payable."
+   ]
+  }
+ ]
+}

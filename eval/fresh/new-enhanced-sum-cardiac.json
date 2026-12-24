@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The discharge date is used. The insurer had paid part of the claim and the dispute is the rest.",
+ "source": {
+  "court": "Insurance Ombudsman, Ahmedabad",
+  "case": "Complaint No. AHD-G-049-1516-0073",
+  "date": "2015-08-14",
+  "url": "https://cioins.co.in/GIC/mediclaim/GENERAL_INSURANCE_MEDICLAIM_APRIL_2015TOSEPT-2015.pdf",
+  "copy": "Official compilation on the Council for Insurance Ombudsmen's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-10-29",
+ "outcome": {
+  "won": "insurer",
+  "summary": "The complaint was dismissed."
+ },
+ "names": [
+  "Mr Kirit Bhatt"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "His claim was repudiated by the insurer citing Policy Clause No. 4.1, 4.3 & 6 the enhancement of sum insured will not be available for illness, disease already contracted under the preceding policy period."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "the enhancement of sum insured will not be available for illness, disease already contracted under the preceding policy period."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Kirit Bhatt was diagnosed with Ischemic Heart Disease: ACS: Critical LAD/LCX. He had taken treatment in a heart institute. He was admitted in the hospital on 26.10.2014 & discharged on 29.10.2014.\n\nIn one of the discharge summary of the heart institute it was mentioned as “HTN since 3 months” whereas in another case paper of the Insured available with the insurer, the word “months” was corrected to “years” without any authentication."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "He had claimed total expense of Rs.2,13,630/- out of which the insurer had settled the claim for Rs.27,500/- partially."
+   ]
+  }
+ ]
+}

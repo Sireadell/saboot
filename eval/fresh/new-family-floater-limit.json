@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The last discharge date is used.",
+ "source": {
+  "court": "Supreme Court of India",
+  "case": "Civil Appeal No. 6255 of 2019",
+  "date": "2019-08-14",
+  "url": "https://api.sci.gov.in/supremecourt/2018/34456/34456_2018_6_1501_15935_Judgement_14-Aug-2019.pdf",
+  "copy": "Official copy on the Supreme Court's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-10-17",
+ "outcome": {
+  "won": "family",
+  "summary": "The court ordered half of the family sum insured, less what had already been paid, with interest and costs. That is below the amount claimed."
+ },
+ "names": [
+  "Balbir Gill",
+  "Arjun Gill"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Mr Balbir Gill lodged a claim for the said amount with the insurer, which was initially repudiated by the insurer without assigning any reason. However, later considering that the said Master Arjun Gill had an individual medical claim policy in the year 2009-2010 for Rs.55,000/-, the insurer deposited a sum of Rs.27,550/- in the account of Mr Balbir Gill towards final payment of the claim.\n\nsince the said Master Arjun Gill was having pre-existing disease, hence the claim was not payable under the terms of the Policy."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "“Company’s liability would, arise if the treatment of disease or injury contracted/suffered is incepted during the policy period. Total expenses incurred for any one illness is limited to 50% of Sum Insured per family. Company’s liability in respect of all claims admitted during the period of insurance shall not exceed the Sum Insured mentioned in the Schedule”."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "It was during the validity of the Family Mediclaim Policy 2014-15, that in the year 2014 Master Arjun Gill fell sick and had to undergo treatment in hospital. He was initially hospitalized from 24.05.2014 to 19.07.2014 for which the medical bill was for an amount of Rs.5,40,741/-. He was again hospitalized from 31.08.2014 to 17.10.2014, for which the medical bill was for Rs.3,14,485/-. The total amount of medical bill thus came to Rs.8,55,226/-."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "since 2007-2008, Mr Balbir Gill had been taking individual Mediclaim Policies for his individual family members.\n\nwith regard to son of Mr Balbir Gill, namely Master Arjun Gill. The individual Mediclaim Policies of the said Master Arjun Gill from 2007-2008 to 2013-2014 was for different sum insured, varying from Rs.50,000 in 2007-2008 to Rs.2,54,000/- in 2013-2014. In the year 2014-2015, Mr Balbir Gill took Family Mediclaim Policy for a sum insured of Rs.5,00,000/- for the period 07.02.2014 to 06.02.2015, which was for Mr Balbir Gill himself and his family members, namely, his wife, son Master Arjun Gill and daughter.\n\nsince the individual Mediclaim Policy of Master Arjun Gill was continuously held since 2007-2008 till the year 2014-2015 and it not being the case of the insurer that at the time of taking initial individual Mediclaim Policy in the year 2007, the said Master Arjun Gill had any such disease, hence, the repudiation or scaling down of the claim of Mr Balbir Gill could not be justified."
+   ]
+  }
+ ]
+}

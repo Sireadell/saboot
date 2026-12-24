@@ -1,0 +1,55 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The decision is a scanned image. The passages used were typed out by hand from the page images.",
+ "source": {
+  "court": "Delhi State Consumer Disputes Redressal Commission",
+  "case": "First Appeal No. 245/2024",
+  "date": "2026-04-30",
+  "url": "https://www.livelaw.in/pdf_upload/2026/06/01/bajaj-allianz-general-insurance-company-ltd-v-smt-pooja-kumari--677190.pdf",
+  "copy": "Scanned copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2022-07-21",
+ "outcome": {
+  "won": "insurer",
+  "summary": "The commission allowed the insurer appeal and held the refusal proper."
+ },
+ "names": [
+  "Kiran Sethia",
+  "Rakesh",
+  "Sunita"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Ms Kiran Sethia claimed the aforesaid bill amount from the insurer, but the same was rejected vide repudiation letter dated 21.07.2022 with the reasons stated as under: Verification of claim documents reveal aforesaid claimant was hospitalized for investigation and treatment of Macrocytic anemia and is claiming for expenses incurred of INR. 41,530/- (Rupees Forty One Thousand Five Hundred Thirty). We have received a certificate from concern pathologist a doctor (MD Pathology) stating that, submitted pathology reports of the insured using her name are fake. Also as per received documents we have noticed certain discrepancies which are as follow: 1. ICP seems to be written in a single stretch. 2. Lab serial no of the said patients is 5 and another patients Rakesh, Sunita has the same lab serial no how come 3 different patients has same lab serial no. (false and fabricated case).\n\nit is the primary contention of the insurer that multiple discrepancies were found in the hospital records viz. lab serial number of 3 patients is same and ICP is written in a single stretch, which amounts to Fraud and Misrepresentation in view of the Condition IV(i) & Condition 10 of the standard terms and conditions of the Policy, the claim was rightly repudiated by the insurer."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "IV. Conditions applicable during the contract (i) Fraud If the Insured or any Family Member(s) or any one acting on his/ Family Member(s) behalf shall make or advance any claim which is in any respect fraudulent, or if any false declaration be made or used in support thereof or if any fraudulent means or devices are used or forged and or fabricated claim supporting documents are received by the Insurer from Insured/representative of Insured, to obtain any claim/benefits/indemnities under the Policy or for moral hazard or if the Loss or damage be occasioned by the wilful act, or with the connivance of/conspiracy with the Insured/Family Member(s) of Insured, all benefits under the Policy shall be void and all claims or payments thereunder shall be forfeited\n\n10. Condition precedent to Admission of liability: The terms and conditions of the policy must be fulfilled by the insured person for the Company to make any payments for claims arising under the policy"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "It is further alleged that Ms Kiran Sethia got admitted in a hospital on 01.04.2022 and remained hospitalized till 05.04.2022. The said hospital generated the final bills of Rs.41,530/- (Rupees Forty One Thousand Five Hundred Thirty) which was paid by Ms Kiran Sethia.\n\nas per the Progress record, Ms Kiran Sethia got admitted with low grade fever, tiredness, body ache, giddiness, dyspnoea on exertion, nausea and loss of appetite. However, as per Question No. - 15 of the Insurance Questionnaire, Ms Kiran Sethia was suffering from high fever, vomiting, weakness and pain in abdomen. Similarly, it is submitted that as per the Question No. - 16 of the Insurance Questionnaire, the onset of symptoms were from 31.03.2022 however, as per the progress record, Ms Kiran Sethia had fever from one month.\n\nHospital is not registered under DGHS. Hospital applied for the registration on 10/05/2021 but it is still on hold."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "Ms Kiran Sethia had taken a on line health insurance policy dated 14.07.2021 from the insurer. It is further stated that said policy was valid from 14.07.2021 to 14.07.2022 for the sum insured of Rs.3,00,000/- (Rupees Three Lakh Only)."
+   ]
+  }
+ ]
+}

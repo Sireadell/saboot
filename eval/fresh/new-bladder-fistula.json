@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. There were two refusals, a cut to the first claim on 04.02.2017 and a rejection of the second. The date of the later communication is used.",
+ "source": {
+  "court": "High Court of Kerala",
+  "case": "W.P.(C) Nos. 13244 and 40088 of 2017",
+  "date": "2025-09-08",
+  "url": "https://medicaldialogues.in/pdf_upload/kerala-hc-medical-insurance-303351.pdf",
+  "copy": "Copy hosted by Medical Dialogues.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2017-06-10",
+ "outcome": {
+  "won": "family",
+  "summary": "The court quashed the cut and the rejection and directed the insurer to allow the claim."
+ },
+ "names": [
+  "Mr Suresh Nair"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Then the insurer sanctioned the claim, which was limited to Rs.5,600/- against a claim of Rs.60,093/-, stating that “the benefits under the policy are not directly related to actual expenses incurred by you. The benefits are calculated based on the initial Daily Benefit opted by you in the proposal forms, on the life of the beneficiary referred above and the period of hospitalization and type of surgery eligible as per the Policy Terms and Conditions as elaborated in conditions and privileges referred to in the policy Document.”\n\nThe subsequent claim for hospitalisation from 01.08.2016 to 24.08.2016 was rejected on the ground that Mr Suresh Nair's wife had undergone incision hernia repair on 20.01.2006, prior to the commencement of Ext.R1(a). As per the joining form of the policy, the second question pertains to the medical history of the policyholder or beneficiary for the preceding five years, which was answered in the negative by Mr Suresh Nair. The proforma of application is produced as Ext.R1(c). Thereby, it is contended that there was a material suppression with respect to the pre-existing condition. Therefore, the claim preferred as per Ext.P11 cannot be considered. Accordingly, it is rejected under 'rejection clause' under sub-clause (2) of condition No.6, “conditions and privileges”, referred to in the policy document, where no benefits will be given by the Corporation for major surgical benefit under the policy directly or indirectly caused by, based on, arising out or howsoever attributable to any pre-existing condition, i.e., any medical condition or any related condition that have arisen at some point before commencement of the coverage, irrespective of any medical treatment or advise. It was further pointed out that cases where the principal insured know, knew or could reasonably have been assumed to have known the existence of such conditions will be deemed to be pre-existing."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "no benefits are available hereunder and no payment will be paid by the Corporation for any claim for major benefit under this policy directly or indirectly caused by, based on, arising out of or attributable to any surgeries not listed in the surgical benefit annexure.\n\nno benefits will be given by the Corporation for major surgical benefit under the policy directly or indirectly caused by, based on, arising out or howsoever attributable to any pre-existing condition, i.e., any medical condition or any related condition that have arisen at some point before commencement of the coverage, irrespective of any medical treatment or advise."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Due to hospitalisation of his wife, Mr Suresh Nair submitted a claim petition for a sum of Rs.60,093/- along with supporting documents on 02.05.2016. She was hospitalized from 12.04.2016 to 22.04.2016.\n\nShe was admitted there between 01.08.2016 and 24.08.2016, during which an expenditure of about Rs.1,80,000/- was incurred.\n\nhernia repair surgery undergone by his wife, in the year 2006, has no connection with the present disease, namely Vesicovaginal fistula repair."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "that he is the policyholder under a policy (LIC’s health plus plan table 901) valid up to 31.03.2024, which commenced on 31.03.2008. It covers medical treatment for Mr Suresh Nair along with three other family members, namely his wife and two children, as evident from Ext.P1 insurance policy.\n\nMr Suresh Nair submitted a claim petition for a sum of Rs.60,093/- along with supporting documents on 02.05.2016.\n\nIt is contended by Mr Suresh Nair that the reason assigned for rejecting the subsequent claim was unusual, since the hernia repair surgery undergone by his wife, in the year 2006, has no connection with the present disease, namely Vesicovaginal fistula repair. Therefore, the reliance on a pre-existing illness as the ground for rejection is completely erroneous."
+   ]
+  }
+ ]
+}

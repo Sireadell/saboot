@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "Supreme Court of India",
+  "case": "Civil Appeal arising from SLP(C) No. 15354/2020",
+  "date": "2025-03-03",
+  "url": "https://www.livelaw.in/pdf_upload/346-life-insurance-corporation-v-sunita-3-mar-2025-593160.pdf",
+  "copy": "Copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-09-26",
+ "outcome": {
+  "won": "insurer",
+  "summary": "The court upheld the refusal. It also held that about Rs 3,00,000 already paid under the lower orders need not be returned."
+ },
+ "names": [
+  "Suman Yadav",
+  "Mahesh Yadav"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The insurer considered the claim and, by letter dated 26.09.2014, repudiated it on the ground that the deceased had concealed material information regarding his chronic alcoholism. The claim was deemed to fall under the exclusion clause of the Jeevan Arogya Plan, specifically Clause 7(xi), which excludes coverage for:\"Selfafflicted injuries or conditions (attempted suicide) and/or the use or misuse of any drugs or alcohol and complications arising from it.\""
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "\"Selfafflicted injuries or conditions (attempted suicide) and/or the use or misuse of any drugs or alcohol and complications arising from it.\""
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Approximately a year after obtaining the policy, the deceased was admitted to a hospital on 03.05.2014 with severe abdominal pain and vomiting. He remained under treatment throughout May and was subsequently admitted to the ICU on 31.05.2014. The following day, on 01.06.2014, he passed away.\n\nThe prescription slip from a hospital, dated 01.05.2014—one day before the deceased’s hospitalization at the second hospital— explicitly mentions a history of “chronic alcohol intake.”"
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "husband of Mrs Suman Yadav, was a policyholder under the LIC’s “Jeevan Arogya” scheme, which commenced on 28.03.2013. This policy provided hospital cash benefits, entitling the insured to daily cash payments of ₹1,000 for non-ICU hospitalization and ₹2,000 for ICU hospitalization. Under the policy, the deceased was the principal insured, and Mrs Suman Yadav was the second insured.\n\nMrs Suman Yadav then filed a claim under the policy, seeking reimbursement for the hospital and treatment expenses incurred for her late husband.\n\nThe family, on the other hand, argue that there is no cogent evidence to support the repudiation. They submit that the existence of an insurance policy and the death of the insured entitle them to reimbursement of medical expenses."
+   ]
+  }
+ ]
+}

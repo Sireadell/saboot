@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The last discharge date is used.",
+ "source": {
+  "court": "High Court of Jammu & Kashmir and Ladakh at Jammu",
+  "case": "OWP No. 1448/2010",
+  "date": "2025-03-06",
+  "url": "https://www.verdictum.in/app-lite/pdf_upload/national-insurance-co-ltd-v-jammu-and-kashmir-state-consumer-1696044.pdf",
+  "copy": "Copy hosted by Verdictum.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2005-12-03",
+ "outcome": {
+  "won": "family",
+  "summary": "The court kept the State Commission award of the three treatment amounts with interest and removed only the separate damages."
+ },
+ "names": [
+  "Tsering Dorje"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The insurer submitted the claim of Mr Tsering Dorje to Family Health Plan Ltd. a TPA, who has a panel of Doctors and on whose advice, the insurer processes the claim, it was opined by the medical team that the claim does not fall within the preview of the Policy on the ground that outdoor patient treatment is not covered under the Policy and the psychiatric and psychosomatic disorders/diseases are excluded under Clause 4.8 of the Policy."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "“1.0. In the event of any claim/s becoming admissible under this Scheme, the Company will pay to the Insured Person the amount of such expenses as would fall under different heads mentioned below, and as are reasonably and necessarily incurred thereof by or on behalf of such Insured Person, but not exceeding the Sum insured in aggregate mentioned in the schedule hereto. A) Room, Boarding Expenses as provided by the hospital/nursing home. B) Nursing Expenses. C) Surgeon, Anesthetist, Medial Practitioner, Consultants, Specialists Fees. D) Anaesthesia, Blood, Oxygen, Operation Theatre Charges, Surgical Applications, Medicines and Drugs, Diagnostic Materials and X-Ray, Dialysis, Chemotherapy, Radiotherapy, Cost of Pacemaker, Artificial Limbs and Cost of organs and similar expenses. Note: Company‟s liability in respect of all claims admitted during the period of insurance shall not exceed the Sum insured per person mentioned in the Schedule.”\n\n“2.4 Domiciliary Hospitalization Benefit means: Medical treatment for a period exceeding three days for such illness/disease/injury which in the normal course would require care and treatment at a hospital/nursing home but actually taken whilst confirmed at home in India under any of the following circumstances namely:- i) The condition of the patient is such that he/she cannot be removed to the hospital/nursing home. or ii) The patient cannot be removed to hospital/nursing home for lack of accommodation therein.”\n\n“4.8Convalescence, general debility, „Run-down‟ condition or rest cure, congenital external disease or defects or anomalies, sterility, venereal disease, intentional self injury and use of intoxicating drugs/alcohol.”"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Tsering Dorje suffered a major depression & disorders. He was diagnosed as Schizophrenia, for which, Mr Tsering Dorje had taken treatment from different hospitals. She sought indemnification of the sum incurred i.e. Rs. 1,44,972/-, Rs.26,250/- and Rs.65,100/- spent on the treatment on different dates i.e. total comes to the tune of Rs.2,26,322/-. It is stated in the complaint that Mr Tsering Dorje remained admitted thrice to the hospitals (i) the hospital from 20th Jan. 2005 to 4th Feb. 05, (ii) the hospital for post hospitalization period on 28th Feb. 2005 and (iii) a second centre from 3.11.2005 to 3.12.2005."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "that the mother of Mr Tsering Dorje, namely, Dolma had taken the Mediclaim Insurance Policy, for the period commencing 24.02.2005 to 23.02.2006.\n\nit is stated that the ailment suffered by Mr Tsering Dorje and the treatment undertaken by him at various hospitals had taken place during the currency of the Mediclaim Policy, however, the claim of Mr Tsering Dorje was repudiated by the insurer, without any reasonable ground.\n\nThe expert in the field has specifically rejected the opinion contained in the letter of Family Health Plan Limited, where the doctor has specifically mentioned that any individual suffering from major depressive disorder with strong suicidal ideation has to be advised for hospitalization, he cannot be managed at home."
+   ]
+  }
+ ]
+}

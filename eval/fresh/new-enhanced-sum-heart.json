@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated and no discharge date is given, so the admission date is used. The insurer had paid half of the bill and the dispute is the other half. The decision is a scanned image, and the passages used were typed out by hand from the page images.",
+ "source": {
+  "court": "Karnataka State Consumer Disputes Redressal Commission, Bengaluru",
+  "case": "A/2125/2022",
+  "date": "2025-10-30",
+  "url": "https://www.livelaw.in/pdf_upload/orientalinsurance-632574.pdf",
+  "copy": "Scanned copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2018-08-28",
+ "outcome": {
+  "won": "insurer",
+  "summary": "The commission allowed the insurer appeal and dismissed the complaint, so the unpaid half stayed unpaid."
+ },
+ "names": [
+  "Mr Thomas Kurian"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Insurance Company has allowed the cashless facility to the extent of Rs.50,000/- only and repudiated the remaining claim amount of Rs.50,000/- holding as per clause 7.3 of the terms and conditions of the policy, the enhanced sum insured will be applicable only after four continuous renewals.\n\nIt is their further contention that, as per clause 4.1 of the terms and conditions of the policy, claim towards Coronary Artery Disease is excluded up to 4 years of the policy being in force continuously. Since, Mr Thomas Kurian has undergone heart surgery within 4 years of the policy with increased sum assured, his claim was settled for Rs.50,000/-."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "\"the enhanced sum insured will be applicable only after four continuous renewals with increased sum insured.\"\n\n\"Any disease other than those stated in clause 4.3, contracted by the insured person during the first 30 days from the commencement date of the policy except treatment for accidental external injuries.\"\n\n\"During the period of insurance cover, the expenses on treatment of following ailment/disease/surgeries for specified periods are not payable if contracted and/or manifested during the currency of the policy.\"\n\n\"Any ailment/disease/injuries/health condition which are pre-existing (treated/untreated/ declared/not declared in the proposal form), when the cover incepts for the first time are excluded upto 4 years of this policy being in force continuously.\""
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "In the meantime, Mr Thomas Kurian suffered illness and was hospitalized at a hospital on 28.08.2018 as inpatient and has undergone heart surgery."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "Mr Thomas Kurian had obtained health insurance policy from the insurer since several years. Initially policy was taken for a sum insured of Rs.50,000/- for the period from 23.02.2015 to 22.02.2016. During its renewal, he has increased the sum insured to Rs.1 lakh and obtained the policy for the period from 23.02.2016 to 22.02.2017. Further he renewed the policy from 23.02.2017 to 22.02.2018 and 23.02.2018 to 22.02.2019. 4th renewal was due on 23.02.2019.\n\nMr Thomas Kurian has paid remaining amount of Rs.50,000/- and discharged from the hospital and thereafter, he filed the complaint alleging deficiency in service."
+   ]
+  }
+ ]
+}

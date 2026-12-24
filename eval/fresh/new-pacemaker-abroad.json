@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "National Consumer Disputes Redressal Commission",
+  "case": "First Appeal No. 665 of 2022",
+  "date": "2024-05-31",
+  "url": "https://livelaw.in/pdf_upload/ncdrc-547680.pdf",
+  "copy": "Copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2017-06-28",
+ "outcome": {
+  "won": "insurer",
+  "summary": "The commission held the refusal justified and dismissed the appeal."
+ },
+ "names": [
+  "Mr Ramesh Shah"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "the insurer rejected their liability by stating that Mr Ramesh Shah has not disclosed his ailments including angioplasty underwent by Mr Ramesh Shah in the year 2002 and further, the cardiac pacemaker implantation was a pre- existing condition and was not covered under the policy.\n\nbut the insurer vide its letter dated 28.06.2017 repudiated the claim."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "“II. MEDICAL HISTORY A. TO BE COMPLETED BY THE PROPOSER PLEASE ANSWER THE FOLLOWING QUESTIONS WITH ‘YES’ OR ‘NO’ (A DASH IS NOT SUFFICIENT) AND GIVE FULL DETAILS 1. Are you in good health and free from physical and mental disease or Infirmity YES 2. Have you ever suffered from any illness or disease upto the date of mailing this proposal NO”\n\nIllness (that is not pre- US@ 100,000 existing) US$ 100,000 US$ 100\n\nall claims occasioned by, happening through or in consequence of any disease which is existing on the date of commencement of risk, are excluded from the scope of policy"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Ramesh Shah visited New York and Washington DC and other places in United States of America. There, Mr Ramesh Shah suffered drop in the heart rate and went to the emergency room where he was examined by doctors of a hospital and was diagnosed with conduction disturbance in the ECG of Mr Ramesh Shah for which implantation of an artificial pacemaker was a specific treatment which was considered to be life-saving. Mr Ramesh Shah then underwent emergency surgery at the hospital for implantation of artificial pacemaker and he was discharged on 11.06.2016."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "Mr Ramesh Shah, who being the Chairman of a company used to travel different countries frequently, had taken Overseas Medical CFT (Corporate Frequent Traveller) policy from the insurer for the period from 18.01.2016 to 17.01.2017 and from 18.01.2017 to 17.01.2018 and the policy came to be renewed subsequently.\n\nMr Ramesh Shah then gave reply on 07.07.2017 stating that the heart conduction system was caused due to sudden decrease in the heart rate and it is not related to any cardiac ailment\n\nLearned counsel for Mr Ramesh Shah has argued that the insurer was well aware that Mr Ramesh Shah had been suffering from Coronary Artery Disease for which he underwent CABG surgery in the year 1996 and not mentioning angioplasty procedure which Mr Ramesh Shah underwent in the year 2002 is also related to the same disease, which does not amount to non-disclosure of material facts.\n\nHe further argued that there is no nexus between the Coronary Artery Disease and the Arrythmias for which the treatment is implantation of an artificial pace maker. He further argued that Mr Ramesh Shah suffered problem of heart’s conduction system due to sudden decrease in the heart rate and implanting of artificial pacemaker was an emergency procedure."
+   ]
+  }
+ ]
+}

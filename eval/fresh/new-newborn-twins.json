@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal letter is undated. The decision gives December 2018, so the first of that month is used.",
+ "source": {
+  "court": "High Court of Judicature at Bombay",
+  "case": "Writ Petition No. 2839 of 2021",
+  "date": "2023-03-01",
+  "url": "https://www.livelaw.in/pdf_upload/25600002839202125-461603.pdf",
+  "copy": "Copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2018-12-01",
+ "outcome": {
+  "won": "family",
+  "summary": "The court set aside the refusal and ordered the full claimed amount with interest and costs."
+ },
+ "names": [
+  "Anita Desai"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "C) Vide its undated letter, a copy of which is at Exhibit “H” to the Petition, the insurer repudiated Mrs Anita Desai’s claim, citing Clause 3.11 of the policy document. As regards Twin Baby 1, the insurer said that firstly, any 'expenses incurred towards post- natal care, pre-term or pre-mature care or any such expense incurred in connection with delivery of such New Born Baby would not be covered, and, secondly, a Congenital Eternal Anomaly of the New Born Baby was also not covered under the policy. As regards Twin Baby 2, there was no immediate communication. However, it was later conveyed that the claim for Twin Baby 2 also stood repudiated on identical grounds."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "“3.11 DAY ONE BABY COVER A New Born Baby is covered for any Illness or Injury from the date of birth till the expiry of this Policy, within the terms of this Policy. Any expense incurred towards post natal care, pre-term or pre- mature care or any such expense incurred in connection with delivery of such New Born Baby would not be covered. Congenital External Anomaly of the New Born Baby is covered only after 36 months Waiting Period. Waiting Period for Congenital Internal Disease would not apply to a New Born Baby during the year of Birth and also subsequent renewals, if Premium is paid for such New Born Baby and the renewals are effected before or within thirty days of expiry of the Policy. Any Illness or Disease will be covered within the Sum Insured of the mother till the expiry of the Policy and No coverage for the New Born Baby would be available during subsequent renewals unless the child is declared for insurance and covered as an Insured Person. Note: New Born Baby means a baby born during the Policy Period to a female Insured Person, who has twenty-four months of Continuous Coverage with us.”"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "B) On 3rd September 2018, Mrs Anita Desai delivered twin baby boys at 30 weeks’ gestation in an Emergency Lower Segment Caesarean Section (LSCS). Since the babies were premature, they had to be admitted to the Neo Natal Intensive Care Unit (NICU) at the hospital for life-saving treatment."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "A) In 2007, Mrs Anita Desai took Mediclaim Policies for Rs. 20 Lakhs from the insurer in the year 2007. These policies were renewed periodically. Mrs Anita Desai regularly paid the premia.\n\nAfter their discharge from the hospital, Mrs Anita Desai submitted a claim to the insurer under the insurance policies claiming the expenses she had incurred at the NICU for the twins. For Twin Baby 1, the claim was Rs. 5,55,378/-. For Twin Baby 2, it was Rs. 5,52,565/-. The aggregate claim was Rs. 11,05,953/-.\n\nD) Thereafter, Mrs Anita Desai and her father-in-law repeatedly made enquiries with the insurer. They requested the insurer to reconsider its interpretation of Clause 3.11 of the policy. However, the insurer refused to alter its decision and Mrs Anita Desai was told that since it was a term of the policy, nothing could be done in the matter, which should be considered as closed.\n\nB) On facts, he pointed out that the exclusion clause did not exist when Mrs Anita Desai purchased the insurance policies. Even upon renewal, Mrs Anita Desai was not informed about the same."
+   ]
+  }
+ ]
+}

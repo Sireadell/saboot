@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The discharge date is used.",
+ "source": {
+  "court": "Insurance Ombudsman, Ahmedabad",
+  "case": "Complaint No. AHD-G-49-1516-0102",
+  "date": "2015-08-11",
+  "url": "https://cioins.co.in/GIC/mediclaim/GENERAL_INSURANCE_MEDICLAIM_APRIL_2015TOSEPT-2015.pdf",
+  "copy": "Official compilation on the Council for Insurance Ombudsmen's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-06-20",
+ "outcome": {
+  "won": "family",
+  "summary": "The Ombudsman held the exclusion did not apply and directed payment of Rs 10,968 with interest."
+ },
+ "names": [
+  "Vijay Parmar",
+  "Lata Parmar"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The Company rejected the claim under exclusion clause vi General Debility, Run down condition."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "Convalescence , general debility, run down, condition or rest cure, congenital external and internal diseases or defects or anomalies are not payable."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mrs. Lata Parmar, wife of Mr Vijay Parmar was admitted to a hospital from 17.06.2014 to 20.06.2014 for anemia.\n\nThe patient was aged 46 years. The doctor had opined that the anemia might have been due to poor intake of food or loss of blood through menstruation."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "Mr Vijay Parmar alongwith his wife was insured under LIC Group Mediclaim policy 2008, issued by the New India Assurance Company Ltd.\n\nMr Vijay Parmar‟s plea for settlement of his claim to the Company was not heard."
+   ]
+  }
+ ]
+}

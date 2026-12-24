@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. A critical illness cover sold with a home loan.",
+ "source": {
+  "court": "High Court of Judicature at Bombay",
+  "case": "Writ Petition No. 1244 of 2023",
+  "date": "2025-09-03",
+  "url": "https://www.verdictum.in/pdf_upload/tata-aig-general-insurance-co-ltd-v-vinay-sahwatermark-1742557.pdf",
+  "copy": "Copy hosted by Verdictum.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2021-10-20",
+ "outcome": {
+  "won": "family",
+  "summary": "The court dismissed the insurer petition and ordered the Ombudsman award of the full sum insured to be paid."
+ },
+ "names": [
+  "Sunil Kale",
+  "Meena Kale"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The insurer forwarded all medical papers of the deceased to a doctor, its panel medical professional, and based on the medical report, the insurer repudiated the claim on 20 October 2021 on the ground of absence of any medical documents to substantiate the cause of death due to any critical illness as specified and defined under the insurance policy.\n\nThat the policy covered only listed and defined critical illnesses. That though Myocardial Infarction (first heart attack of specific severity) is included in the list of specified critical illness, no evidence was produced by Mrs Meena Kale to demonstrate that the death of the insured was caused due to heart attack. She would submit that in the chest X-ray of the insured, the cardiac size was reflected as normal. That the insured was hospitalized during the second wave of COVID-19 pandemic and has apparently succumbed to illness other than cardiac arrest. She would rely upon opinion of the doctor, who has examined entire case papers and has opined that the insured was never treated for heart attack. That the treatment given to the insured was for infection and sepsis, which are both common in diabetics. That the treatment administered was for infection and COVID-19, not for the illness of acute myocardial infarction."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "Section 1: Critical Illness While this policy is in force, We shall pay the insured person the sum insured as a lump sum for the listed critical illness subject to the following conditions. a. The insured Person experiences a Critical Illness specifically listed and defined in this Policy b. The Critical Illness experienced by the Insured is the first incidence of that Critical Illness c. The signs or symptoms of the Critical Illness experienced by the Insured Person commenced beyond waiting period of more than 90 days following the Issue Date of the Certificate of Insurance or Inception Date, whichever is later. d. None of the General or Specific Limitations or Exclusions specifically contained in this Policy applies e. Only one claim shall be payable to the insured regardless of the number of Critical Illness, incapacities or treatments suffered by him/her f. The policy shall cease on the payment of the first critical illness and no subsequent renewals can be done for the policy g. Covered Critical Illness: A “Critical Illness” shall mean any one of the following critical illness with specific meaning as defined in the policy.\n\n9 Myocardial Infarction (First Heart Attack of specific severity)"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "On 10 April 2021, Sunil Kale started suffering from fever and visited a doctor. Since there was no improvement in his condition, he was brought to the home town on 12 April 2021 and was hospitalized in a hospital for treatment. It is the case of Mrs Meena Kale that her husband suffered from severe cardiac arrest on 15 April 2021 and passed away within 15 to 20 minutes.\n\nOn 06 November 2021, Mrs Meena Kale produced letter of the treating doctor, who had treated the insured at the hospital certifying that the insured had suffered heart attack."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "He would submit that the insurance policy was a part of compulsory package while availing the housing loan. That the insured or Mrs Meena Kale were never provided with copy of the insurance policy. That the death is caused by severe heart attack and the insured passed away within 15 to 20 minutes leaving no time for conducting any tests.\n\nAfter securing a copy of the insurance policy, Mrs Meena Kale lodged the claim by filling the claim form. On 15 July 2021, the insurer requested for certain documents to process the claim and particularly called for Electrocardiogram (ECG) and other relevant reports. Mrs Meena Kale informed the insurer on 16 July 2021 that ECG and other tests could not be conducted."
+   ]
+  }
+ ]
+}

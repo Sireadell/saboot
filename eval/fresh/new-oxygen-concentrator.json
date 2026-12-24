@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The discharge date is used.",
+ "source": {
+  "court": "Insurance Ombudsman, Ahmedabad",
+  "case": "Complaint No. AHD-G-50-1415-0363",
+  "date": "2015-04-23",
+  "url": "https://cioins.co.in/GIC/mediclaim/GENERAL_INSURANCE_MEDICLAIM_APRIL_2015TOSEPT-2015.pdf",
+  "copy": "Official compilation on the Council for Insurance Ombudsmen's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-01-28",
+ "outcome": {
+  "won": "family",
+  "summary": "The Ombudsman directed an ex gratia payment of Rs 25,000 against Rs 48,378 disallowed."
+ },
+ "names": [
+  "Ashok Trivedi",
+  "Harshad Trivedi"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The claim amount for Rs.48,378/- was disallowed under exclusion clause 4.16 of the policy viz „cost of external and/or durable medical /non-medical equipment‟."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "cost of external and/or durable medical /non-medical equipment"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Shri Harshad Trivedi, father of Mr Ashok Trivedi was hospitalized at a hospital from 24.01.2014 to 28.01.2014 for Interstitial Lung disease and Lt. Ventricular failure.\n\nIn the discharge summary the advise by the doctor was for O2 by Nasal Canula 2L/min required by Concentrator."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "Mr Ashok Trivedi alongwith his family was covered under Happy Family Floater Policy.\n\nA claim for Rs.70,907/- was lodged with the Insurer. The claim was partially settled for Rs. 22,529/-."
+   ]
+  }
+ ]
+}

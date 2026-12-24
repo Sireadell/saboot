@@ -1,0 +1,56 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "State Consumer Disputes Redressal Commission Uttarakhand, Dehradun",
+  "case": "First Appeal No. 93/2020",
+  "date": "2024-11-21",
+  "url": "https://livelaw.in/pdf_upload/25-universal-sompo-general-insurance-company-limited-vs-sh-sachin-gupta-574026.pdf",
+  "copy": "Copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2016-01-07",
+ "outcome": {
+  "won": "insurer",
+  "summary": "The commission allowed the insurer appeal and dismissed the complaint."
+ },
+ "names": [
+  "Mohit Verma",
+  "Neha Verma",
+  "Kabir Verma",
+  "Tara Verma"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Mr Mohit Verma was informed by letter dated 07.01.2016 regarding the rejection of his claim due to the following exclusion in the policy: Hospitalization expense incurred in the first year of operation of the insurance cover on treatment of the following diseases: Myomectomy, Hysterectomy.\n\nAs the insurance policy was in first year and patient was admitted for Hysterectomy, hence the claim was rejected, as Hysterectomy has one year waiting period."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "Hospitalization expense incurred in the first year of operation of the insurance cover on treatment of the following diseases: Myomectomy, Hysterectomy.\n\na waiting period of one year will not apply if you were insured continuously and without interruption for at least 1 year under our or any other Indian insurer’s individual health insurance policy for the reimbursement of medical costs for inpatient treatment in a hospital."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Mohit Verma’s wife (insured) faced some medical problem on dated 12.06.2015 and after check-up, she was operated upon\n\nThe insured was suffering from Fibroid Uterus managed with total Laparoscopic Hysterectomy done under GA."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "he had obtained a policy from the insurer on dated 17.04.2015, which was valid upto 16.04.2016, wherein he along with his wife – Smt. Neha Verma; son – Master Kabir Verma and daughter – Ms. Tara Verma, were covered. Mr Mohit Verma had paid an amount of Rs. 4,592/- to the bank in this regard and there was insurance cover to the extent of Rs. 2,00,000/-.\n\nan amount of Rs. 1,07,650/- was spent towards medical expenses besides transportation expenses to the tune of Rs. 30,000/-.\n\nMr Mohit Verma had submitted the entire medical papers as well as requisite documents in the office of the insurance company, whereupon certain other documents were sought from Mr Mohit Verma. Mr Mohit Verma, after completing all the formalities, had sent all the required documents to the bank, but inspite of that, the claim was denied. Mr Mohit Verma contacted the bank on dated 16.03.2016, where he was apprised that his claim has been repudiated and he is not entitled to any claim."
+   ]
+  }
+ ]
+}

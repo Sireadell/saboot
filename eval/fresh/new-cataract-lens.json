@@ -1,0 +1,53 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The discharge date is used.",
+ "source": {
+  "court": "Insurance Ombudsman, Ahmedabad",
+  "case": "Complaint No. AHD-G-048-1415-0706",
+  "date": "2015-08-14",
+  "url": "https://cioins.co.in/GIC/mediclaim/GENERAL_INSURANCE_MEDICLAIM_APRIL_2015TOSEPT-2015.pdf",
+  "copy": "Official compilation on the Council for Insurance Ombudsmen's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2013-10-21",
+ "outcome": {
+  "won": "family",
+  "summary": "The Ombudsman directed the deducted Rs 17,000 to be paid."
+ },
+ "names": [
+  "Mr Bharat Raval"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "Deductions of Rs.17,000/- was made under policy Clause No.4.6- “ cost of spectacles, surgery for correction of vision & treatment for cosmetic purpose”."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "cost of spectacles, surgery for correction of vision & treatment for cosmetic purpose”"
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Bharat Raval was admitted in an eye hospital for Left Eye Cataract surgery on 21.10.2013 & was discharged on the same day.\n\nAt the advice of the doctor Mr Bharat Raval gave consent for multifocal lens."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "He had incurred total expense of Rs.55,000/-. His claim was partially settled for Rs.38,000/-."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents. The refusal date is not stated. The discharge date is used.",
+ "source": {
+  "court": "Insurance Ombudsman, Ahmedabad",
+  "case": "Complaint No. AHD-G-050-1415-0705",
+  "date": "2015-08-13",
+  "url": "https://cioins.co.in/GIC/mediclaim/GENERAL_INSURANCE_MEDICLAIM_APRIL_2015TOSEPT-2015.pdf",
+  "copy": "Official compilation on the Council for Insurance Ombudsmen's site.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2014-03-09",
+ "outcome": {
+  "won": "family",
+  "summary": "The Ombudsman held the exclusion was not shown to apply and directed the full Rs 43,989 to be paid."
+ },
+ "names": [
+  "Dinesh Vora",
+  "Meenaben Vora"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "The insurer had repudiated her claim by citing Policy Clause No. 4.8"
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "Convalescence, general debility, run down condition or rest cure, congenital external diseases or defects or anamolies, sterility, any fertility, sub-fertility or assisted conception procedure, venereal diseases, intentional self- injury/suicide, all psychiatric & psychosomatic disorders & diseases/accident due to & or use, misuse or abuse of drugs/alcohol or use of intoxicating substances of such abuse or addiction etc."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "Mr Dinesh Vora’s wife Meenaben was diagnosed with CV Stroke with L Hemiparesis with Hyper Homocystania with Ht (newly detected) & was admitted in a nursing home on 06.03.2014. She was discharged on 09.03.2014 after treatment."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "He had incurred an expense of Rs.43,989/-."
+   ]
+  }
+ ]
+}

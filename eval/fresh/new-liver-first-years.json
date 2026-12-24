@@ -1,0 +1,54 @@
+{
+ "note": "Built from a published decision. Every page is copied from the decision, with identifying details left out. Names are invented and the decision's party labels are replaced by them. The papers are not the original documents.",
+ "source": {
+  "court": "State Consumer Disputes Redressal Commission, Punjab, Chandigarh",
+  "case": "First Appeal No. 508 of 2022",
+  "date": "2024-06-11",
+  "url": "https://livelaw.in/pdf_upload/star-health-and-allied-insurance-548021.pdf",
+  "copy": "Copy hosted by LiveLaw.",
+  "checked": "2026-12-24"
+ },
+ "refused": "2018-04-18",
+ "outcome": {
+  "won": "family",
+  "summary": "The award of Rs 2,66,327, below the Rs 2,99,438 claimed, was upheld with interest, compensation and costs."
+ },
+ "names": [
+  "Seema Kapoor",
+  "Nitin Kapoor"
+ ],
+ "papers": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "title": "The ground of refusal, as recorded in the decision",
+   "pages": [
+    "It was stated in the repudiation letter that the disease Hepatobiliary of the insured Nitin Kapoor was not covered during the first year of the policy.\n\nIt has been recorded in the repudiation letter that the Company was not liable to pay any expenses incurred by the insured person for treatment of chronic liver disease during first two years of continuous operation of insurance cover."
+   ]
+  },
+  {
+   "id": "policy",
+   "kind": "policy",
+   "title": "Policy wording, as quoted in the decision",
+   "pages": [
+    "all the treatments relating to (Conservative, Interventional, Laparoscopic and Open) for Hepatobiliary, Gall Bladder and Pancreatic Calculi and Genitourinary Calculi were not covered during first two years of the policy."
+   ]
+  },
+  {
+   "id": "medical",
+   "kind": "hospital",
+   "title": "Medical facts, as recorded in the decision",
+   "pages": [
+    "the insured-Nitin Kapoor had suffered with the problem of breathlessness, cold sweating. For medical check-up, he had approached a hospital. Later his BP was not recordable and ultimately he expired in the said hospital on 05.01.2018.\n\nHe was diagnosed of having problem of CLD with Hypoglycemia i.e. the problem related to liver problem and low sugar."
+   ]
+  },
+  {
+   "id": "statement",
+   "kind": "family",
+   "title": "The family's case and claim, as recorded in the decision",
+   "pages": [
+    "the husband of Mrs Seema Kapoor Mr. Nitin Kapoor had purchased the Medi Classic Insurance Policy of the insurer. Said policy which was valid for the period 31.12.2016 to 30.12.2017 for a sum assured of Rs.4,00,000/-. It was alleged by Mrs Seema Kapoor that only the cover note of the policy was provided.\n\nHe had spent an amount of Rs.2,99,438/- for the said treatment. Thereafter, Mrs Seema Kapoor had lodged the claim\n\nNeither the said problem of the insured was a pre-existing disease nor the insurer had tendered any document to prove that the problem of the insured was a pre- existing disease. The problem/disease suffered by the insured had not been specifically mentioned in the Exclusion Clause of the Insurance Policy. The death of the insured had occurred as his BP was unrecorded and it could not be controlled."
+   ]
+  }
+ ]
+}
