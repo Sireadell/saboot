@@ -51,7 +51,9 @@ for (const e of evals) {
   templates.set(name, (await call("POST", "/model-hub/eval-templates/create-v2/", { name, description, output_type, pass_threshold, code, eval_type: "code", code_language: "python" })).result.id);
 }
 
-const projects: { name: string; id: string; task: string }[] = [];
+// The free version allows 50 checks a minute, so each check on each project goes out by itself, with a pause after it.
+const pause = 31_000;
+const projects: { name: string; id: string }[] = [];
 for (const name of new Set(runs.map((r) => r.project))) {
   const id = await until(`the project ${name}`, 90, async () => {
     const list = await call("GET", `/tracer/project/list_projects/?project_type=observe&page_number=0&page_size=50`);
@@ -65,27 +67,24 @@ for (const name of new Set(runs.map((r) => r.project))) {
   });
   // Comparing with the real decision only makes sense where every case in the project has one.
   const decided = runs.filter((r) => r.project === name).every((r) => r.decided);
-  const ids: string[] = [];
+  const mine = runs.filter((r) => r.project === name), times = mine.flatMap((r) => r.steps.map((s) => s.at));
   for (const e of evals.filter((x) => decided || x.name !== "agrees_with_the_real_decision")) {
     const c = await call("POST", "/tracer/custom-eval-config/", { project: id, eval_template: templates.get(e.name), name: e.name, mapping: e.mapping, config: { mapping: e.mapping }, error_localizer: false });
-    ids.push(c.result.id);
+    const made = await call("POST", "/tracer/eval-task/", {
+      name: `Saboot ${e.name}: ${name}`, project: id, evals: [c.result.id], run_type: "historical", row_type: "spans", spans_limit: 100000, sampling_rate: 100,
+      filters: { project_id: id, observation_type: ["agent"], date_range: [new Date(Math.min(...times) - 3_600_000).toISOString(), new Date(Date.now() + 3_600_000).toISOString()] },
+    });
+    const task = made.result.id;
+    await until(`${e.name} on ${name}`, 240, async () => {
+      const t = await call("GET", `/tracer/eval-task/${task}/`);
+      if (t.status === "failed") throw new Error(`${e.name} on ${name} failed.`);
+      return t.status === "completed" ? true : undefined;
+    });
+    const { result: got } = await call("GET", `/tracer/eval-task/get_eval_task_logs/?eval_task_id=${task}`);
+    console.log(`Checked ${name}, ${e.name}: ${got.success_count} done, ${got.skipped_count} skipped, ${got.errors_count} errors`, JSON.stringify(got.error_groups));
+    if (got.success_count < mine.length) { console.log(`Expected ${mine.length} scores.`); process.exitCode = 1; }
+    await new Promise((r) => setTimeout(r, pause));
   }
-  const times = runs.filter((r) => r.project === name).flatMap((r) => r.steps.map((s) => s.at));
-  const task = await call("POST", "/tracer/eval-task/", {
-    name: `Saboot checks: ${name}`, project: id, evals: ids, run_type: "historical", row_type: "spans", spans_limit: 100000, sampling_rate: 100,
-    filters: { project_id: id, observation_type: ["agent"], date_range: [new Date(Math.min(...times) - 3_600_000).toISOString(), new Date(Date.now() + 3_600_000).toISOString()] },
-  });
-  projects.push({ name, id, task: task.result.id });
-}
-for (const p of projects) {
-  await until(`the checks on ${p.name}`, 240, async () => {
-    const t = await call("GET", `/tracer/eval-task/${p.task}/`);
-    if (t.status === "failed") throw new Error(`The checks on ${p.name} failed.`);
-    return t.status === "completed" ? true : undefined;
-  });
-  const { result: c } = await call("GET", `/tracer/eval-task/get_eval_task_logs/?eval_task_id=${p.task}`);
-  console.log(`Checked ${p.name}: ${c.total_count} scores, ${c.success_count} done, ${c.skipped_count} skipped, ${c.errors_count} errors`, JSON.stringify(c.error_groups));
-  const inProject = runs.filter((r) => r.project === p.name), want = inProject.length * (inProject.every((r) => r.decided) ? evals.length : evals.length - 1);
-  if (c.success_count < want) { console.log(`Expected at least ${want} scores.`); process.exitCode = 1; }
+  projects.push({ name, id });
 }
 writeFileSync(`${out}/projects.json`, JSON.stringify(projects, null, 1));
