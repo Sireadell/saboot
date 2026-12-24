@@ -63,8 +63,10 @@ for (const name of new Set(runs.map((r) => r.project))) {
     const list = JSON.stringify(await call("GET", `/tracer/trace/list_traces_of_session/?project_id=${id}&page_number=0&page_size=500`)).replaceAll("-", "");
     return sent.get(name)!.every((t) => list.includes(t)) || undefined;
   });
+  // Comparing with the real decision only makes sense where every case in the project has one.
+  const decided = runs.filter((r) => r.project === name).every((r) => r.decided);
   const ids: string[] = [];
-  for (const e of evals) {
+  for (const e of evals.filter((x) => decided || x.name !== "agrees_with_the_real_decision")) {
     const c = await call("POST", "/tracer/custom-eval-config/", { project: id, eval_template: templates.get(e.name), name: e.name, mapping: e.mapping, config: { mapping: e.mapping }, error_localizer: false });
     ids.push(c.result.id);
   }
@@ -83,7 +85,7 @@ for (const p of projects) {
   });
   const { result: c } = await call("GET", `/tracer/eval-task/get_eval_task_logs/?eval_task_id=${p.task}`);
   console.log(`Checked ${p.name}: ${c.total_count} scores, ${c.success_count} done, ${c.skipped_count} skipped, ${c.errors_count} errors`, JSON.stringify(c.error_groups));
-  const inProject = runs.filter((r) => r.project === p.name), want = inProject.length * (evals.length - 1) + inProject.filter((r) => r.decided).length;
+  const inProject = runs.filter((r) => r.project === p.name), want = inProject.length * (inProject.every((r) => r.decided) ? evals.length : evals.length - 1);
   if (c.success_count < want) { console.log(`Expected at least ${want} scores.`); process.exitCode = 1; }
 }
 writeFileSync(`${out}/projects.json`, JSON.stringify(projects, null, 1));
