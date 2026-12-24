@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkCase } from "../src/agent.ts";
-import { decide, outlook, type Finding } from "../src/judge.ts";
+import { decide, onlyNamed, outlook, secondLook, type Finding, type Status, type Verdict } from "../src/judge.ts";
 import { findQuote, hidePersonal, type Kind, type Paper } from "../src/papers.ts";
 import { noTrace } from "../src/trace.ts";
 
@@ -164,4 +164,20 @@ test("wording that pulls the other way makes a backed reason disputed, only when
   assert.equal(await run("After that it is covered in full"), "DISPUTED");
   assert.equal(await run("words that are not there"), "BACKED");
   assert.equal(await run("cataract – left eye", "hospital"), "BACKED");
+});
+
+test("a firm answer needs the code and the AI's own view to agree, unless dates or a rule settled it", () => {
+  const v = (status: Status, settled?: boolean): Verdict => ({ status, because: "x", need: null, settled });
+  assert.equal(outlook(secondLook([v("BACKED")], "PAY")), "ARGUABLE");
+  assert.equal(outlook(secondLook([v("BACKED")], "REFUSE")), "WEAK");
+  assert.equal(outlook(secondLook([v("BACKED")], undefined)), "WEAK");
+  assert.equal(outlook(secondLook([v("CONTRADICTED")], "REFUSE")), "ARGUABLE");
+  assert.equal(outlook(secondLook([v("CONTRADICTED", true)], "REFUSE")), "STRONG");
+  assert.deepEqual(secondLook([v("NOT_PROVED"), v("DISPUTED")], "PAY").map((x) => x.status), ["NOT_PROVED", "DISPUTED"]);
+});
+
+test("a clause that is only named does not count as a policy term", () => {
+  assert.ok(onlyNamed("the diseases mentioned in clause 4.3"));
+  assert.ok(onlyNamed("As per exclusion clause No. 4.1"));
+  for (const real of ["Under clause 4.1 joint replacement is not payable for four years.", "Dental treatment is excluded.", "treatment relating to all psychiatric and psychosomatic disorder", "4.3 This clause is not applicable for Arogya Raksha."]) assert.ok(!onlyNamed(real), real);
 });

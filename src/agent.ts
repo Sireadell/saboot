@@ -1,5 +1,5 @@
 import { coverMonths, moratorium, parseDates, parseLengths, parseMoney, daysBetween } from "./dates.ts";
-import { decide, outlook, type Finding, type Outlook, type Role, type Side, type Timing, type Verdict } from "./judge.ts";
+import { decide, outlook, secondLook, type Finding, type Outlook, type Role, type Side, type Timing, type Verdict } from "./judge.ts";
 import { findQuote, hidePersonal, type Found, type Paper } from "./papers.ts";
 import type { Tracer } from "./trace.ts";
 
@@ -189,18 +189,20 @@ ${bundle(papers)}`, "rebuttals"));
     if (!f || f.role !== "policy_term" || f.side !== "for_refusal" || h.reasonable !== true) continue;
     const s = source("clause against clause", str(h.paper), str(h.quote));
     // Words the insurer itself relies on, in its letter or elsewhere in the findings, are not words pulling against it.
-    const theirs = s && (findQuote(papers, letter.id, s.quote) || all.some((o) => o.f !== f && o.f.side === "for_refusal" && o.f.role === "policy_term" && o.f.source.quote.includes(s.quote)));
+    const theirs = s && (findQuote(papers, letter.id, s.quote) || all.some((o) => o.f.side === "for_refusal" && o.f.role === "policy_term" && o.f.source.quote.includes(s.quote)));
     if (s && !theirs && (kindOf(s) === "policy" || s.paper === "rules")) f.pulledBy = s;
   }
 
   const reasons: Checked[] = parsed.map((r) => ({ reason: r.reason, findings: r.findings, verdict: decide(r.findings, papers, r.timing) }));
-  const v = reasons.map((r) => r.verdict);
+  const l = review.lean as Obj | undefined;
+  const guess = str(l?.side) === "PAY" ? "PAY" : str(l?.side) === "REFUSE" ? "REFUSE" : undefined;
+  const v = secondLook(reasons.map((r) => r.verdict), guess);
+  reasons.forEach((r, i) => { r.verdict = v[i]; });
   const need = v.map((x) => x.need);
   const view = outlook(v);
-  const l = review.lean as Obj | undefined;
   const basis = (["WORDING", "PROOF", "PROCEDURE", "FAIRNESS", "OTHER"] as const).find((x) => str(l?.basis).toUpperCase().startsWith(x)) ?? "OTHER";
   // A firm outlook from code overrides the guess.
-  const side = view === "STRONG" ? "PAY" : view === "WEAK" ? "REFUSE" : str(l?.side) === "PAY" ? "PAY" : str(l?.side) === "REFUSE" ? "REFUSE" : undefined;
+  const side = view === "STRONG" ? "PAY" : view === "WEAK" ? "REFUSE" : guess;
   const report: Report = {
     reasons, dropped, outlook: view, calculations, lean: side ? { side, basis } : undefined,
     nextPaper: need.includes("policy") ? "the full policy wording" : need.includes("hospital") ? "the hospital papers" : null,
