@@ -189,7 +189,8 @@ ${bundle(papers)}`, "rebuttals"));
     if (!f || f.role !== "policy_term" || f.side !== "for_refusal" || h.reasonable !== true) continue;
     const s = source("clause against clause", str(h.paper), str(h.quote));
     // Words the insurer itself relies on, in its letter or elsewhere in the findings, are not words pulling against it.
-    const theirs = s && (findQuote(papers, letter.id, s.quote) || all.some((o) => o.f.side === "for_refusal" && o.f.role === "policy_term" && o.f.source.quote.includes(s.quote)));
+    // A part of the clause itself may be, such as its own exception, but not the whole clause repeated.
+    const theirs = s && (findQuote(papers, letter.id, s.quote) || s.quote.includes(f.source.quote) || all.some((o) => o.f !== f && o.f.side === "for_refusal" && o.f.role === "policy_term" && o.f.source.quote.includes(s.quote)));
     if (s && !theirs && (kindOf(s) === "policy" || s.paper === "rules")) f.pulledBy = s;
   }
 
