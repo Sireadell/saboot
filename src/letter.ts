@@ -1,14 +1,14 @@
 // The AI may word a letter. Code checks every sentence against the papers and removes what it cannot stand behind.
 import type { Ask, Checked } from "./agent.ts";
-import { nextStep, record, standing, hashOf, type CaseState } from "./case.ts";
+import { caseRules, letterDate, mayShow, nextStep, record, standing, hashOf, type CaseState } from "./case.ts";
 import { datesIn, daysBetween, longDate, rupees } from "./deadlines.ts";
 import { findQuote, hidePersonal, sentenceAround, type Found, type Paper } from "./papers.ts";
-import { rulesAsPaper } from "./rules.ts";
 import type { Tracer } from "./trace.ts";
 
 // from "record" marks a line that code wrote from the case's own dated record.
 export type Line = { text: string; sources: Found[]; from?: "record" };
-export type Draft = { id: string; to: "insurer" | "ombudsman"; subject: string; body: string; lines: Line[]; problems: string[]; warning?: string };
+// unchecked: sentences the family wrote or changed, which no program has checked.
+export type Draft = { id: string; to: "insurer" | "ombudsman"; subject: string; body: string; lines: Line[]; problems: string[]; warning?: string; unchecked?: string[] };
 
 const isReply = (id: string) => /^reply-\d+$/.test(id);
 
@@ -55,8 +55,10 @@ const LAW = /\b(acts?|sections?|regulations?|rules?|irdai?|circulars?|courts?|ju
 const SPLIT = /(?<!\b(?:rs|no|dr|mr|mrs|ms|st|vs|cl|sr|smt|i\.e|e\.g))[.!?]["')]?\s+(?=["'(]?[A-Z])/i;
 
 // The one sentence that holds the quote. A clause number at the end of a sentence ("clause 6.1.") does not hide the break after it.
+export const sentences = (text: string): string[] =>
+  text.split("\n").flatMap((line) => line.split(/(?<!\b(?:rs|no|dr|mr|mrs|ms|st|vs|cl|sr|smt|i\.e|e\.g)\.)(?<=[.!?]["')]?)\s+(?=["'(]?[A-Z])/i)).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
 export function ownSentence(f: Found): string {
-  const parts = f.sentence.split(/(?<!\b(?:rs|no|dr|mr|mrs|ms|st|vs|cl|sr|smt|i\.e|e\.g)\.)(?<=[.!?]["')]?)\s+(?=["'(]?[A-Z])/i);
+  const parts = sentences(f.sentence.replace(/\s+/g, " "));
   const quote = f.quote.replace(/\s+/g, " ").trim();
   return parts.find((p) => p.includes(quote)) ?? f.sentence;
 }
@@ -149,8 +151,8 @@ export function ombudsmanText(state: CaseState, today: string, argued: Line[]) {
   return assemble(state, today, "ombudsman", argued);
 }
 
-const describe = (r: Checked, i: number) =>
-  `${i + 1}. [${r.verdict.status}] ${r.reason.claim}\n   ${r.verdict.because}\n${r.findings.filter((f) => !f.rebutted && f.kind !== "letter").map((f) => `   ${f.side === "for_refusal" ? "for the insurer" : "for the family"}: paper ${f.source.paper}: ${JSON.stringify(f.source.quote)} (${f.why})`).join("\n")}`;
+const describe = (rules: Paper) => (r: Checked, i: number) =>
+  `${i + 1}. [${r.verdict.status}] ${r.reason.claim}\n   ${r.verdict.because}\n${r.findings.filter((f) => !f.rebutted && f.kind !== "letter" && mayShow(rules, f)).map((f) => `   ${f.side === "for_refusal" ? "for the insurer" : "for the family"}: paper ${f.source.paper}: ${JSON.stringify(f.source.quote)} (${f.why})`).join("\n")}`;
 
 export async function draftLetter(state: CaseState, ask: Ask, trace: Tracer, today: string, to?: Draft["to"]): Promise<Draft> {
   const s = standing(state, today), report = s.report;
@@ -159,15 +161,16 @@ export async function draftLetter(state: CaseState, ask: Ask, trace: Tracer, tod
   if (to === "ombudsman" && !s.complainedOn) throw new Error("Complain to the insurer first. The ombudsman will ask for that.");
 
   return trace("draft letter", { to }, async () => {
-    const real = [...state.papers, rulesAsPaper(today)];
+    const rules = caseRules(state, today), dated = letterDate(state, today).date;
+    const real = [...state.papers, rules];
     const sums = report.calculations ?? [];
-    const reasonText = report.reasons.map(describe).join("\n");
+    const reasonText = report.reasons.map(describe(rules)).join("\n");
     const worked = sums.map((c) => `${c.text} Quotes: ${c.sources.map((f) => `paper ${f.paper}: ${JSON.stringify(f.quote)}`).join("; ")}`).join("\n") || "nothing";
     const hidden = hidePersonal([...real, { id: "_notes", kind: "other", title: "", pages: [reasonText, worked] }], state.names);
     const show = hidden.show, [notes, hiddenSums] = hidden.papers.at(-1)!.pages;
     const bundle = hidden.papers.slice(0, -1).map((p) => `=== PAPER id=${p.id} kind=${p.kind} title=${JSON.stringify(p.title)}\n${p.pages.join("\n")}`).join("\n\n");
     const calculated = {
-      dates: [today, ...s.sent.map((e) => e.date), ...s.events.flatMap((e) => (e.kind === "reply_read" ? [e.date] : [])), ...sums.flatMap((c) => c.sources.flatMap((f) => datesIn(f.quote).dates))],
+      dates: [today, ...(dated ? [dated] : []), ...s.sent.map((e) => e.date), ...s.events.flatMap((e) => (e.kind === "reply_read" ? [e.date] : [])), ...sums.flatMap((c) => c.sources.flatMap((f) => datesIn(f.quote).dates))],
       numbers: [s.claimed, s.paid || undefined, s.balance, ...sums.filter((c) => c.what !== "moratorium").map((c) => c.value)].filter((n): n is number => n !== undefined),
     };
 
@@ -260,7 +263,8 @@ ${bundle}`, "bad");
     const warning = report.outlook === "WEAK"
       ? "This is a weak case: the papers support at least one of the insurer's reasons, and that alone can be enough to refuse. The letter does not argue that reason. You may still send it. It only says things the papers or your own record show."
       : report.outlook === "NEED_PAPER" ? "A paper is still missing, so some reasons could not be checked." : undefined;
-    const draft: Draft = { id: hashOf({ to: to!, ...out }), to: to!, ...out, problems, warning };
+    const undated = dated ? undefined : "We could not find the date on the refusal letter, so today's rules were used. Please tell us the date before you send this.";
+    const draft: Draft = { id: hashOf({ to: to!, ...out }), to: to!, ...out, problems, warning: [warning, undated].filter(Boolean).join(" ") || undefined };
     record(state, today, { kind: "drafted", draft: structuredClone(draft) });
     return draft;
   });

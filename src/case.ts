@@ -4,10 +4,11 @@ import { createHash, randomUUID } from "node:crypto";
 import { checkCase, type Ask, type Checked, type Report } from "./agent.ts";
 import { amountIn, checkDate, insurerReplyDue, lateAward, longDate, ombudsmanWindow, rupees, addDays, daysBetween, withinLimit, LIMITS } from "./deadlines.ts";
 import { outlook } from "./judge.ts";
-import { draftLetter, ombudsmanText, ownSentence, type Draft, type Line } from "./letter.ts";
+import { parseDates } from "./dates.ts";
+import { draftLetter, ombudsmanText, ownSentence, sentences, type Draft, type Line } from "./letter.ts";
 import type { Mailer } from "./mail.ts";
 import { findQuote, hidePersonal, type Found, type Paper } from "./papers.ts";
-import { rulesAsPaper } from "./rules.ts";
+import { rulesAsPaper, rulesOn } from "./rules.ts";
 import type { Tracer } from "./trace.ts";
 
 export { draftLetter };
@@ -20,9 +21,10 @@ export type Event = { date: string } & (
   | { kind: "opened" }
   | { kind: "paper_added"; paperId: string }
   | { kind: "paper_skipped"; need: Need }
-  | { kind: "checked"; report: Report; paperIds: string[] }
+  | { kind: "letter_date"; letterDate: string }
+  | { kind: "checked"; report: Report; paperIds: string[]; rulesDate?: string }
   | { kind: "drafted"; draft: Draft }
-  | { kind: "approved"; hash: string; draft: Draft }
+  | { kind: "approved"; hash: string; draft: Draft; unchecked?: string[] }
   | { kind: "sending"; hash: string }
   | { kind: "sent"; hash: string; to: "insurer"; subject: string; body: string; by: "app" | "family" }
   | { kind: "send_failed"; hash: string; error: string }
@@ -35,7 +37,8 @@ export type Event = { date: string } & (
   | { kind: "award"; receivedOn: string }
   | { kind: "closed"; why: string }
 );
-export type CaseState = { id: string; names: string[]; papers: Paper[]; events: Event[]; report?: Report };
+// needsLetterDate: the refusal letter has no clear date, so the page should ask the family for it.
+export type CaseState = { id: string; names: string[]; papers: Paper[]; events: Event[]; report?: Report; needsLetterDate?: boolean };
 export type Step = { kind: "add_paper" | "check" | "review_letter" | "send" | "wait" | "read_reply" | "file_ombudsman" | "closed"; why: string; due?: string };
 
 type New = Event extends infer E ? (E extends { date: string } ? Omit<E, "date"> : never) : never;
@@ -51,6 +54,7 @@ export function newCase(papers: Paper[], names: string[], today: string): CaseSt
   if (ids.size !== papers.length) throw new Error("Two papers have the same id.");
   const state: CaseState = { id: randomUUID(), names: [...names], papers: structuredClone(papers), events: [] };
   record(state, today, { kind: "opened" });
+  noteLetterDate(state, today);
   return state;
 }
 
@@ -58,17 +62,70 @@ export function addPaper(state: CaseState, paper: Paper, today: string): void {
   if (state.papers.some((p) => p.id === paper.id)) throw new Error(`There is already a paper called "${paper.id}".`);
   record(state, today, { kind: "paper_added", paperId: paper.id });
   state.papers.push(structuredClone(paper));
+  noteLetterDate(state, today);
 }
 
 // The family says it cannot get this paper, so the case goes on without it.
 export const skipPaper = (state: CaseState, need: Need, today: string) => record(state, today, { kind: "paper_skipped", need });
 
 const isReply = (id: string) => /^reply-\d+$/.test(id);
+// A date written right here, at the start of a piece of text.
+const DATE_FIRST = /^\s*[:.\-]?\s*(\d{4}-\d\d-\d\d|\d{1,2}(?:st|nd|rd|th)?[\s./-]+(?:of\s+)?(?:\d{1,2}|[a-z]{3,9})\.?,?[\s./-]+\d{2,4}|[a-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})/i;
+const dateAt = (text: string) => { const m = DATE_FIRST.exec(text); return m ? parseDates(m[1])[0] : undefined; };
+// "Date" after one of these words is the date of something else.
+const OTHER_DATE = /\b(birth|admission|discharge|policy|claim|intimation|inception|commencement|accident|surgery|bill)\b/i;
+
+// The date on the refusal letter, found by code. What the family tells us comes first.
+export function letterDate(state: CaseState, today: string): { date?: string; from: "family" | "title" | "letter" | "unknown" } {
+  const told = state.events.filter((e): e is Extract<Event, { kind: "letter_date" }> => e.kind === "letter_date").at(-1);
+  if (told) return { date: told.letterDate, from: "family" };
+  const letter = state.papers.find((p) => p.kind === "letter" && !/^reply-\d+$/.test(p.id));
+  const usable = (d?: string) => (d && d >= "2000-01-01" && d <= today ? d : undefined);
+  if (!letter) return { from: "unknown" };
+  const inTitle = parseDates(letter.title);
+  if (inTitle.length === 1 && usable(inTitle[0])) return { date: inTitle[0], from: "title" };
+  const text = letter.pages[0] ?? "";
+  // The head of the letter: a line that is only a date, or one that says "Date:".
+  for (const line of text.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 8)) {
+    const alone = DATE_FIRST.exec(line);
+    if (alone && !line.slice(alone[0].length).replace(/[.,]/g, "").trim() && usable(dateAt(line))) return { date: dateAt(line), from: "letter" };
+    const m = /\bdated?\b/i.exec(line);
+    if (m && !OTHER_DATE.test(line.slice(0, m.index)) && usable(dateAt(line.slice(m.index + m[0].length)))) return { date: dateAt(line.slice(m.index + m[0].length)), from: "letter" };
+  }
+  // Or the text says when the refusal was written. With several refusals, the first one listed counts.
+  const said = /\b(?:repudiation|refusal|rejection)\s+(?:letters?|e-?mails?)\s+dated\b/i.exec(letter.pages.join("\n"));
+  const after = said ? usable(dateAt(said.input.slice(said.index + said[0].length))) : undefined;
+  return after ? { date: after, from: "letter" } : { from: "unknown" };
+}
+function noteLetterDate(state: CaseState, today: string) {
+  state.needsLetterDate = state.papers.some((p) => p.kind === "letter") && !letterDate(state, today).date;
+}
+export function setLetterDate(state: CaseState, date: string, today: string): void {
+  if (checkDate(date) > today) throw new Error("The date on the letter cannot be in the future.");
+  record(state, today, { kind: "letter_date", letterDate: date });
+  noteLetterDate(state, today);
+}
+
+// Rules about what the family does next are the ones in force today. Every other rule is about how the claim had
+// to be handled, and only counts if it was in force on the date of the refusal.
+const isNextStepRule = (id: string) => /^(grievance|ombudsman)-/.test(id);
+export function caseRules(state: CaseState, today: string): Paper {
+  const then = letterDate(state, today).date ?? today;
+  const now = rulesOn(today), nowPages = rulesAsPaper(today).pages, past = rulesOn(then), pastPages = rulesAsPaper(then).pages;
+  const allowed = new Set([...past.filter((r) => !isNextStepRule(r.id)), ...now.filter((r) => isNextStepRule(r.id))].map((r) => r.id));
+  // A rule that may not be used leaves an empty page, so the other page numbers stay where they are.
+  const pages = now.map((r, i) => (allowed.has(r.id) ? nowPages[i] : ""));
+  past.forEach((r, i) => { if (allowed.has(r.id) && !now.some((x) => x.id === r.id)) pages.push(pastPages[i]); });
+  return { ...rulesAsPaper(today), title: "Official rules", pages };
+}
+// A finding taken from a rule counts only while that rule may be used for this refusal.
+export const mayShow = (rules: Paper, f: Found) => f.paper !== "rules" || !!findQuote([rules], "rules", f.quote);
+
 type Of<K extends Event["kind"]> = Extract<Event, { kind: K }>;
 const all = <K extends Event["kind"]>(events: Event[], kind: K) => events.filter((e): e is Of<K> => e.kind === kind);
 const lastIndex = (events: Event[], test: (e: Event) => boolean) => events.reduce((found, e, i) => (test(e) ? i : found), -1);
 // Anything that changes what a letter should say. A draft or an approval older than this no longer counts.
-const FACTS: Event["kind"][] = ["paper_added", "checked", "reply_arrived", "reply_read", "payment_confirmed", "payment_missing", "sent"];
+const FACTS: Event["kind"][] = ["letter_date", "paper_added", "checked", "reply_arrived", "reply_read", "payment_confirmed", "payment_missing", "sent"];
 const lastFact = (events: Event[]) => lastIndex(events, (e) => FACTS.includes(e.kind));
 
 export const hashOf = (d: { to: string; subject: string; body: string }) => createHash("sha256").update(JSON.stringify([d.to, d.subject, d.body])).digest("hex");
@@ -145,14 +202,17 @@ export function nextStep(state: CaseState, today: string): Step {
   if (!s.letter) return { kind: "add_paper", why: "Add the insurer's refusal letter first. Everything starts from it." };
   const checked = lastIndex(s.events, (e) => e.kind === "checked");
   const last = s.events[checked] as Of<"checked"> | undefined;
-  const fresh = last && state.papers.every((p) => isReply(p.id) || last.paperIds.includes(p.id));
-  if (!fresh) return { kind: "check", why: last ? "There is a new paper, so the reasons need checking again." : "Check the insurer's reasons against your papers." };
+  const when = letterDate(state, today).date;
+  const undated = when ? "" : " We could not find the date on the refusal letter, so today's rules are used. Please tell us the date.";
+  const sameRules = !last?.rulesDate || last.rulesDate === (when ?? last.date);
+  const fresh = last && sameRules && state.papers.every((p) => isReply(p.id) || last.paperIds.includes(p.id));
+  if (!fresh) return { kind: "check", why: (!last ? "Check the insurer's reasons against your papers." : sameRules ? "There is a new paper, so the reasons need checking again." : "The date of the refusal letter changes which rules count, so the reasons need checking again.") + undated };
   const report = last.report, need = needs(report);
   const wanted = need && !s.skipped.has(need.need) ? need : undefined;
 
   if (!s.complainedOn) {
     if (wanted) return { kind: "add_paper", why: askFor(wanted) };
-    return letterStep(state, s.events, "insurer", "Write to the insurer's grievance officer first. The ombudsman will not take a case the insurer has not been asked about." + weak(report));
+    return letterStep(state, s.events, "insurer", "Write to the insurer's grievance officer first. The ombudsman will not take a case the insurer has not been asked about." + weak(report) + undated);
   }
 
   const replyDue = insurerReplyDue(s.complainedOn), until = s.window!.until;
@@ -191,9 +251,10 @@ export function nextStep(state: CaseState, today: string): Step {
 async function checkGrounds(state: CaseState, paperId: string, grounds: Ground[], ask: Ask, trace: Tracer, today: string): Promise<{ reasons: Checked[]; dropped: Report["dropped"] }> {
   const reply = state.papers.find((p) => p.id === paperId)!;
   // Only the sentences with the new grounds are split again, so old grounds are not counted twice.
+  const rules = caseRules(state, today);
   const excerpt: Paper = { ...reply, kind: "letter", pages: [[...new Set(grounds.map((g) => g.source.sentence))].join("\n\n")] };
   // The other letters are left out, so the excerpt is the only letter the check can split.
-  const report = await checkCase([excerpt, ...state.papers.filter((p) => p.kind !== "letter"), rulesAsPaper(today)], ask, trace, state.names);
+  const report = await checkCase([excerpt, ...state.papers.filter((p) => p.kind !== "letter"), rules], ask, trace, state.names);
   const real = (f: Found) => (f.paper === paperId ? (findQuote(state.papers, paperId, f.quote) ?? f) : f);
   return {
     reasons: report.reasons.map((r) => ({ ...r, reason: { ...r.reason, source: real(r.reason.source) }, findings: r.findings.map((f) => ({ ...f, source: real(f.source) })) })),
@@ -210,23 +271,36 @@ function merged(base: Report, more: { reasons: Checked[]; dropped: Report["dropp
 export async function check(state: CaseState, ask: Ask, trace: Tracer, today: string): Promise<Report> {
   const paperIds = state.papers.map((p) => p.id);
   // The first reading is of the refusal and the family's papers. Later replies only add grounds, one set at a time.
-  // The official rules in force are read alongside the papers. They are not stored as one of the family's papers.
-  let report = await checkCase([...state.papers.filter((p) => !isReply(p.id)), rulesAsPaper(today)], ask, trace, state.names);
+  // The official rules that may be used for this refusal are read alongside the papers. They are not stored as one of the family's papers.
+  let report = await checkCase([...state.papers.filter((p) => !isReply(p.id)), caseRules(state, today)], ask, trace, state.names);
   for (const change of all(state.events, "reason_changed")) {
     const more = await checkGrounds(state, change.paperId, change.added, ask, trace, today);
     report = merged(report, more);
   }
-  record(state, today, { kind: "checked", report, paperIds });
+  noteLetterDate(state, today);
+  record(state, today, { kind: "checked", report, paperIds, rulesDate: letterDate(state, today).date ?? today });
   state.report = report;
   return report;
 }
 
+// Sentences in the letter as it now stands that were not in the letter as it was written and checked.
+export function uncheckedSentences(state: CaseState, draft: Draft): string[] {
+  const drafted = state.events.filter((e): e is Extract<Event, { kind: "drafted" }> => e.kind === "drafted" && e.draft.to === draft.to);
+  const original = (drafted.filter((e) => e.draft.id === draft.id).at(-1) ?? drafted.at(-1))?.draft;
+  const known = new Set(original ? [original.subject, ...sentences(original.body)] : []);
+  return [draft.subject, ...sentences(draft.body)].filter((x) => !known.has(x));
+}
+
+// The family may change any words. What they changed is written down, so the page can say it was not checked.
 export function approve(state: CaseState, draft: Draft, today: string): string {
   if (draft.to !== "insurer" && draft.to !== "ombudsman") throw new Error("A letter can only go to the insurer or the ombudsman.");
   if (!draft.subject.trim() || !draft.body.trim()) throw new Error("There is no letter to approve.");
   const hash = hashOf(draft);
   if (state.events.some((e) => e.kind === "sent" && e.hash === hash)) throw new Error("This exact letter has already been sent.");
-  record(state, today, { kind: "approved", hash, draft: structuredClone(draft) });
+  const unchecked = uncheckedSentences(state, draft);
+  // Sources are kept only for sentences that are still there as written.
+  const kept = { ...structuredClone(draft), lines: draft.lines.filter((l) => draft.body.includes(l.text)), unchecked };
+  record(state, today, { kind: "approved", hash, draft: kept, unchecked });
   return hash;
 }
 
@@ -349,7 +423,7 @@ ${papers[0].pages[0]}`;
       const note = `The insurer's message of ${longDate(today)} gives a reason it did not give before: ${newOnes.map((n) => `"${ownSentence(n.source)}"`).join(" ")}${notRepeated.length ? ` It does not say these again, which does not mean it has dropped them: ${notRepeated.join(" ")}` : ""} Keep both letters. A changed reason is worth telling the ombudsman.`;
       record(state, today, { kind: "reason_changed", paperId, added: newOnes, notRepeated, note });
       const report = merged(state.report, extra!);
-      record(state, today, { kind: "checked", report, paperIds: state.papers.map((p) => p.id) });
+      record(state, today, { kind: "checked", report, paperIds: state.papers.map((p) => p.id), rulesDate: letterDate(state, today).date ?? today });
       state.report = report;
     }
     return { reply, changed: newOnes.map((n) => n.claim) };
@@ -395,7 +469,7 @@ function timeline(state: CaseState, events: Event[]): { date: string; what: stri
 
 export type Pack = {
   ready: boolean; notReady?: string; window?: { from: string; until: string };
-  complaint: { subject: string; body: string; lines: Line[] };
+  complaint: { subject: string; body: string; lines: Line[]; unchecked?: string[] };
   timeline: { date: string; what: string }[];
   papers: { number: number; id: string; title: string; kind: string; pages: number }[];
   reasons: { claim: string; said: string; status: string; because: string; addedLater: boolean; shows: { side: "insurer" | "family"; paper: string; page: number; quote: string }[] }[];
@@ -408,7 +482,7 @@ export function ombudsmanPack(state: CaseState, today: string): Pack {
   const s = standing(state, today);
   const number = new Map(state.papers.map((p, i) => [p.id, i + 1]));
   const where = (f: Found) => ({ paper: f.paper === "rules" ? "Rules" : `Paper ${number.get(f.paper)}: ${state.papers[number.get(f.paper)! - 1]?.title}`, page: f.page });
-  const report = s.report;
+  const report = s.report, rules = caseRules(state, today);
   const step = nextStep(state, today);
   const ready = !!s.complainedOn && !!s.window && today >= s.window.from && !s.fullyPaid && !s.closed;
   const notReady = ready ? undefined :
@@ -417,7 +491,8 @@ export function ombudsmanPack(state: CaseState, today: string): Pack {
     today < s.window!.from ? `Wait until ${longDate(s.window!.from)}, unless the insurer refuses sooner.` : step.why;
 
   const late = s.window && today > s.window.until;
-  const written = s.events.slice(lastFact(s.events) + 1).filter((e): e is Of<"drafted"> => e.kind === "drafted" && e.draft.to === "ombudsman").at(-1)?.draft;
+  // The newest complaint: as written, or as the family changed and approved it.
+  const written = s.events.slice(lastFact(s.events) + 1).filter((e): e is Of<"drafted"> | Of<"approved"> => (e.kind === "drafted" || e.kind === "approved") && e.draft.to === "ombudsman").at(-1)?.draft;
   const missing: string[] = [];
   if (!state.papers.some((p) => p.kind === "policy")) missing.push("The full policy wording.");
   if (!state.papers.some((p) => p.kind === "hospital")) missing.push("The hospital papers (discharge summary, bills).");
@@ -429,14 +504,14 @@ export function ombudsmanPack(state: CaseState, today: string): Pack {
 
   return {
     ready, notReady, window: s.window,
-    complaint: written ? { subject: written.subject, body: written.body, lines: written.lines } : ombudsmanText(state, today, []),
+    complaint: written ? { subject: written.subject, body: written.body, lines: written.lines, unchecked: written.unchecked } : ombudsmanText(state, today, []),
     timeline: timeline(state, s.events),
     papers: state.papers.map((p, i) => ({ number: i + 1, id: p.id, title: p.title, kind: p.kind, pages: p.pages.length })),
     reasons: (report?.reasons ?? []).map((r) => ({
       claim: r.reason.claim,
       said: `${where(r.reason.source).paper}, page ${r.reason.source.page}: "${ownSentence(r.reason.source)}"`,
       status: r.verdict.status, because: r.verdict.because, addedLater: isReply(r.reason.source.paper),
-      shows: r.findings.filter((f) => !f.rebutted && f.kind !== "letter").map((f) => ({ side: f.side === "for_refusal" ? "insurer" as const : "family" as const, ...where(f.source), quote: f.source.sentence })),
+      shows: r.findings.filter((f) => !f.rebutted && f.kind !== "letter" && mayShow(rules, f)).map((f) => ({ side: f.side === "for_refusal" ? "insurer" as const : "family" as const, ...where(f.source), quote: f.source.sentence })),
     })),
     amounts: { claimed: s.claimed, paid: s.paid, inDispute: s.balance, withinLimit: s.balance === undefined || withinLimit(s.balance) },
     missing,

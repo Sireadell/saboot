@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Ask } from "../src/agent.ts";
 import {
-  addPaper, approve, check, confirmPayment, draftLetter, markFiled, markSentByFamily, newCase, nextStep, ombudsmanPack,
+  addPaper, approve, caseRules, check, confirmPayment, letterDate, setLetterDate, uncheckedSentences, draftLetter, markFiled, markSentByFamily, newCase, nextStep, ombudsmanPack,
   paymentMissing, receive, recordAward, send, skipPaper, standing, type CaseState, type Draft,
 } from "../src/case.ts";
 import { addMonths, addYears, amountIn, datesIn, lateAward, ombudsmanWindow, withinLimit } from "../src/deadlines.ts";
@@ -363,4 +363,79 @@ test("letter: a sentence may rest on an official rule, and name a clause the ins
   const d = await draftLetter(state, ai.ask, noTrace, "2025-01-06");
   assert.deepEqual(d.problems, []);
   assert.ok(d.body.includes(lines[0].text));
+});
+
+const dated = (date: string): Paper[] => [{ ...papers[0], title: `Refusal letter dated ${date}` }, ...papers.slice(1)];
+const MORATORIUM_NEW = /sixty continuous months of coverage \(including/, MORATORIUM_OLD = /eight continuous years under the policy/;
+const LATE_NEW = /No claim shall be rejected or closed for want of documents/, LATE_OLD = /must not repudiate such claims unless/;
+const rulesText = (letter: string) => caseRules(newCase(dated(letter), NAMES, "2025-01-05"), "2025-01-05").pages.join("\n");
+
+test("a refusal from 2021 is judged by the rules of 2021, and the next steps by today's", async () => {
+  const text = rulesText("10 March 2021");
+  assert.match(text, MORATORIUM_OLD);
+  assert.match(text, LATE_OLD);
+  assert.doesNotMatch(text, MORATORIUM_NEW);
+  assert.doesNotMatch(text, LATE_NEW);
+  assert.match(text, /within 14 days/);
+  assert.match(text, /fifty lakhs/);
+  const { state, ai } = await started({}, dated("10 March 2021"));
+  assert.doesNotMatch(ai.seen[0], LATE_NEW);
+  assert.match(ai.seen[0], LATE_OLD);
+  assert.equal(state.needsLetterDate, false);
+});
+
+test("a rule counts from its first day, not the day before", () => {
+  assert.doesNotMatch(rulesText("31 March 2024"), MORATORIUM_NEW);
+  assert.match(rulesText("31 March 2024"), MORATORIUM_OLD);
+  assert.match(rulesText("2 April 2024"), MORATORIUM_NEW);
+  assert.doesNotMatch(rulesText("2 April 2024"), MORATORIUM_OLD);
+  assert.doesNotMatch(rulesText("4 September 2024"), LATE_NEW);
+  assert.match(rulesText("6 September 2024"), LATE_NEW);
+});
+
+test("the letter cannot cite a rule that was not in force on the refusal date", async () => {
+  const lines = [{ reason: 1, text: "The official rules say no claim shall be rejected for delayed intimation.", sources: [{ paper: "rules", quote: "No claim shall be rejected or closed for want of documents or for delayed intimation" }] }];
+  const { state, ai } = await started({ lines }, dated("10 March 2021"));
+  const d = await draftLetter(state, ai.ask, noTrace, "2025-01-06");
+  assert.ok(!d.body.includes(lines[0].text));
+  assert.match(d.problems[0], /quote|source/);
+  assert.ok(ai.seen.filter((p) => p.startsWith("Write")).every((p) => !LATE_NEW.test(p)));
+});
+
+test("a letter with no date uses today's rules and asks for the date", async () => {
+  const { state, ai } = await started();
+  assert.equal(state.needsLetterDate, true);
+  assert.deepEqual(letterDate(state, "2025-01-05"), { from: "unknown" });
+  assert.match(nextStep(state, "2025-01-05").why, /tell us the date/);
+  assert.match((await draftLetter(state, ai.ask, noTrace, "2025-01-06")).warning!, /tell us the date/);
+  assert.throws(() => setLetterDate(state, "2026-01-01", "2025-01-06"), /future/);
+  setLetterDate(state, "2021-03-10", "2025-01-06");
+  assert.equal(state.needsLetterDate, false);
+  assert.equal(kind(state, "2025-01-06"), "check");
+  await check(state, ai.ask, noTrace, "2025-01-06");
+  assert.equal(kind(state, "2025-01-06"), "review_letter");
+});
+
+test("the letter date is read from the letter, and other dates are not mistaken for it", () => {
+  const read = (page: string, title = "Refusal letter") => letterDate(newCase([{ id: "letter", kind: "letter", title, pages: [page] }], [], "2025-01-05"), "2025-01-05").date;
+  assert.equal(read("Date: 12/03/2021\nDear Sir,"), "2021-03-12");
+  assert.equal(read("Acme Insurance\n2 December 2024\nDear Sir,"), "2024-12-02");
+  assert.equal(read("Dear Sir,", "Refusal email dated 14-12-2020"), "2020-12-14");
+  assert.equal(read("The insurer had issued repudiation letters dated 05.02.2022, 29.03.2022."), "2022-02-05");
+  assert.equal(read("Date of admission: 12/03/2021\nPolicy dated 01/01/2019\nWe refer your claim intimation on 18/09/2020."), undefined);
+  assert.equal(read("Date: 12/03/2031"), undefined);
+});
+
+test("words the family changes are allowed and recorded as not checked", async () => {
+  const { state, ai } = await started();
+  const d = await draftLetter(state, ai.ask, noTrace, "2025-01-06");
+  assert.deepEqual(uncheckedSentences(state, d), []);
+  const edited = { ...d, body: d.body.replace(good.text, "My father was very ill. Please be kind.") };
+  approve(state, edited, "2025-01-06");
+  const event = state.events.at(-1)!;
+  assert.ok(event.kind === "approved");
+  assert.deepEqual(event.unchecked, ["My father was very ill.", "Please be kind."]);
+  assert.deepEqual(event.draft.unchecked, event.unchecked);
+  assert.ok(!event.draft.lines.some((l) => l.text === good.text));
+  await send(state, edited, testInbox(), "2025-01-06");
 });
