@@ -119,6 +119,10 @@ export function createApp(options: Options = {}): Server {
   const num = (v: string | undefined, d: number) => (Number.isFinite(Number(v)) && v ? Number(v) : d);
   const dailyCalls = num(env.DAILY_AI_CALLS, 200), maxCases = num(env.MAX_CASES, 100), idleMs = num(env.CASE_IDLE_MINUTES, 120) * 60_000;
   let day = "", calls = 0, running = 0, reading = 0;
+  // Whether to warn that the AI company may use what is sent. On for Gemini unless switched off,
+  // because the free tier allows it and the code cannot tell which tier a key is on.
+  const google = !options.model && !env.SABOOT_DEV_CLI && providerFrom(env) === "gemini";
+  const dataNotice = env.AI_DATA_NOTICE === "1" || (google && env.AI_DATA_NOTICE !== "0") ? (google ? "google" : "other") : null;
 
   let live: { ask: Ask; see?: See; name: string } | undefined = options.model;
   if (!live && env.SABOOT_DEV_CLI) live = { ask: cliModel(env.SABOOT_DEV_CLI, noTrace), name: env.SABOOT_DEV_CLI };
@@ -281,7 +285,7 @@ export function createApp(options: Options = {}): Server {
     limit(`all ${ip}`, 300, 60_000);
 
     if (method === "GET" && path === "/api/start") return reply(res, 200, {
-      ai: !!ask, reader: !!see, replies: REPLIES, limits: LIMITS,
+      ai: !!ask, reader: !!see, dataNotice, replies: REPLIES, limits: LIMITS,
       samples: samples.map((s) => ({ key: s.key, title: s.title, invented: s.invented, saved: s.saved?.date ?? null })),
     });
     if (method === "POST" && path === "/api/cases") {

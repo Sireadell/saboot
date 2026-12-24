@@ -358,3 +358,59 @@ test("words the family wrote are marked as not checked, before and after approva
     assert.equal((await a.post(`/api/cases/${c.id}/send`, mine)).status, 409);
   } finally { a.close(); }
 });
+
+const geminiOk = { status: 200, body: { candidates: [{ finishReason: "STOP", content: { parts: [{ text: "thinking aloud", thought: true }, { text: "{}" }] } }] } };
+
+test("Gemini requests have the documented shape, with the key in a header and not in the address", async () => {
+  const p = await fakeProvider([geminiOk]);
+  try {
+    assert.equal(providerFrom({ GEMINI_API_KEY: "g" }), "gemini");
+    assert.equal(providerFrom({ MODEL_PROVIDER: "gemini", ANTHROPIC_API_KEY: "a" }), undefined);
+    const m = apiModel(noTrace, { env: { GEMINI_API_KEY: "g-key", MODEL_API_URL: p.url } });
+    assert.equal(await m("hello"), "{}");
+    await m.see("read", { mime: "application/pdf", data: new Uint8Array([1, 2, 3]) });
+    await m.see("read", { mime: "image/jpeg", data: new Uint8Array([1]) });
+    const [text, pdf, photo] = p.got;
+    assert.equal(text.url, "/v1beta/models/gemini-helium:generateContent");
+    assert.doesNotMatch(text.url, /g-key|key=/);
+    assert.equal(text.headers["x-goog-api-key"], "g-key");
+    assert.equal(text.body.generationConfig.responseMimeType, "application/json");
+    assert.ok(text.body.systemInstruction.parts[0].text);
+    assert.deepEqual(pdf.body.contents[0].parts[0], { inlineData: { mimeType: "application/pdf", data: "AQID" } });
+    assert.equal(photo.body.contents[0].parts[0].inlineData.mimeType, "image/jpeg");
+    assert.equal(photo.body.contents[0].parts[1].text, "read");
+  } finally { p.close(); }
+});
+
+test("a blocked, cut off, empty or rate limited Gemini answer is an error", async () => {
+  const run = async (answer: { status: number; body?: unknown }, expect: RegExp, calls = 1) => {
+    const p = await fakeProvider([answer]);
+    try {
+      const m = apiModel(noTrace, { env: { GEMINI_API_KEY: "g", MODEL_NAME: "other-model", MODEL_API_URL: p.url }, waitMs: 1, retries: 1 });
+      await assert.rejects(m("q"), expect);
+      assert.equal(p.got.length, calls);
+      assert.match(p.got[0].url, /other-model:generateContent$/);
+    } finally { p.close(); }
+  };
+  const half = (finishReason: string) => ({ status: 200, body: { candidates: [{ finishReason, content: { parts: [{ text: "{\"a\":" }] } }] } });
+  await run(half("MAX_TOKENS"), /did not finish/);
+  await run(half("SAFETY"), /did not finish/);
+  await run(half("RECITATION"), /did not finish/);
+  await run({ status: 200, body: { promptFeedback: { blockReason: "PROHIBITED_CONTENT" } } }, /would not read/);
+  await run({ status: 200, body: {} }, /empty answer/);
+  await run({ status: 200, body: { candidates: [{ finishReason: "STOP", content: { parts: [] } }] } }, /empty answer/);
+  await run({ status: 429, body: { error: { message: "SECRET" } } }, /^Error: The AI service is busy or has reached its limit\. Please try again in a few minutes\.$/, 2);
+  await run({ status: 403 }, /error 403/);
+});
+
+test("the upload warning shows only when its setting is on", async () => {
+  const notice = async (env: Record<string, string>) => {
+    const a = await app({ env });
+    try { return (await a.call("/api/start")).body.dataNotice; } finally { a.close(); }
+  };
+  assert.equal(await notice({}), null);
+  assert.equal(await notice({ ANTHROPIC_API_KEY: "a" }), null);
+  assert.equal(await notice({ GEMINI_API_KEY: "g" }), "google");
+  assert.equal(await notice({ GEMINI_API_KEY: "g", AI_DATA_NOTICE: "0" }), null);
+  assert.equal(await notice({ AI_DATA_NOTICE: "1" }), "other");
+});

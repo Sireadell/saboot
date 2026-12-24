@@ -21,21 +21,22 @@ export function cliModel(model: string, trace: Tracer, atOnce = Number(process.e
   };
 }
 
-// Live: Anthropic or OpenAI over plain HTTP, with the key taken from the environment.
+// Live: Anthropic, OpenAI or Google Gemini over plain HTTP, with the key taken from the environment.
 export type AiFile = { mime: "application/pdf" | "image/png" | "image/jpeg" | "image/webp"; data: Uint8Array };
 export type Model = Ask & { see: (prompt: string, file: AiFile) => Promise<string>; provider: Provider; model: string };
-export type Provider = "anthropic" | "openai";
+export type Provider = "anthropic" | "openai" | "gemini";
 export type ApiOptions = { env?: Record<string, string | undefined>; atOnce?: number; timeoutMs?: number; retries?: number; waitMs?: number };
 
 const SYSTEM = "You read insurance papers and reply with exactly the JSON asked for.";
-const DEFAULT_MODEL: Record<Provider, string> = { anthropic: "claude-sonnet-5-6", openai: "gpt-6.2-sol" };
-const DEFAULT_URL: Record<Provider, string> = { anthropic: "https://api.anthropic.com", openai: "https://api.openai.com" };
+const DEFAULT_MODEL: Record<Provider, string> = { anthropic: "claude-sonnet-5-6", openai: "gpt-6.2-sol", gemini: "gemini-helium" };
+const DEFAULT_URL: Record<Provider, string> = { anthropic: "https://api.anthropic.com", openai: "https://api.openai.com", gemini: "https://generativelanguage.googleapis.com" };
 
 export function providerFrom(env: Record<string, string | undefined> = process.env): Provider | undefined {
   const want = env.MODEL_PROVIDER;
   if (want === "openai") return env.OPENAI_API_KEY ? "openai" : undefined;
   if (want === "anthropic") return env.ANTHROPIC_API_KEY ? "anthropic" : undefined;
-  return env.ANTHROPIC_API_KEY ? "anthropic" : env.OPENAI_API_KEY ? "openai" : undefined;
+  if (want === "gemini") return env.GEMINI_API_KEY ? "gemini" : undefined;
+  return env.ANTHROPIC_API_KEY ? "anthropic" : env.OPENAI_API_KEY ? "openai" : env.GEMINI_API_KEY ? "gemini" : undefined;
 }
 
 function request(provider: Provider, model: string, env: Record<string, string | undefined>, prompt: string, file?: AiFile) {
@@ -49,6 +50,20 @@ function request(provider: Provider, model: string, env: Record<string, string |
       body: {
         model, max_tokens: 16000, system: SYSTEM, fallbacks: "default", output_config: { effort: env.MODEL_EFFORT || "medium" },
         messages: [{ role: "user", content: attached ? [attached, { type: "text", text: prompt }] : prompt }],
+      },
+    };
+  }
+  if (provider === "gemini") {
+    const effort = env.MODEL_EFFORT?.toUpperCase();
+    return {
+      url: `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      // The key goes in a header, never in the address, so it cannot end up in an access log.
+      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY! },
+      body: {
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: [{ role: "user", parts: [...(file ? [{ inlineData: { mimeType: file.mime, data } }] : []), { text: prompt }] }],
+        // Thinking counts towards this limit, so it is set well above the length of any answer.
+        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 32000, ...(effort ? { thinkingConfig: { thinkingLevel: effort } } : {}) },
       },
     };
   }
@@ -68,6 +83,15 @@ function replyText(provider: Provider, v: any): string {
   if (provider === "anthropic") {
     if (v.stop_reason !== "end_turn" && v.stop_reason !== "stop_sequence") throw new Error(`The AI did not finish its answer (${v.stop_reason}).`);
     const text = (v.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
+    if (!text) throw new Error("The AI sent an empty answer.");
+    return text;
+  }
+  if (provider === "gemini") {
+    if (v.promptFeedback?.blockReason) throw new Error(`The AI service would not read this (${v.promptFeedback.blockReason}).`);
+    const answer = v.candidates?.[0];
+    if (!answer) throw new Error("The AI sent an empty answer.");
+    if (answer.finishReason !== "STOP") throw new Error(`The AI did not finish its answer (${answer.finishReason ?? "no reason given"}).`);
+    const text = (answer.content?.parts ?? []).filter((p: any) => !p.thought && typeof p.text === "string").map((p: any) => p.text).join("");
     if (!text) throw new Error("The AI sent an empty answer.");
     return text;
   }
@@ -95,7 +119,9 @@ export function apiModel(trace: Tracer, options: ApiOptions = {}): Model {
         if (res.ok) return replyText(provider!, await res.json());
         // The error body is not passed on: it can echo back parts of the request.
         await res.body?.cancel();
-        why = `The AI service answered with error ${res.status}.`;
+        why = res.status === 429
+          ? "The AI service is busy or has reached its limit. Please try again in a few minutes."
+          : `The AI service answered with error ${res.status}.`;
         if (!(res.status === 408 || res.status === 409 || res.status === 429 || res.status >= 500)) throw new Stop(why);
         const after = Number(res.headers.get("retry-after"));
         if (after > 0) pause = Math.min(after, 20) * 1000;

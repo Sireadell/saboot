@@ -403,8 +403,9 @@ function play() {
         h("span", {}, t(`reply_${r.id}`))))),
     h("label", { for: "reply" }, t("replyText")),
     h("textarea", { id: "reply", rows: 6, lang: "en", value: form.reply ?? "", oninput: (e) => { form.reply = e.target.value; } }),
+    data.ai && info.dataNotice && h("p", { id: "reply-notice", class: "banner" }, t(info.dataNotice === "google" ? "noticeGoogle" : "noticeOther")),
     h("div", { class: "row" },
-      act(t("receive"), () => { if (form.reply?.trim()) action("reply", { text: form.reply }); }, { class: "primary" }),
+      act(t("receive"), () => { if (form.reply?.trim()) action("reply", { text: form.reply }); }, { class: "primary", "aria-describedby": data.ai && info.dataNotice ? "reply-notice" : undefined }),
       act(t("silence"), () => action("wait", { days: 31 }))));
 }
 
@@ -498,7 +499,8 @@ function addPaper() {
         h("input", { id: "file", type: "file", accept: "application/pdf,image/jpeg,image/png,image/webp,text/plain", onchange: (e) => { form.file = e.target.files[0] ?? null; } }),
         h("label", { for: "text" }, t("orPaste")),
         h("textarea", { id: "text", rows: 5, value: form.text ?? "", oninput: (e) => { form.text = e.target.value; } }),
-        h("div", { class: "row" }, act(form.reading ? t("reading") : t("readIt"), read, { class: "primary" }))));
+        info.dataNotice && h("p", { id: "data-notice", class: "banner" }, t(info.dataNotice === "google" ? "noticeGoogle" : "noticeOther")),
+        h("div", { class: "row" }, act(form.reading ? t("reading") : t("readIt"), read, { class: "primary", "aria-describedby": info.dataNotice ? "data-notice" : undefined }))));
   return data.sample ? opener("add", t("addTitle"), box, false, { class: "add-opener" }) : box;
 }
 
