@@ -322,3 +322,38 @@ test("a refused, cut off, rejected or slow answer is an error, never a guess", a
   await run({ status: 500 }, /error 500/, 2);
   await run({ status: 200, delay: 600, body: {} }, /too long/, 2);
 });
+
+test("the letter's date is asked for when it is not clear, and impossible or future dates are refused", async () => {
+  const a = await app();
+  try {
+    const { body: c } = await a.post("/api/cases", {});
+    const added = await a.post(`/api/cases/${c.id}/papers`, { kind: "letter", pages: ["Your claim is rejected under the policy terms."] });
+    assert.equal(added.body.needsDate, true);
+    for (const date of ["2025-02-30", "2999-01-01", "yesterday", "1800-01-01"]) assert.notEqual((await a.post(`/api/cases/${c.id}/letter-date`, { date })).status, 200, date);
+    const set = await a.post(`/api/cases/${c.id}/letter-date`, { date: "2025-03-01" });
+    assert.equal(set.body.needsDate, false);
+    assert.ok(set.body.rules.pages.length > 0);
+  } finally { a.close(); }
+});
+
+test("words the family wrote are marked as not checked, before and after approval", async () => {
+  const a = await app({ model: fake });
+  try {
+    const { body: c } = await a.post("/api/cases", { sample: "invented-strong" });
+    await a.post(`/api/cases/${c.id}/check`);
+    await a.finished(c.id);
+    await a.post(`/api/cases/${c.id}/draft`, { to: "insurer" });
+    const d = (await a.finished(c.id)).draft;
+    const words = { draftId: d.id, subject: d.subject, body: d.body };
+    assert.deepEqual((await a.post(`/api/cases/${c.id}/unchecked`, words)).body.unchecked, []);
+    const mine = { ...words, body: `${d.body}\nPlease also call me.` };
+    assert.deepEqual((await a.post(`/api/cases/${c.id}/unchecked`, mine)).body.unchecked, ["Please also call me."]);
+    const ok = await a.post(`/api/cases/${c.id}/approve`, mine);
+    assert.deepEqual(ok.body.draft.unchecked, ["Please also call me."]);
+    // A new date on the refusal letter changes which rules apply, so the approval no longer counts.
+    const later = await a.post(`/api/cases/${c.id}/letter-date`, { date: "2024-12-02" });
+    assert.equal(later.body.draft, null);
+    assert.notEqual(later.body.step.kind, "send");
+    assert.equal((await a.post(`/api/cases/${c.id}/send`, mine)).status, 409);
+  } finally { a.close(); }
+});

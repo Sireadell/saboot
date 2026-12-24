@@ -6,6 +6,8 @@ let lang = localStorage.getItem("lang") === "hi" ? "hi" : "en";
 let info, data, pack = null, notice = "", error = "", polling, sending = false;
 // What the person has typed, kept apart so redrawing the page does not lose it.
 let form = {};
+// Which openers the person has opened, so that redrawing does not close them.
+let opened = {};
 
 const t = (key, more = {}) => Object.entries(more).reduce((s, [k, v]) => s.replace(`{${k}}`, v), WORDS[key]?.[lang === "hi" ? 1 : 0] ?? WORDS[key]?.[0] ?? key);
 const niceDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -89,7 +91,7 @@ async function lost() {
 async function openSample(key) {
   await run(async () => {
     const old = data?.sample ? data.id : null;
-    form = {}; pack = null; clearTimeout(polling);
+    form = {}; opened = {}; pack = null; clearTimeout(polling);
     const v = await post("/api/cases", key ? { sample: key } : {});
     // An example left behind is deleted. A person's own case is only deleted when they say so.
     if (old) call(`/api/cases/${old}`, { method: "DELETE" }).catch(() => {});
@@ -148,15 +150,77 @@ function chooser() {
     button(sessionStorage.getItem("own") && !own ? t("backOwn") : t("own"), openOwn, { class: "tab own", "aria-current": own ? "true" : undefined, disabled: busy() }));
 }
 
-function banner() {
+function opener(key, summary, content, start = false, props = {}) {
+  return h("details", { ...props, open: opened[key] ?? start, ontoggle: (e) => { opened[key] = e.target.open; } }, h("summary", {}, summary), content);
+}
+
+function about() {
   const s = data.sample;
   if (!s) return !data.ai && h("p", { class: "banner" }, t("liveOffOwn"));
-  return h("div", { class: "banner" },
-    s.invented ? h("p", {}, h("strong", {}, t("invented"))) : h("p", {}, h("strong", {}, t("decidedShort")), " ", t("decided")),
+  const line = [s.invented ? t("inventedShort") : t("realShort"), data.saved && t("savedShort", { date: niceDate(data.saved.date) })].filter(Boolean).join(" · ");
+  return opener("about", [h("span", {}, line), " ", h("span", { class: "more" }, t("details"))], h("div", {},
+    h("p", {}, s.invented ? t("invented") : t("decided")),
     s.source && h("p", {}, h("a", { href: s.source.url, rel: "noreferrer noopener", target: "_blank" }, `${t("source")}: ${s.source.name}`)),
-    s.outcome && h("details", {}, h("summary", {}, t("outcome")), en("p", {}, s.outcome)),
+    s.outcome && h("p", {}, h("strong", {}, `${t("outcome")}: `), h("span", { lang: "en" }, s.outcome)),
     data.saved ? h("p", {}, t("savedRun", { date: niceDate(data.saved.date) })) : !data.report && h("p", {}, t("notRun")),
-    data.saved && h("p", {}, data.ai ? act(t("runLive"), () => action("check", { fresh: true }), { class: "quiet" }) : h("span", { class: "muted" }, t("liveOff"))));
+    data.saved && h("p", {}, data.ai ? act(t("runLive"), () => action("check", { fresh: true }), { class: "quiet" }) : h("span", { class: "muted" }, t("liveOff")))),
+    false, { class: "about" });
+}
+
+// The strongest quote first: not knocked out, then decisive, then from a record rather than a side's own word.
+const ROLES = ["policy_term", "fact", "procedure", "fairness"];
+const weakness = (f) => [f.rebutted ? 1 : 0, f.weight === "supporting" ? 1 : 0, f.kind === "family" || (f.saidBy && f.saidBy !== "record") ? 1 : 0, ROLES.indexOf(f.role)];
+const strongest = (list) => [...list].sort((a, b) => weakness(a).map((x, i) => x - weakness(b)[i]).find((d) => d) ?? 0);
+
+function hero() {
+  const r = data.report;
+  if (!r?.reasons.length) return null;
+  const answerTo = (x) => strongest(x.findings.filter((f) => f.side === "against_refusal" && !f.rebutted && f.kind !== "letter"))[0];
+  let i = r.reasons.findIndex((x) => x.verdict.status !== "BACKED" && answerTo(x));
+  const backed = i < 0 && r.reasons.findIndex((x) => x.verdict.status === "BACKED");
+  if (i < 0) i = Math.max(0, backed);
+  const reason = r.reasons[i];
+  const backing = reason.verdict.status === "BACKED";
+  const finding = backing ? strongest(reason.findings.filter((f) => f.side === "for_refusal" && !f.rebutted && f.kind !== "letter"))[0] : answerTo(reason);
+  const heading = !finding ? null : backing ? t("supportsInsurer") : finding.source.paper === "rules" ? t("rulesAnswer") : data.sample ? t("familyAnswers") : t("yourAnswers");
+  const quoteBox = (cls, title, source, why) => h("button", { type: "button", class: `quote ${cls}`, onclick: () => openPaper(source.paper, source.page, source) },
+    h("span", { class: "quote-title" }, title),
+    h("span", { class: "q", lang: "en" }, h("mark", {}, source.quote)),
+    why && h("span", { class: "why-line", lang: "en" }, why),
+    h("span", { class: "where", lang: "en" }, `${paperOf(source.paper)?.title ?? source.paper}, ${t("page", { n: source.page })}`));
+  return h("section", { class: "hero", "aria-labelledby": "hero-h" },
+    h("h1", { id: "hero-h" }, t(`hero_${r.outlook}`)),
+    h("div", { class: "pair" },
+      quoteBox("says", t("insurerSays"), reason.reason.source),
+      finding ? quoteBox(backing ? "says" : "answers", heading, finding.source, finding.why) : h("p", { class: "quote" }, t("noAnswer"))),
+    h("p", { class: "all" }, button(`${t("allReasons")} (${r.reasons.length})`, () => jump("reasons-h"), { class: "link" })));
+}
+
+// Counted from the report itself: every different quote in it, and what became of each.
+function strip() {
+  const r = data.report;
+  if (!r) return null;
+  const quotes = new Set(), add = (q) => q && quotes.add(`${q.paper}|${q.quote}`);
+  for (const x of r.reasons) { add(x.reason.source); for (const f of x.findings) { add(f.source); add(f.rebutted); } }
+  for (const c of r.calculations ?? []) c.sources.forEach(add);
+  // Dropped for a sum or an absence: the words were there, but the claim made from them was not allowed.
+  const overruled = r.dropped.filter((d) => /date check|absence check/.test(d.step)), missing = r.dropped.filter((d) => !overruled.includes(d));
+  r.dropped.forEach(add);
+  const aside = r.reasons.flatMap((x) => x.findings).filter((f) => f.rebutted).length + overruled.length;
+  const step = (title, text) => h("li", {}, h("strong", {}, title), h("span", {}, text));
+  return h("ol", { class: "strip", "aria-label": t("how") },
+    step(t("howRead"), t("howReadN", { n: r.reasons.length })),
+    step(t("howArgue"), t("howArgueN", { n: aside })),
+    step(t("howQuote"), t("howQuoteN", { n: quotes.size - missing.length, m: missing.length })));
+}
+
+function dateCard() {
+  if (!data.needsDate) return null;
+  return h("section", { class: "card ask-date" },
+    h("label", { for: "letter-date" }, t("dateAsk")),
+    h("p", { class: "muted small" }, t("dateWhy")),
+    h("input", { id: "letter-date", type: "date", min: "2000-01-01", max: data.realToday, value: form.letterDate ?? "", oninput: (e) => { form.letterDate = e.target.value; } }),
+    h("div", { class: "row" }, act(t("dateSave"), () => { if (form.letterDate) action("letter-date", { date: form.letterDate }); })));
 }
 
 function jobBox() {
@@ -169,7 +233,11 @@ function jobBox() {
     job.error && en("p", { class: "error", role: "alert" }, job.error));
 }
 
-const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+function jump(id) {
+  const el = document.getElementById(id);
+  for (let d = el?.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+  el?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 const needNow = () => {
   if (!data.papers.some((p) => p.kind === "letter")) return null;
   if (/sends? |asks for/i.test(data.step.why) && data.status.asked) return "document";
@@ -234,12 +302,18 @@ function letterText(paper) {
   });
 }
 
-function findingList(title, list) {
-  return h("div", { class: "side" }, h("h4", {}, title),
-    list.length ? h("ul", {}, list.map((f) => h("li", { class: f.rebutted ? "rebutted" : "" },
-      en("p", {}, f.why), cite(f.source),
-      f.rebutted && h("div", { class: "knock" }, h("p", {}, t("knocked")), cite(f.rebutted)))))
-      : h("p", { class: "muted" }, t("nothing")));
+const finding = (f) => h("li", { class: f.rebutted ? "rebutted" : "" },
+  en("p", {}, f.why), cite(f.source),
+  f.rebutted && h("div", { class: "knock" }, h("p", {}, t("knocked")), cite(f.rebutted)));
+
+// The best quote on each side is shown. The rest sit behind one opener.
+function quotes(x, i) {
+  const sides = [["helpsYou", "against_refusal"], ["helpsThem", "for_refusal"]].map(([key, side]) => [key, strongest(x.findings.filter((f) => f.side === side))]);
+  const rest = sides.filter(([, list]) => list.length > 1);
+  return [
+    sides.map(([key, list]) => h("div", { class: "side" }, h("h4", {}, t(key)), list.length ? h("ul", {}, finding(list[0])) : h("p", { class: "muted" }, t("nothing")))),
+    rest.length > 0 && opener(`q${i}`, t("showAll", { n: x.findings.length }), rest.map(([key, list]) => h("div", { class: "side" }, h("h4", {}, t(key)), h("ul", {}, list.slice(1).map(finding))))),
+  ];
 }
 
 function reasons() {
@@ -248,10 +322,10 @@ function reasons() {
   const r = data.report;
   return h("section", { "aria-labelledby": "reasons-h" },
     h("h2", { id: "reasons-h" }, t("reasonsTitle")),
-    r ? h("p", { class: "outlook" }, t(r.outlook)) : h("p", { class: "muted" }, t("notChecked")),
+    !r && h("p", { class: "muted" }, t("notChecked")),
     r && h("p", { class: "muted small" }, t("tapHint")),
     h("div", { class: "cols" },
-      h("article", { class: "letterbox", "aria-label": t("theLetter") },
+      h("article", { class: "letterbox", "aria-label": t("theLetter"), tabindex: "0" },
         h("h3", {}, t("theLetter")), letterText(letter),
         button(t("open"), () => openPaper(letter.id), { class: "quiet" })),
       r && h("ol", { class: "reasons" }, r.reasons.map((x, i) => h("li", { id: `reason-${i + 1}`, tabindex: "-1", class: `reason ${x.verdict.status}` },
@@ -259,24 +333,32 @@ function reasons() {
         en("p", { class: "claim" }, x.reason.claim),
         en("p", {}, x.verdict.because),
         cite(x.reason.source),
-        h("details", { open: form.open?.[i] ?? i === 0, ontoggle: (e) => { (form.open ??= {})[i] = e.target.open; } },
-          h("summary", {}, `${t("helpsYou")} (${x.findings.filter((f) => f.side === "against_refusal").length}) · ${t("helpsThem")} (${x.findings.filter((f) => f.side === "for_refusal").length})`),
-          findingList(t("helpsYou"), x.findings.filter((f) => f.side === "against_refusal")),
-          findingList(t("helpsThem"), x.findings.filter((f) => f.side === "for_refusal"))))))),
-    r?.calculations?.length > 0 && h("div", { class: "card" }, h("h3", {}, t("worked")),
-      h("ul", {}, r.calculations.map((c) => h("li", {}, en("p", {}, c.text), h("details", {}, h("summary", {}, t("showSources", { n: c.sources.length })), c.sources.map((s) => cite(s))))))),
-    r?.dropped?.length > 0 && h("p", { class: "muted small" }, t("thrown", { n: r.dropped.length })));
+        quotes(x, i))))),
+    r?.calculations?.length > 0 && opener("worked", t("worked"),
+      h("ul", {}, r.calculations.map((c) => h("li", {}, en("p", {}, c.text), opener(`c${c.what}`, t("showSources", { n: c.sources.length }), c.sources.map((s) => cite(s)))))), false, { class: "card" }));
 }
 
 function letter() {
   const d = data.draft;
   if (!d) return null;
   const key = d.id;
-  if (form.draftId !== key) { form.draftId = key; form.subject = d.subject; form.body = d.body; }
+  if (form.draftId !== key) { form.draftId = key; form.subject = d.subject; form.body = d.body; form.unchecked = null; }
   const changed = () => form.subject !== d.subject || form.body !== d.body;
   const toInsurer = d.to === "insurer", isApproved = data.approved === d.id;
   const note = h("p", { class: "note", role: "status" });
   const words = () => ({ draftId: d.id, subject: form.subject, body: form.body });
+  const mine = h("div", { class: "unchecked", role: "status" });
+  const showMine = (list) => mine.replaceChildren(...(list.length ? [h("p", {}, h("strong", {}, t("unchecked"))), en("ul", {}, list.map((x) => h("li", {}, x)))] : []));
+  // The server says which sentences are not the checked ones, a moment after typing stops.
+  const findMine = () => {
+    clearTimeout(form.wait);
+    if (!changed()) return showMine(d.unchecked ?? []);
+    const id = data.id;
+    form.wait = setTimeout(async () => {
+      try { const got = await post(`/api/cases/${id}/unchecked`, words()); if (data.id === id) { form.unchecked = got.unchecked; showMine(got.unchecked); } } catch { /* shown again on approval */ }
+    }, 600);
+  };
+  showMine(changed() ? form.unchecked ?? [] : d.unchecked ?? []);
   const approveBtn = act(t("approve"), () => action("approve", words()), { class: "primary" });
   const sendBtn = act(t("send"), () => action("send", words()), { class: "primary" });
   const myselfBtn = act(t("myself"), () => action("sent-myself", words()));
@@ -288,19 +370,21 @@ function letter() {
     approveBtn.hidden = isApproved && !ch;
     sendBtn.hidden = myselfBtn.hidden = !isApproved || ch;
   };
-  const area = h("textarea", { id: "body", rows: 16, lang: "en", value: form.body, oninput: (e) => { form.body = e.target.value; refresh(); } });
+  const area = h("textarea", { id: "body", rows: 16, lang: "en", value: form.body, oninput: (e) => { form.body = e.target.value; refresh(); findMine(); } });
   const box = h("section", { id: "letter", class: "card", "aria-labelledby": "letter-h" },
     h("h2", { id: "letter-h" }, t(toInsurer ? "letterTitle" : "ombTitle")),
     data.savedDraft && h("p", { class: "muted" }, t("savedLetter")),
     d.warning && en("p", { class: "banner" }, d.warning),
     h("label", { for: "subject" }, t("subject")),
-    h("input", { id: "subject", lang: "en", value: form.subject, oninput: (e) => { form.subject = e.target.value; refresh(); } }),
-    h("label", { for: "body" }, t("letterText")), area,
+    h("input", { id: "subject", lang: "en", value: form.subject, oninput: (e) => { form.subject = e.target.value; refresh(); findMine(); } }),
+    h("label", { for: "body" }, t("letterText")), area, mine,
     h("details", {}, h("summary", {}, t("sources")), h("ul", { class: "lines" }, d.lines.map((l) => h("li", {}, en("p", {}, l.text),
       l.sources.map((s) => cite(s)), l.from === "record" && h("p", { class: "muted small" }, t("fromRecord")))))),
     d.problems.length > 0 && h("details", {}, h("summary", {}, t("removed", { n: d.problems.length })), h("ul", {}, d.problems.map((p) => en("li", {}, p)))),
     toInsurer ? [note, h("p", { class: "muted" }, t("testNote")), h("div", { class: "row" }, approveBtn, sendBtn, myselfBtn)]
-      : h("div", { class: "row" }, act(t("openPack"), openPack, { class: "primary" })));
+      : h("div", { class: "row" },
+      // A changed complaint is kept first, so the pack prints the family's words.
+      act(t("openPack"), () => (changed() ? run(async () => { show(await post(`/api/cases/${data.id}/approve`, words())); pack = await call(`/api/cases/${data.id}/pack`); }) : openPack()), { class: "primary" })));
   if (toInsurer) refresh();
   return box;
 }
@@ -349,11 +433,12 @@ function record() {
 }
 
 function papers() {
-  return h("section", { class: "card", "aria-labelledby": "papers-h" },
-    h("h2", { id: "papers-h" }, t("papers")),
-    data.papers.length ? h("ul", { class: "papers" }, data.papers.map((p) => h("li", {},
+  const body = data.papers.length ? h("ul", { class: "papers" }, data.papers.map((p) => h("li", {},
       h("div", {}, en("strong", {}, p.title), h("p", { class: "muted small" }, t(`k_${p.kind}`))),
-      button(t("open"), () => openPaper(p.id), { class: "quiet", "aria-label": `${t("open")}: ${p.title}` })))) : h("p", { class: "muted" }, t("noPapers")));
+      button(t("open"), () => openPaper(p.id), { class: "quiet", "aria-label": `${t("open")}: ${p.title}` })))) : h("p", { class: "muted" }, t("noPapers"));
+  return data.sample
+    ? opener("papers", `${t("papers")} (${data.papers.length})`, body, false, { class: "card", id: "papers" })
+    : h("section", { class: "card", "aria-labelledby": "papers-h" }, h("h2", { id: "papers-h" }, t("papers")), body);
 }
 
 // A large photo is made smaller on the phone before it is sent.
@@ -390,8 +475,8 @@ function addPaper() {
     form = { name: form.name };
     show(v);
   };
-  return h("section", { id: "add", class: "card", "aria-labelledby": "add-h" },
-    h("h2", { id: "add-h" }, t("addTitle")),
+  const box = h("section", { id: "add", class: "card", "aria-labelledby": "add-h" },
+    h("h2", { id: "add-h", class: data.sample && "sr" }, t("addTitle")),
     h("p", { class: "muted small" }, t("privacy")),
     !data.reader && h("p", { class: "muted small" }, t("readerOff")),
     check ? h("div", {},
@@ -412,6 +497,7 @@ function addPaper() {
         h("label", { for: "text" }, t("orPaste")),
         h("textarea", { id: "text", rows: 5, value: form.text ?? "", oninput: (e) => { form.text = e.target.value; } }),
         h("div", { class: "row" }, act(form.reading ? t("reading") : t("readIt"), read, { class: "primary" }))));
+  return data.sample ? opener("add", t("addTitle"), box, false, { class: "add-opener" }) : box;
 }
 
 // ---------- ombudsman pack ----------
@@ -432,6 +518,7 @@ function packPage() {
     en("p", {}, p.filing),
     h("h2", {}, t("packComplaint")),
     p.complaint.body ? [en("p", {}, h("strong", {}, p.complaint.subject)), en("div", { class: "page-text", contenteditable: "plaintext-only", role: "textbox", "aria-multiline": "true", "aria-label": t("packComplaint") }, p.complaint.body)] : h("p", {}, "-"),
+    p.complaint.unchecked?.length > 0 && h("div", { class: "unchecked noprint" }, h("p", {}, h("strong", {}, t("unchecked"))), en("ul", {}, p.complaint.unchecked.map((x) => h("li", {}, x)))),
     !/Signature/i.test(p.complaint.body) && h("p", { class: "sign" }, `${t("signature")}: ______________________`),
     h("h2", {}, t("packReasons")),
     en("ol", {}, p.reasons.map((r) => h("li", {}, h("p", {}, h("strong", {}, r.claim), ` ${t(r.status)}. ${r.because}`), h("p", {}, r.said),
@@ -460,7 +547,7 @@ function draw() {
     app.replaceChildren(...[
       chooser(),
       notice && h("p", { class: "banner" }, notice),
-      banner(), nextCard(), errorBox, jobBox(),
+      about(), hero(), strip(), nextCard(), dateCard(), errorBox, jobBox(),
       own && !data.papers.some((p) => p.kind === "letter") && addPaper(),
       pay(), reasons(), letter(), play(), record(), papers(),
       !(own && !data.papers.some((p) => p.kind === "letter")) && addPaper(),

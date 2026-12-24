@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Ask, Report } from "./agent.ts";
 import {
-  addPaper, approve, check, confirmPayment, draftLetter, markFiled, markSentByFamily, newCase, nextStep, ombudsmanPack,
-  paymentMissing, receive, record, send, skipPaper, standing, type CaseState, type Draft, type Event, type Need,
+  addPaper, approve, caseRules, check, confirmPayment, draftLetter, markFiled, markSentByFamily, newCase, nextStep, ombudsmanPack,
+  paymentMissing, receive, record, send, setLetterDate, skipPaper, standing, uncheckedSentences, type CaseState, type Draft, type Event, type Need,
 } from "./case.ts";
 import { addDays } from "./deadlines.ts";
 import { testInbox, type TestInbox } from "./mail.ts";
@@ -29,7 +29,7 @@ export const REPLIES = [
 const PAPER_KINDS = ["letter", "policy", "hospital", "family", "other"];
 const NEEDS = ["letter", "policy", "hospital", "document"];
 // Anything that changes what a letter should say. A draft older than the latest of these is not shown.
-const FACTS: Event["kind"][] = ["paper_added", "checked", "reply_arrived", "reply_read", "payment_confirmed", "payment_missing", "sent"];
+const FACTS: Event["kind"][] = ["letter_date", "paper_added", "checked", "reply_arrived", "reply_read", "payment_confirmed", "payment_missing", "sent"];
 
 type Saved = { date: string; model: string; report: Report; draft?: Draft; replyAnswers?: Record<string, string[]> };
 type Sample = { key: string; names: string[]; papers: Paper[]; invented: boolean; title: string; note: string; source?: { name: string; url: string }; outcome?: string; saved?: Saved };
@@ -186,13 +186,6 @@ export function createApp(options: Options = {}): Server {
     return s;
   }
 
-  let rulesLoaded: Paper | undefined;
-  async function rules(on: string): Promise<Paper | undefined> {
-    const file = "./rules.ts";
-    try { return (rulesLoaded = (await import(file)).rulesAsPaper(on)); }
-    catch { return rulesLoaded; }
-  }
-
   function latestDraft(events: Event[], to?: Draft["to"]): Draft | undefined {
     for (let i = events.length - 1; i >= 0; i--) {
       const e = events[i];
@@ -202,9 +195,7 @@ export function createApp(options: Options = {}): Server {
     return undefined;
   }
 
-  async function view(s: Session) {
-    // The one wait comes first, so that everything below is read from the case at the same moment.
-    const rulesPaper = await rules(dayFor(s));
+  function view(s: Session) {
     const day = dayFor(s), at = standing(s.state, day), step = nextStep(s.state, day);
     const draft = latestDraft(s.state.events);
     const approved = step.kind === "send" ? s.state.events.filter((e) => e.kind === "approved").at(-1) : undefined;
@@ -216,7 +207,8 @@ export function createApp(options: Options = {}): Server {
       // True only while what is on screen is still the saved run, not something run now.
       saved: s.sample?.saved && report && (report === s.savedReport || s.replayed) ? { date: s.sample.saved.date, model: s.sample.saved.model } : null,
       savedDraft: !!draft && draft.id === s.savedDraftId,
-      papers: s.state.papers, rules: rulesPaper ?? null,
+      papers: s.state.papers, // The rules that may be used for this refusal, so that a click on one opens the page it came from.
+      rules: caseRules(s.state, day), needsDate: !!s.state.needsLetterDate, realToday: today(),
       report, step,
       draft: approved?.kind === "approved" ? approved.draft : draft ?? null,
       approved: approved?.kind === "approved" ? approved.draft.id : null,
@@ -300,7 +292,7 @@ export function createApp(options: Options = {}): Server {
         sample = samples.find((s) => s.key === input.sample);
         if (!sample) throw new Refuse(404, "That example is not here.");
       }
-      return reply(res, 201, await view(open(sample)));
+      return reply(res, 201, view(open(sample)));
     }
     if (method === "POST" && path === "/api/read") {
       limit(`read ${ip}`, 12, 60_000);
@@ -321,7 +313,7 @@ export function createApp(options: Options = {}): Server {
     }
     s.used = now();
 
-    if (method === "GET" && !action) return reply(res, 200, await view(s));
+    if (method === "GET" && !action) return reply(res, 200, view(s));
     if (method === "GET" && action === "pack") return reply(res, 200, { ...ombudsmanPack(s.state, dayFor(s)), today: dayFor(s), inbox: "test" });
     if (method === "DELETE" && !action) { sessions.delete(m[1]); return reply(res, 200, { deleted: true }); }
     if (method !== "POST" || !action) throw new Refuse(405, "That cannot be done here.");
@@ -355,6 +347,14 @@ export function createApp(options: Options = {}): Server {
       const title = (typeof input.title === "string" && input.title.trim().slice(0, 80)) || { letter: "Refusal letter", policy: "Policy wording", hospital: "Hospital paper", family: "Family's statement", other: "Other paper" }[kind]!;
       addPaper(s.state, { id: `${kind}-${n}`, kind: kind as Paper["kind"], title, pages }, day);
       if (typeof input.name === "string" && input.name.trim().length > 2 && !s.state.names.includes(input.name.trim()) && s.state.names.length < 5) s.state.names.push(input.name.trim().slice(0, 80));
+    } else if (action === "letter-date") {
+      const date = String(input.date ?? "");
+      // A date that does not exist, such as 30 February, is refused by the check inside setLetterDate.
+      if (!/^\d{4}-\d\d-\d\d$/.test(date) || date < "2000-01-01") throw new Refuse(400, "Enter the date written on the refusal letter.");
+      if (date > today()) throw new Refuse(400, "The date on the letter cannot be in the future.");
+      setLetterDate(s.state, date, day);
+    } else if (action === "unchecked") {
+      return reply(res, 200, { unchecked: uncheckedSentences(s.state, shown()) });
     } else if (action === "skip") {
       if (!NEEDS.includes(String(input.need))) throw new Refuse(400, "Say which paper you cannot get.");
       skipPaper(s.state, input.need as Need, day);
@@ -362,12 +362,12 @@ export function createApp(options: Options = {}): Server {
       aiLimit();
       if (input.fresh === true && !ask) throw new Refuse(503, off);
       start(s, "check", (model, trace) => check(s.state, model, trace, day));
-      return reply(res, 202, await view(s));
+      return reply(res, 202, view(s));
     } else if (action === "draft") {
       aiLimit();
       const to = input.to === "insurer" || input.to === "ombudsman" ? input.to : undefined;
       start(s, "draft", (model, trace) => draftLetter(s.state, model, trace, day, to));
-      return reply(res, 202, await view(s));
+      return reply(res, 202, view(s));
     } else if (action === "approve") {
       approve(s.state, shown(), day);
     } else if (action === "send") {
@@ -378,7 +378,7 @@ export function createApp(options: Options = {}): Server {
       aiLimit();
       const got = text(input.text, 20_000).replace(/\r\n/g, "\n").trim();
       start(s, "reply", (model, trace) => receive(s.state, got, model, trace, day), got);
-      return reply(res, 202, await view(s));
+      return reply(res, 202, view(s));
     } else if (action === "payment") {
       if (input.arrived === false) paymentMissing(s.state, day);
       else confirmPayment(s.state, Number(input.amount), day);
@@ -390,7 +390,7 @@ export function createApp(options: Options = {}): Server {
       if (!Number.isInteger(days) || days < 1 || s.practiceDays + days > 800) throw new Refuse(400, "Choose a number of days.");
       s.practiceDays += days;
     } else throw new Refuse(404, "There is nothing at this address.");
-    return reply(res, 200, await view(s));
+    return reply(res, 200, view(s));
   }
 
   const server = createServer((req, res) => {
